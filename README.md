@@ -10,8 +10,9 @@
 [![Planet Nine](https://img.shields.io/badge/Planet_Nine-Not_Needed_(Oh_Multipole_Collapse)-cc0044?style=for-the-badge)](#3-closing-the-planet-nine-hypothesis-why-planet-nine-is-not-needed--oh-reynolds-projection-exact-quadrupole-collapse--ecliptic-free-s2-tomography)
 [![Release](https://img.shields.io/badge/Release-IT3--v23.4--strict_(Single--File)-brightgreen?style=for-the-badge)](./it3_master_v23.0.py)
 [![Live 3D Saturn Studio](https://img.shields.io/badge/Live_3D_Saturn_Studio-GitHub_Pages_(v3.4)-00f5d4?style=for-the-badge&logo=githubpages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_saturn_topological_engine.html)
+[![Live Deep-Space Probe & P9 Studio](https://img.shields.io/badge/Live_Probe_%26_P9_Studio-GitHub_Pages_(v1.6.1--strict)-ff2d78?style=for-the-badge&logo=githubpages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html)
 
-> **Single-File Standalone Engine (`IT3-v23.4-strict`): Noncommutative Spectral Geometry, Discrete Diophantine Vacuum Lattice, Zero-RNG Exact Analytical Statistics, 23 Machine-Checked Invariants, 11-Front Celestial Mechanics Audit, 4 Discovery Probes & 16 Interactive WebGL Models**  
+> **Single-File Standalone Engine (`IT3-v23.4-strict`): Noncommutative Spectral Geometry, Discrete Diophantine Vacuum Lattice, Zero-RNG Exact Analytical Statistics, 23 Machine-Checked Invariants, 11-Front Celestial Mechanics Audit, 4 Discovery Probes, 2 Live GitHub Pages Interactive Studios & 16 WebGL Models**  
 > **Authors:** **Victor Logvinovich** (Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences, Belarus; ORCID: [`0009-0007-2040-6955`](https://orcid.org/0009-0007-2040-6955)) & **Jean-Claude Perez** (PhD in Mathematics and Computer Science; IBM European Artificial Intelligence Research Centre, retired; Luc Montagnier Foundation, France; ORCID: [`0000-0001-6446-2042`](https://orcid.org/0000-0001-6446-2042))  
 > **Flagship Zenodo Publication:** [*The Macroscopic Vacuum Architecture: Perez Hourglass Topology, Counter-Rotating Bowls, and m = 6 ⊕ 12 Fractal Superposition in the Solar System (IT3 Framework v6.0)*](https://zenodo.org/records/21792530) (**DOI:** [`10.5281/zenodo.21792530`](https://doi.org/10.5281/zenodo.21792530))  
 > **Foundational Theoretical Monograph:** [*Galactic Resonance Architecture*](https://doi.org/10.5281/zenodo.20450282) (**DOI:** [`10.5281/zenodo.20450282`](https://doi.org/10.5281/zenodo.20450282)) | **Full Manuscript PDF in Repo:** [`Solar_v16.pdf`](./Solar_v16.pdf)  
@@ -21,11 +22,11 @@
 
 ## ⚡ What Is New in Release `IT3-v23.4-strict` (`it3_master_v23.0.py`)
 
-Release **`IT3-v23.4-strict`** is a comprehensive mathematical hardening and discovery upgrade over `v22.6-strict`, consolidated into **one self-contained standalone Python script** (`it3_master_v23.0.py`, zero local `.py` dependencies):
+Release **`IT3-v23.4-strict`** is a comprehensive mathematical hardening and discovery upgrade over `v22.6-strict`, consolidated into **one self-contained standalone Python script** (`it3_master_v23.0.py`, zero local `.py` dependencies) paired with **two live zero-dependency GitHub Pages browser studios**:
 
-* **Zero-RNG Exact Analytical Statistics (No Monte Carlo Seed Dependence):** Replaces stochastic Monte Carlo approximations with exact closed-form Product-Uniform CDF integration (1D Kuiper peak, CDF-vs-quadrature max error $< 10^{-15}$), deterministic QUADPACK 2D/3D quadratures, exact Bonferroni ($M = 6$ $O_h$/bicone ratio) trials-factor correction, exact outer-band look-elsewhere probabilities ($`p_{\mathrm{LE}}`$), and exact hypergeometric enrichment tails.
-* **23 Machine-Checked Startup Invariants & Hardened Anti-Numerology Guards:** Adds explicit postulate **`P4_EXPONENT_ASSIGNMENT`** (separating pure algebraic identities from shell-exponent assignment), flags the $2^{2/3}$ Kuiper Cliff / Neptune vertex cancellation so it is never double-counted, corrects the Diophantine retraction codomain ($`\mathcal{D}: \mathbb{R}_+ \to \mathbb{Z}`$, recognizing $\mathbb{Z}[\sqrt{3}]$ is dense in $\mathbb{R}$), fixes $11\times 6$ degrees-of-freedom arithmetic ($`\mathrm{df}_{\mathrm{total}} = 65`$, $`\mathrm{df}_{\mathrm{indep}} = 50`$), and removes all hardcoded fallback constants.
-* **4 New Zero-RNG Discovery Probes & 5 New Interactive WebGL Models (`plot_12` – `plot_16`):**
+- **Zero-RNG Exact Analytical Statistics (No Monte Carlo Seed Dependence):** Replaces stochastic Monte Carlo approximations with exact closed-form Product-Uniform CDF integration (1D Kuiper peak, CDF-vs-quadrature max error $< 10^{-15}$), deterministic QUADPACK 2D/3D quadratures, exact Bonferroni ($M = 6$ $O_h$/bicone ratio) trials-factor correction, exact outer-band look-elsewhere probabilities ($`p_{\mathrm{LE}}`$), and exact hypergeometric enrichment tails.
+- **23 Machine-Checked Startup Invariants & Hardened Anti-Numerology Guards:** Adds explicit postulate **`P4_EXPONENT_ASSIGNMENT`** (separating pure algebraic identities from shell-exponent assignment), flags the $2^{2/3}$ Kuiper Cliff / Neptune vertex cancellation so it is never double-counted, corrects the Diophantine retraction codomain ($`\mathcal{D}: \mathbb{R}_+ \to \mathbb{Z}`$, recognizing $\mathbb{Z}[\sqrt{3}]$ is dense in $\mathbb{R}$), fixes $11\times 6$ degrees-of-freedom arithmetic ($`\mathrm{df}_{\mathrm{total}} = 65`$, $`\mathrm{df}_{\mathrm{indep}} = 50`$), and removes all hardcoded fallback constants.
+- **4 New Zero-RNG Discovery Probes & 5 New Interactive WebGL Models (`plot_12` – `plot_16`):**
   1. **Ecliptic-Free Azimuthal $S^2$ Multipole Tomography (`plot_12`):** Decomposes 3D perihelion vectors $\hat{e}$ of detached ETNOs ($N = 216$) using the Spherical Harmonics Addition Theorem with exact latitude-preserving non-zonal ($m \ge 1$) normalization — completely immune to ecliptic-disk flattening!
   2. **Unified Specific Orbital Energy Phase Plane (`plot_13`):** Evaluates bound comets ($N = 855$), hyperbolic comets ($N = 119$), outer MPCORB objects, and `1I`/`2I`/`3I` on ONE continuous energy axis $\varepsilon = (e-1)/(2q)$, eliminating the aphelion-vs-perihelion coordinate mismatch.
   3. **4-Layer Stratified Phase Tomography & Detrended Radial Residuals (`plot_14`):** Decouples Main Belt, Centaurs, Kuiper Belt ($30\text{–}60\text{ AU}$), and Scattered/ETNO layers, overlaying all five Def. H.1 bicone spheres on detrended radial residuals.
@@ -38,7 +39,7 @@ Release **`IT3-v23.4-strict`** is a comprehensive mathematical hardening and dis
 
 [![IT³ Saturn Topological Engine v3.4 — Click to Launch Live 3D Studio](./screenshot/scren_saturn.png)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_saturn_topological_engine.html)
 
-> **▶ [LAUNCH LIVE 3D STUDIO IN BROWSER (GitHub Pages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_saturn_topological_engine.html)**  
+> **▶ [LAUNCH LIVE 3D SATURN STUDIO IN BROWSER (GitHub Pages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_saturn_topological_engine.html)**  
 > **Source File:** [`it3_saturn_topological_engine.html`](./it3_saturn_topological_engine.html) · **Zero External Dependencies** · **Zero-RNG (`Halton(2,3)`)** · **15/15 Synchronous Self-Test (FIPS 180-4 SHA-256)** · **Pure EN / RU Toggle**
 
 A self-contained, single-file HTML5/Canvas interactive laboratory porting the rigid $`O_h`$ cuboctahedral crystal, counter-rotating Perez Hourglass bowls, and both polar polygons of Saturn into a real-time 60 FPS browser experience with strict **Zero-Numerology** epistemic separation.
@@ -52,12 +53,34 @@ A self-contained, single-file HTML5/Canvas interactive laboratory porting the ri
 | **III. Hourglass, Rings & MPCORB Audit** | Live height probe for exact flared hyperboloid Gaussian curvature $`K(z) = -a^2 c^2 / (a^2 + c^2(1+c^2)z^2)^2 < 0`$, discrete Keplerian ring-shell inspector ($`\omega \propto r^{-1.5}`$ + scene shear slot), and the empirical K-PHAM v2.2 catalog audit across **1,553,229 MPCORB orbits** ($`S_n=2`$ bin = 4,904 at model floor $`46.77\text{ AU}`$) and **951 comets** ($`\Delta H = +2.175\text{ bits}`$). |
 | **IV. Zero-Numerology Audit (15/15)** | Live synchronous **15/15 PASS** Zero-RNG self-test ledger sealed with built-in **FIPS 180-4 SHA-256** (`T01`–`T15`), paired with a strict **4-Tier Epistemic Firewall** separating `[PROVEN GEOMETRY]`, `[TESTABLE HYPOTHESIS]`, `[EMPIRICAL AUDIT]`, and `[HONEST NULL / NON-DERIVATION]`. |
 
-* **Controls & Export:** `1`–`4` Switch Tabs · `Space` Auto-Orbit · `D` 5-Phase Demo Tour · `R` Reset Camera · `P` Export 1400×840 PNG · `⬇ JSON` Export Normative Scope & SHA-256 Ledger · `EN / RU` Instant Bilingual Switch.
+- **Controls & Export:** `1`–`4` Switch Tabs · `Space` Auto-Orbit · `D` 5-Phase Demo Tour · `R` Reset Camera · `P` Export 1400×840 PNG · `⬇ JSON` Export Normative Scope & SHA-256 Ledger · `EN / RU` Instant Bilingual Switch.
+
+---
+
+## 🛰️ Interactive Deep-Space Probe Ephemeris & Quadrupole Collapse Studio v1.6.1-strict (Live GitHub Pages)
+
+[![IT³ Deep-Space Probe Ephemeris & Quadrupole Collapse Studio v1.6.1-strict — Click to Launch Live Studio](./screenshot/scren_planet.png)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html)
+
+> **▶ [LAUNCH LIVE DEEP-SPACE & QUADRUPOLE STUDIO IN BROWSER (GitHub Pages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html)**  
+> **Source File:** [`it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html`](./it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html) · **Zero External Dependencies** · **Hard Zero-RNG Runtime Guard (`Math.random` blocked)** · **21/21 Synchronous Self-Test (FIPS 180-4 SHA-256)** · **Embedded `#it3-epistemic-manifest` JSON** · **Pure EN / RU Toggle**
+
+A self-contained, single-file browser laboratory testing **Voyager 1, Voyager 2, Pioneer 10, Pioneer 11, and New Horizons** against the $`R_n = 27\cdot(\sqrt{3})^{n-1}`$ hypothesis and demonstrating the exact **$O_h$ tidal quadrupole collapse ($l=2 \equiv 0$)** side-by-side with the official Planet Nine tidal tensor formalism — built with a strict **Anti-Overclaim Firewall** (`default_crystal_mass_Mearth = 0.0`, `unproven_predictive_flag_share = 0.0`).
+
+### What You Can Explore Across the 4 Studio Tabs
+
+| Tab | Interactive Capabilities & Strict Scientific Scope |
+| :--- | :--- |
+| **I. 3D Ephemeris & $R_n$ Hypothesis** | Interactive 3D orbit (2008–2050) driven by an exact two-body hyperbolic $(E, h)$ propagator from verified **JPL Horizons 2026-09-03** anchors (Pioneer 10/11 explicitly flagged as post-contact ballistic extrapolations; `(lon, lat)` fixed at the 2026 asymptote), live `{n}` fractional-shell bar chart, exact IAU one-way light time + 70 m X-band Friis link estimate, **Live JPL Horizons API sync / fail-fast raw vector paste**, and an **honest 5-probe null calibration** (`2/5` near $R_4$; trials-corrected $`P(U_{(2)}) = 0.0686`$ and Fisher $`\chi^2_{10}`$ $p = 0.2016$ are **not significant at 5%**). |
+| **II. Horizons, P9 Tensor & Quadrupole Collapse** | **1. 2008–2050 Transit Timeline & Torus $S^1$ Winding Clock:** Interactive epoch scrubber proving ballistic hyperbolic transit (no permanent capture) plus a log-scale Solar System depth meter ($1 \to 100{,}000\text{ AU}$).<br>**2. JPL Horizons 9-Milestone Audit (2002–2026) & Pioneer Anomaly:** Matches all 9 Horizons milestones (incl. Arrokoth $43.277\text{ AU}$) to **`0.073%` max error (`0.026%` RMS)** with zero free parameters; plots published **Turyshev et al. (2012, *PRL* 108, 241101)** RTG thermal recoil exponentials (confirming RTG heat alone resolves the Pioneer anomaly; off-diagonal metric torsion is isolated as a separate algebraic tautology).<br>**3. Official Science Planet Nine $3\times 3$ Tidal Tensor $T_{ij}$ & Live $O_h$ Collapse Lab ($N = 1 \to 12$):** Computes the exact traceless tidal tensor $T_{ij}$, Holman & Payne (2016, *AJ* 152, 94) scalar $M_9/R_9^3$ (explicitly separated from Fienga et al. 2016 and Hees et al. 2014 $Q_2$), and lets you assemble the cuboctahedron node-by-node: $N=2$ kills dipole ($l=1$) while **doubling** quadrupole ($l=2$), whereas complete $O_h$ symmetry ($N=12, \delta R=0\%$) collapses all 9 entries of $T_{ij} \equiv 0$, dropping Saturn's tidal amplitude by **184×** (`1.31e-13 → 7.12e-16 m/s²` on the 378 $M_\oplus$ postulate) and leaving pure $l=4$ ($K_4$). Includes a live **Symmetry Break $\delta R$ ($0\text{–}10\%$)** slider showing honestly how $l=2$ leaks back when symmetry is perturbed. |
+| **III. Toy Euler Benchmark: $(\sqrt{2},\sqrt{3},\sqrt{5})$ vs. $\sqrt{13}$** | Live **RK4 torque-free Euler rigid-body integrator** (`max|ΔE/E| & max|ΔL²/L²| = 7.4e-11 < 10⁻⁸`) verified against the exact AGM complete elliptic integral $K(k)$ (`4.14 → 2.80 rot`, `AGM err = 0.0005`), with 3D Poinsot sphere separatrix and perturbation slider $\delta_0 \in [10^{-4}, 10^{-1}]$. Explicitly labeled as a **mathematical rigid-body benchmark** (not spacecraft hardware, zero dynamical singularity at $\sqrt{13}$). |
+| **IV. Self-Test (21/21) & Epistemic Manifest** | Synchronous **21/21 PASS** Zero-RNG verification ledger (`T01`–`T21`) sealed with FIPS 180-4 SHA-256 — verifying field arithmetic, fail-fast Horizons `VX/VY/VZ` parsing, runtime `Math.random` blocking, `< 0.1%` Horizons parity, AGM elliptic-integral parity, and the $N=11\to 12$ Saturn tidal collapse (`184×`) — paired with a machine-readable `<script id="it3-epistemic-manifest">` for direct peer & AI audit. |
+
+- **Controls & Export:** `1`–`4` Switch Tabs · `Space` Play/Pause 2008–2050 · `D` 5-Act Demo Tour · `R` Reset Camera · `P` Export 1400×840 PNG · `⬇ JSON` Export Telemetry, Quadrupole Tensor & SHA-256 Ledger · `EN / RU` Instant Bilingual Switch.
 
 ---
 
 ## 🧭 Table of Contents
-0. [Interactive 3D Saturn Topological Engine v3.4 (Live GitHub Pages Studio)](#-interactive-3d-saturn-topological-engine-v34-live-github-pages-studio)
+0. [Live GitHub Pages Studios: Saturn Engine v3.4](#-interactive-3d-saturn-topological-engine-v34-live-github-pages-studio) & [Deep-Space Probe & Quadrupole Studio v1.6.1-strict](#️-interactive-deep-space-probe-ephemeris--quadrupole-collapse-studio-v161-strict-live-github-pages)
 1. [The Paradigm Shift: Spectral Geometry, Lean 4 Formalization & Measuring the Cosmos with a Different Ruler](#1-the-paradigm-shift-spectral-geometry-lean-4-formalization--measuring-the-cosmos-with-a-different-ruler)
 2. [Resolving the 10.2% 1D-Sphere Offset: Neptune on the Bicone Vertex, Zero-RNG 3D Audit, the 1:2:3 Giant Ladder & Look-Elsewhere Diagnostics](#2-resolving-the-102-1d-sphere-offset-neptune-on-the-bicone-vertex-zero-rng-3d-audit-the-123-giant-ladder--look-elsewhere-diagnostics)
 3. [Closing the "Planet Nine" Hypothesis: Why Planet Nine Is Not Needed — Oh Reynolds Projection, Exact Quadrupole Collapse & Ecliptic-Free S2 Tomography](#3-closing-the-planet-nine-hypothesis-why-planet-nine-is-not-needed--oh-reynolds-projection-exact-quadrupole-collapse--ecliptic-free-s2-tomography)
@@ -152,13 +175,13 @@ A critical question for any discrete physical framework is: **why is the vacuum 
    In our companion **Lean 4** formal verification repository ([`Dr-Logvinovich/round-square`](https://github.com/Dr-Logvinovich/round-square)), we machine-verify that demanding a strictly positive spectral/mass gap ($\Delta > 0$) on non-compact, scale-invariant Euclidean space $\mathbb{R}^4$ is a formal mathematical contradiction (a *"round square"*): the continuous dilation group of $\mathbb{R}^4$ forces the essential spectrum of the uncompactified gauge Laplacian to fill $[0, \infty)$ down to zero. Consequently, the compactness of $`M_{\mathrm{tot}} = S^4 \times T^3`$ is **not an ad-hoc modeling choice**, but the **mandatory mathematical consequence** of the $\mathbb{R}^4$ incompatibility theorem, algebraically enforced in $K = \mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$ by the Kummer cascade wall $\sqrt{13} \notin K$ ($13 \nmid 30$, `Theorem T2.9_KUMMER`).
 2. **Unified Operator Apparatus Across Micro and Macro Scales:**  
    On the compact 7-manifold $`M_{\mathrm{tot}} = S^4 \times T^3`$, the **exact same gauged Dirac operator $D_A$** simultaneously governs both the microscopic gauge/nuclear spectral gap and the macroscopic shell quantization:
-   * **Automatic Spectral Gap (Lichnerowicz–Weitzenböck & Friedrich Inequality):** With a flat Wilson-line holonomy on $T^3$ ($`F_{\mu\nu} = 0`$) and positive scalar curvature $`R = 12 / R_{S^4}^2 > 0`$ on $S^4$, the squared Dirac operator has a strictly positive, purely discrete spectrum:
+- **Automatic Spectral Gap (Lichnerowicz–Weitzenböck & Friedrich Inequality):** With a flat Wilson-line holonomy on $T^3$ ($`F_{\mu\nu} = 0`$) and positive scalar curvature $`R = 12 / R_{S^4}^2 > 0`$ on $S^4$, the squared Dirac operator has a strictly positive, purely discrete spectrum:
 
 $$
 D_A^2 = \nabla_A^* \nabla_A + \frac{1}{4}R, \qquad \lambda_1(D_A^2) \ge \frac{n}{4(n-1)}\min R = \frac{7}{24}R > 0 \quad (n = \dim M_{\mathrm{tot}} = 7)
 $$
 
-   * **Atiyah–Patodi–Singer (APS) Odd Toeplitz Index ($\mathrm{Ind}(PuP) = 86$):** Because $S^4$ is stably parallelizable and $T^3$ is flat, $`\hat{A}(M_{\mathrm{tot}}) = 1`$ identically as a differential form. Pairing the odd $K$-homology class $`[D] \in K_1(M_{\mathrm{tot}})`$ with the knotted gauge holonomy $`u \in K^1(M_{\mathrm{tot}})`$ via the Toeplitz projection operator $PuP$ ($`P = \chi_{(0,\infty)}(D)`$) yields the exact capacity of the classical hemisphere:
+- **Atiyah–Patodi–Singer (APS) Odd Toeplitz Index ($\mathrm{Ind}(PuP) = 86$):** Because $S^4$ is stably parallelizable and $T^3$ is flat, $`\hat{A}(M_{\mathrm{tot}}) = 1`$ identically as a differential form. Pairing the odd $K$-homology class $`[D] \in K_1(M_{\mathrm{tot}})`$ with the knotted gauge holonomy $`u \in K^1(M_{\mathrm{tot}})`$ via the Toeplitz projection operator $PuP$ ($`P = \chi_{(0,\infty)}(D)`$) yields the exact capacity of the classical hemisphere:
 
 $$
 \mathrm{Ind}(PuP) = \left\langle \hat{A}(TM_{\mathrm{tot}})\,\mathrm{ch}_{\mathrm{odd}}(u), \; [M_{\mathrm{tot}}] \right\rangle = \sum_{n=0}^{5} C(n) = 2 + 8 + 8 + 18 + 18 + 32 = 86, \qquad Z_{\max} = 2\,\mathrm{Ind}(PuP) = 172 = 4 \times 43
@@ -187,20 +210,20 @@ $$
 
 In a cube of inscribed face-center radius $R_1 = 27.0\text{ AU}$, the factor $`R_{\mathrm{circ}} = \sqrt{5}/2`$ is simultaneously the circumsphere vertex of the $(\sqrt{2},\sqrt{3},\sqrt{5})$ bicone and the Euclidean distance from the Sun to the cube's semi-edge vertex $\mathbf{v} = (R_1, \frac{1}{2}R_1, 0)$. Projecting the $S_n = 1$ floor ($R_1 = 27.0\text{ AU}$) onto the two-phase ($`S_k \in \lbrace 1, 2\rbrace`$) crystal geometry resolves the Ice Giant doublet (`Table 1` & `Table 8` of [`Solar_v16.pdf`](./Solar_v16.pdf)) with sub-percent precision:
 
-* **Inner Phase $(S_n = 1, S_k = 1, S_h = 1)$ — Uranus (Inscribed Cuboctahedral Partner):**
+- **Inner Phase $(S_n = 1, S_k = 1, S_h = 1)$ — Uranus (Inscribed Cuboctahedral Partner):**
 
 $$
 R_{\mathrm{Uranus}}^{\mathrm{in}} = \frac{R_1}{\sqrt{2}} = \frac{27}{\sqrt{2}} = \mathbf{19.0919\text{ AU}} \qquad (\text{Observed } a_U = \mathbf{19.1913\text{ AU}}, \;\delta = \mathbf{0.518\%})
 $$
 
-* **Outer Phase $(S_n = 1, S_k = 2, S_h = 1)$ — Neptune (Bicone Equatorial & Circumvertex Corridor):**
+- **Outer Phase $(S_n = 1, S_k = 2, S_h = 1)$ — Neptune (Bicone Equatorial & Circumvertex Corridor):**
 
 $$
 R_{\mathrm{Neptune}}^{\mathrm{eq}} = R_1 \cdot \frac{\sqrt{30}}{5} = \mathbf{29.5770\text{ AU}} \quad (\text{vs } q_N = 29.81\text{ AU}, \;\delta = 0.78\%), \qquad R_{\mathrm{Neptune}}^{\mathrm{vertex}} = R_1 \cdot \frac{\sqrt{5}}{2} = \frac{27\sqrt{5}}{2} = \mathbf{30.1869\text{ AU}}
 $$
 
   Comparing $`R_{\mathrm{Neptune}}^{\mathrm{vertex}} = 30.1869\text{ AU}`$ against Neptune's observed semi-major axis $a_N = \mathbf{30.0689\text{ AU}}$ (and aphelion $Q_N = 30.33\text{ AU}$) reduces the radial error from $10.2\%$ to **$0.3925\%$ (a 26-fold accuracy gain)**.
-* **Kuiper Cliff 1:2 MMR Boundary & Explicit Anti-Tautology Guard:**
+- **Kuiper Cliff 1:2 MMR Boundary & Explicit Anti-Tautology Guard:**
   Multiplying $`R_{\mathrm{Neptune}}^{\mathrm{vertex}} = 27\sqrt{5}/2`$ by $2^{2/3}$ yields $`R_{\mathrm{Cliff}}^{\mathrm{theo}} = 47.9187\text{ AU}`$ vs the observed 1:2 MMR ($47.73\text{ AU}$, Kuiper Cliff $\approx 48.0\text{ AU}$), with $`R_{\mathrm{Cliff}}^{\mathrm{theo}} / R_2 = \sqrt{5/3}\cdot 2^{-1/3} \approx 1.02466`$. In `IT3-v23.4-strict`, we explicitly flag that $`R_{\mathrm{Cliff}}^{\mathrm{theo}} / \mathrm{MMR}_{1:2} \equiv R_{\mathrm{Neptune}}^{\mathrm{vertex}} / a_N`$ (the factor $2^{2/3}$ cancels identically), so the Kuiper Cliff is **never double-counted as a second independent test**.
 
 ### 2.2. Zero-RNG Deterministic Significance Audit (Exact Product-Uniform CDF & QUADPACK + Bonferroni $M = 6$)
@@ -292,6 +315,8 @@ $$
 \mathcal{I}_4 = \sum_{n=1}^{12} \left(x_{n,x}^4 + x_{n,y}^4 + x_{n,z}^4 - \frac{3}{5}\lVert\mathbf{x}_n\rVert^4\right) = -4.8 \ne 0
 $$
 
+> **▶ Interactive Verification:** Inspect the live node-by-node collapse of all 9 entries of the $3\times 3$ tidal quadrupole tensor $T_{ij}$ ($N = 1 \to 12$, showing $N = 2$ doubling $l=2$ while killing the dipole, and exact collapse at $N = 12$ with a **184×** Saturn tidal drop vs. Holman & Payne 2016 $M_9/R_9^3$) in **Tab II** of the [**Live Deep-Space Probe & Quadrupole Collapse Studio**](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html).
+
 ### 3.2. Physical Comparison: Why Planet Nine Is Not Needed (Replaced by Spectral-Topological Shepherding)
 
 | Physical Observable / Constraint | Single Baryonic Planet Nine Hypothesis | IT³ Spectral Geometry & $O_h$ Vacuum Crystal ($p = 0$, **No Planet Nine Needed**) |
@@ -356,14 +381,14 @@ $$
 k_{\mathrm{raw}} = \frac{\omega \bmod 360^\circ}{30^\circ} + 1 + \frac{i}{90^\circ}\cdot 0.5\sin\Omega, \qquad h_{\mathrm{raw}} = 1 + 5\left(\frac{i}{90^\circ}\right)
 $$
 
-* **Analytic Valence Band ($S_n = 2$):** Solving $x_3 = 0$ and $x_2 = 1$ yields $`x_1 \in \lbrace 2, 3 \rbrace`$ and $`n_{\mathrm{raw}} \in [2\sqrt{3}, 4\sqrt{3})`$, corresponding to the exact analytic band $`R_{\mathrm{eff}} \in [34.97, 69.94)\text{ AU}`$ in the inner branch and the outer recurrence $`R_{\mathrm{eff}} \in [326.38, 409.77)\text{ AU}`$ above $243\text{ AU}$.
-* **Macroscopic Ionization Energy ($`E_{\mathrm{ion}}`$):** Measured relative to the derived $m = 7$ Valence Shell ($R_2 = 27\sqrt{3}\text{ AU} \approx 46.77\text{ AU}$):
+- **Analytic Valence Band ($S_n = 2$):** Solving $x_3 = 0$ and $x_2 = 1$ yields $`x_1 \in \lbrace 2, 3 \rbrace`$ and $`n_{\mathrm{raw}} \in [2\sqrt{3}, 4\sqrt{3})`$, corresponding to the exact analytic band $`R_{\mathrm{eff}} \in [34.97, 69.94)\text{ AU}`$ in the inner branch and the outer recurrence $`R_{\mathrm{eff}} \in [326.38, 409.77)\text{ AU}`$ above $243\text{ AU}$.
+- **Macroscopic Ionization Energy ($`E_{\mathrm{ion}}`$):** Measured relative to the derived $m = 7$ Valence Shell ($R_2 = 27\sqrt{3}\text{ AU} \approx 46.77\text{ AU}$):
 
 $$
 E_{\mathrm{ion}}^{\mathrm{bound}} = \frac{\ln(R_{\mathrm{eff}} / R_2)}{\ln\sqrt{3}} \quad (e < 1), \qquad E_{\mathrm{ion}}^{\mathrm{free}} = \frac{\ln((e - 1)R_2 / q)}{\ln\sqrt{3}} \quad (e > 1)
 $$
 
-* **Corrected Diophantine Statement (`DPO_CORRECTED`, hardened in v23.4):** $\mathcal{D}(x) = \lfloor x/\sqrt{3}\rfloor$ is an order-preserving retraction onto $\mathbb{Z}$ composed with scaling by $1/\sqrt{3}$. The step count satisfies $`S \le \lfloor\log_{\sqrt{3}} x\rfloor + 1`$, with strict inequality possible due to floor losses (e.g., at $x = 27$, $S = 6 < 7$). Because $\mathbb{Z}[\sqrt{3}]$ is dense in $\mathbb{R}$ ($\lvert 265 - 153\sqrt{3}\rvert \approx 0.0038$), discreteness holds in $\mathbb{Z}$ (or in $\mathbb{R}^2$ under Minkowski embedding), not as a sublattice of $\mathbb{R}$.
+- **Corrected Diophantine Statement (`DPO_CORRECTED`, hardened in v23.4):** $\mathcal{D}(x) = \lfloor x/\sqrt{3}\rfloor$ is an order-preserving retraction onto $\mathbb{Z}$ composed with scaling by $1/\sqrt{3}$. The step count satisfies $`S \le \lfloor\log_{\sqrt{3}} x\rfloor + 1`$, with strict inequality possible due to floor losses (e.g., at $x = 27$, $S = 6 < 7$). Because $\mathbb{Z}[\sqrt{3}]$ is dense in $\mathbb{R}$ ($\lvert 265 - 153\sqrt{3}\rvert \approx 0.0038$), discreteness holds in $\mathbb{Z}$ (or in $\mathbb{R}^2$ under Minkowski embedding), not as a sublattice of $\mathbb{R}$.
 
 ---
 
@@ -371,9 +396,9 @@ $$
 
 To guarantee complete scientific integrity and eliminate post-hoc numerology, `it3_master_v23.0.py` enforces a machine-verified **7-Tier Epistemic Proof Ledger** (`Release: IT3-v23.4-strict`) backed by **23 startup algebraic/analytic self-tests** and **9 mandatory unit tests**:
 
-* **Total Registered Claims in Ledger:** **`59`** (`12` Exact Math [`20.34%`] + `5` Derived Predictive [`8.47%`] + `21` Empirical/Null [`35.59%`] + `21` Exploratory Diagnostics [`35.59%`])
-* **Unproven Predictive Flag Share (Flag Hygiene):** **`0.000000`** (100% of `is_predictive=True` claims are strictly proven or derived from explicit postulates `P1`–`P4` with `external_reference = None`).
-* **Exploratory Diagnostic Claim Share:** **`0.355932`** (`21/59` exploratory ansätze, singletons, visual rhymes, and open conjectures are strictly isolated with `is_predictive = False`).
+- **Total Registered Claims in Ledger:** **`59`** (`12` Exact Math [`20.34%`] + `5` Derived Predictive [`8.47%`] + `21` Empirical/Null [`35.59%`] + `21` Exploratory Diagnostics [`35.59%`])
+- **Unproven Predictive Flag Share (Flag Hygiene):** **`0.000000`** (100% of `is_predictive=True` claims are strictly proven or derived from explicit postulates `P1`–`P4` with `external_reference = None`).
+- **Exploratory Diagnostic Claim Share:** **`0.355932`** (`21/59` exploratory ansätze, singletons, visual rhymes, and open conjectures are strictly isolated with `is_predictive = False`).
 
 | Claim / Theorem ID | Category | Value & Unit | Proof / Postulate Dependency | Epistemic Role |
 | :--- | :--- | :--- | :--- | :--- |
@@ -575,32 +600,35 @@ Appendices A–D and H of [`Solar_v16.pdf`](./Solar_v16.pdf) establish the forma
 ### 11.1. Directory Structure
 ~~~text
 IT3-Solar-System-Quantum-Architecture/
-├── .github/workflows/it3_proof_audit.yml      # Automated GitHub Actions Proof-Ledger & Anti-Numerology CI
-├── it3_saturn_topological_engine.html         # Live GitHub Pages 3D Saturn Engine v3.4 (Zero-RNG, 15/15 Self-Test, EN/RU)
-├── screenshot/scren_saturn.png                # Preview Screenshot of the 3D Saturn Topological Engine v3.4
-├── it3_master_v23.0.py                        # Flagship Single-File Standalone Engine (IT3-v23.4-strict, 23 invariants)
-├── it3_master_v22.0.py                        # Legacy Archive Engine (IT3-v22.6-strict, preserved for diff audit)
-├── Solar_v16.pdf                              # Full 53-Page Preprint Manuscript (PDF)
-├── README.md                                  # Complete Project Documentation & 16-Model Interactive Portal
-├── CITATION.cff                               # GitHub Official Citation Metadata (Zenodo DOI: 10.5281/zenodo.21792530)
-├── LICENSE.txt                                # MIT Open-Source License
-├── data/                                      # Localized & Auto-Synced Harvard-Smithsonian MPC Catalogs
-│   ├── CometEls.txt                           # MPC Cometary Orbital Elements (855 Bound & 119 Hyperbolic)
-│   ├── NEA.txt                                # Near-Earth Asteroids Catalog
-│   ├── PHA.txt                                # Potentially Hazardous Asteroids Catalog
-│   ├── newnumids.dat                          # Daily New Numbered Asteroid Identifications
-│   ├── neocp.txt                              # NEO Confirmation Page Candidates
-│   └── MPCORB.DAT                             # Auto-downloaded on run if absent (>400 MB Harvard CfA database)
-├── figures/                                   # High-Resolution 300 DPI Publication Dashboards
-│   ├── physically_grounded_model_v20.png      # 6-Panel Proof-Ledger, Zero-RNG Controls & Diagnostic Dashboard
-│   └── physically_grounded_model_v18.png      # Backward-compatible manuscript figure mirror
-├── plots_html/                                # 16 Interactive Plotly WebGL Models (plot_01 .. plot_16)
-├── reports/                                   # Machine-Readable Audit Certificates & Quantized CSV Databases
-│   ├── it3_fwhp_audit_certificate.json        # Cryptographic SHA-256 & 59-Claim Zero-RNG Audit Certificate
-│   ├── it3_extreme_deep_objects_sn_ge_6.csv   # Full Table of all 47 Extreme Deep Objects (S_n >= 6)
-│   └── it3_floor_distribution_summary.csv     # Population Summary Across Topological Floors S_n = 0..10
-└── logs/                                      # Verbatim Execution Logs
-    └── it3_terminal_run_log.txt               # Complete ANSI-clean terminal trace of IT3-v23.4-strict
+├── .github/workflows/it3_proof_audit.yml                     # Automated GitHub Actions Proof-Ledger & Anti-Numerology CI
+├── it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html  # Live GitHub Pages Probe & Quadrupole Studio v1.6.1-strict (Zero-RNG, 21/21, EN/RU)
+├── it3_saturn_topological_engine.html                        # Live GitHub Pages 3D Saturn Engine v3.4 (Zero-RNG, 15/15 Self-Test, EN/RU)
+├── screenshot/
+│   ├── scren_planet.png                                      # Preview Screenshot of the Deep-Space Probe & Quadrupole Studio v1.6.1-strict
+│   └── scren_saturn.png                                      # Preview Screenshot of the 3D Saturn Topological Engine v3.4
+├── it3_master_v23.0.py                                       # Flagship Single-File Standalone Engine (IT3-v23.4-strict, 23 invariants)
+├── it3_master_v22.0.py                                       # Legacy Archive Engine (IT3-v22.6-strict, preserved for diff audit)
+├── Solar_v16.pdf                                             # Full 53-Page Preprint Manuscript (PDF)
+├── README.md                                                 # Complete Project Documentation & Interactive Portal
+├── CITATION.cff                                              # GitHub Official Citation Metadata (Zenodo DOI: 10.5281/zenodo.21792530)
+├── LICENSE.txt                                               # MIT Open-Source License
+├── data/                                                     # Localized & Auto-Synced Harvard-Smithsonian MPC Catalogs
+│   ├── CometEls.txt                                          # MPC Cometary Orbital Elements (855 Bound & 119 Hyperbolic)
+│   ├── NEA.txt                                               # Near-Earth Asteroids Catalog
+│   ├── PHA.txt                                               # Potentially Hazardous Asteroids Catalog
+│   ├── newnumids.dat                                         # Daily New Numbered Asteroid Identifications
+│   ├── neocp.txt                                             # NEO Confirmation Page Candidates
+│   └── MPCORB.DAT                                            # Auto-downloaded on run if absent (>400 MB Harvard CfA database)
+├── figures/                                                  # High-Resolution 300 DPI Publication Dashboards
+│   ├── physically_grounded_model_v20.png                     # 6-Panel Proof-Ledger, Zero-RNG Controls & Diagnostic Dashboard
+│   └── physically_grounded_model_v18.png                     # Backward-compatible manuscript figure mirror
+├── plots_html/                                               # 16 Interactive Plotly WebGL Models (plot_01 .. plot_16)
+├── reports/                                                  # Machine-Readable Audit Certificates & Quantized CSV Databases
+│   ├── it3_fwhp_audit_certificate.json                       # Cryptographic SHA-256 & 59-Claim Zero-RNG Audit Certificate
+│   ├── it3_extreme_deep_objects_sn_ge_6.csv                  # Full Table of all 47 Extreme Deep Objects (S_n >= 6)
+│   └── it3_floor_distribution_summary.csv                    # Population Summary Across Topological Floors S_n = 0..10
+└── logs/                                                     # Verbatim Execution Logs
+    └── it3_terminal_run_log.txt                              # Complete ANSI-clean terminal trace of IT3-v23.4-strict
 ~~~
 
 ### 11.2. Single-File Autonomous Execution Commands (macOS / Linux / Windows)
