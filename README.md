@@ -9,6 +9,7 @@
 [![Zero RNG](https://img.shields.io/badge/Statistical_Tests-Zero--RNG_Exact_Analytical-0099cc?style=for-the-badge)](#5-frozen-blind-predictions--7-tier-epistemic-proof-ledger-59-claims)
 [![Planet Nine](https://img.shields.io/badge/Planet_Nine-Not_Needed_(Oh_Multipole_Collapse)-cc0044?style=for-the-badge)](#3-closing-the-planet-nine-hypothesis-why-planet-nine-is-not-needed--oh-reynolds-projection-exact-quadrupole-collapse--ecliptic-free-s2-tomography)
 [![Release](https://img.shields.io/badge/Release-IT3--v23.4--strict_(Single--File)-brightgreen?style=for-the-badge)](./it3_master_v23.0.py)
+[![Live 3D Saturn Studio](https://img.shields.io/badge/Live_3D_Saturn_Studio-GitHub_Pages_(v3.4)-00f5d4?style=for-the-badge&logo=githubpages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_saturn_topological_engine.html)
 
 > **Single-File Standalone Engine (`IT3-v23.4-strict`): Noncommutative Spectral Geometry, Discrete Diophantine Vacuum Lattice, Zero-RNG Exact Analytical Statistics, 23 Machine-Checked Invariants, 11-Front Celestial Mechanics Audit, 4 Discovery Probes & 16 Interactive WebGL Models**  
 > **Authors:** **Victor Logvinovich** (Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences, Belarus; ORCID: [`0009-0007-2040-6955`](https://orcid.org/0009-0007-2040-6955)) & **Jean-Claude Perez** (PhD in Mathematics and Computer Science; IBM European Artificial Intelligence Research Centre, retired; Luc Montagnier Foundation, France; ORCID: [`0000-0001-6446-2042`](https://orcid.org/0000-0001-6446-2042))  
@@ -33,7 +34,30 @@ Release **`IT3-v23.4-strict`** is a comprehensive mathematical hardening and dis
 
 ---
 
+## 🪐 Interactive 3D Saturn Topological Engine v3.4 (Live GitHub Pages Studio)
+
+[![IT³ Saturn Topological Engine v3.4 — Click to Launch Live 3D Studio](./screenshot/scren_saturn.png)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_saturn_topological_engine.html)
+
+> **▶ [LAUNCH LIVE 3D STUDIO IN BROWSER (GitHub Pages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_saturn_topological_engine.html)**  
+> **Source File:** [`it3_saturn_topological_engine.html`](./it3_saturn_topological_engine.html) · **Zero External Dependencies** · **Zero-RNG (`Halton(2,3)`)** · **15/15 Synchronous Self-Test (FIPS 180-4 SHA-256)** · **Pure EN / RU Toggle**
+
+A self-contained, single-file HTML5/Canvas interactive laboratory porting the rigid $`O_h`$ cuboctahedral crystal, counter-rotating Perez Hourglass bowls, and both polar polygons of Saturn into a real-time 60 FPS browser experience with strict **Zero-Numerology** epistemic separation.
+
+### What You Can Explore Across the 4 Studio Tabs
+
+| Tab | Interactive Capabilities & Scientific Scope |
+| :--- | :--- |
+| **I. 3D Saturn & H₂/He X-Ray** | Real-time 3D orbit (mouse/touch drag + zoom), volumetric Cassini-banded oblate Saturn sphere with live **Saturn Opacity** (`0.15` X-ray → `0.92` opaque), Fresnel-shaded Perez Hourglass bowls, rigid $(111)$-aligned $`O_h`$ cuboctahedron ($`V=12`$, $`E=24`$, 6 equatorial $`E`$-nodes at $`z=0`$ projecting at exact $`60.000^\circ`$), 9 discrete Keplerian ring shells + golden $`\Delta\omega`$ shear shell, **5-Phase Camera Tour (`KEYS`)**, live North (`6`) & South (`12`/`10`) 2D polar plates, and a live **H₂/He X-Ray** tracer slider (`0%` bare vacuum → `100%` 5 µm thermal backlighting). |
+| **II. 12 → 10 Optics & H₂/He Lab** | **1. Projective 12 → 10 Lab:** Exact projective turning-angle audit $`\tan(\delta_{\mathrm{minor}}/2) = \sin\lvert\mathrm{EL}\rvert\tan 15^\circ`$. At $`\mathrm{EL} = -30^\circ`$ ($`s=0.5`$) and vertex-aligned $`\mathrm{AZ} = 0^\circ`$, the 2 minor-axis corners flatten to $`15.26^\circ`$ while the other 10 remain $`\ge 18.93^\circ`$ (any cutoff inside that gap counts **10**; rotating $`\mathrm{AZ} \to 15^\circ`$ honestly drops the count to **8**). Includes fixed-cutoff elevation presets (`−20°`, `−30°`, `−50°`, `−90°`) distinguishing true `ON-AXIS` ($`\mathrm{EL} \le -75^\circ`$) from oblique `ALL 12 RESOLVED`.<br>**2. North Pole Comparator:** Side-by-side rigid $`O_h`$ 6-node projection vs. smooth Navier–Stokes Rossby wave $`r(\theta) = R_0(1 + A\cos 6\theta)`$ with strike-out toggle.<br>**3. H₂/He Atmospheric X-Ray Contrast Lab:** Explains why gas giants illuminate polar geometry while airless rocky worlds (Moon, Mercury) do not — backed by exact CODATA/NASA ideal-gas scale heights $`H = k_B T / (\mu m_u g)`$ ($`H_{\mathrm{Sat}} \approx 51.6\text{ km}`$ = **6.12×** Earth's $`8.42\text{ km}`$, zero fit parameters). |
+| **III. Hourglass, Rings & MPCORB Audit** | Live height probe for exact flared hyperboloid Gaussian curvature $`K(z) = -a^2 c^2 / (a^2 + c^2(1+c^2)z^2)^2 < 0`$, discrete Keplerian ring-shell inspector ($`\omega \propto r^{-1.5}`$ + scene shear slot), and the empirical K-PHAM v2.2 catalog audit across **1,553,229 MPCORB orbits** ($`S_n=2`$ bin = 4,904 at model floor $`46.77\text{ AU}`$) and **951 comets** ($`\Delta H = +2.175\text{ bits}`$). |
+| **IV. Zero-Numerology Audit (15/15)** | Live synchronous **15/15 PASS** Zero-RNG self-test ledger sealed with built-in **FIPS 180-4 SHA-256** (`T01`–`T15`), paired with a strict **4-Tier Epistemic Firewall** separating `[PROVEN GEOMETRY]`, `[TESTABLE HYPOTHESIS]`, `[EMPIRICAL AUDIT]`, and `[HONEST NULL / NON-DERIVATION]`. |
+
+* **Controls & Export:** `1`–`4` Switch Tabs · `Space` Auto-Orbit · `D` 5-Phase Demo Tour · `R` Reset Camera · `P` Export 1400×840 PNG · `⬇ JSON` Export Normative Scope & SHA-256 Ledger · `EN / RU` Instant Bilingual Switch.
+
+---
+
 ## 🧭 Table of Contents
+0. [Interactive 3D Saturn Topological Engine v3.4 (Live GitHub Pages Studio)](#-interactive-3d-saturn-topological-engine-v34-live-github-pages-studio)
 1. [The Paradigm Shift: Spectral Geometry, Lean 4 Formalization & Measuring the Cosmos with a Different Ruler](#1-the-paradigm-shift-spectral-geometry-lean-4-formalization--measuring-the-cosmos-with-a-different-ruler)
 2. [Resolving the 10.2% 1D-Sphere Offset: Neptune on the Bicone Vertex, Zero-RNG 3D Audit, the 1:2:3 Giant Ladder & Look-Elsewhere Diagnostics](#2-resolving-the-102-1d-sphere-offset-neptune-on-the-bicone-vertex-zero-rng-3d-audit-the-123-giant-ladder--look-elsewhere-diagnostics)
 3. [Closing the "Planet Nine" Hypothesis: Why Planet Nine Is Not Needed — Oh Reynolds Projection, Exact Quadrupole Collapse & Ecliptic-Free S2 Tomography](#3-closing-the-planet-nine-hypothesis-why-planet-nine-is-not-needed--oh-reynolds-projection-exact-quadrupole-collapse--ecliptic-free-s2-tomography)
@@ -552,6 +576,8 @@ Appendices A–D and H of [`Solar_v16.pdf`](./Solar_v16.pdf) establish the forma
 ~~~text
 IT3-Solar-System-Quantum-Architecture/
 ├── .github/workflows/it3_proof_audit.yml      # Automated GitHub Actions Proof-Ledger & Anti-Numerology CI
+├── it3_saturn_topological_engine.html         # Live GitHub Pages 3D Saturn Engine v3.4 (Zero-RNG, 15/15 Self-Test, EN/RU)
+├── screenshot/scren_saturn.png                # Preview Screenshot of the 3D Saturn Topological Engine v3.4
 ├── it3_master_v23.0.py                        # Flagship Single-File Standalone Engine (IT3-v23.4-strict, 23 invariants)
 ├── it3_master_v22.0.py                        # Legacy Archive Engine (IT3-v22.6-strict, preserved for diff audit)
 ├── Solar_v16.pdf                              # Full 53-Page Preprint Manuscript (PDF)
