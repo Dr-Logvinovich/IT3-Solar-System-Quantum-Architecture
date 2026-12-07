@@ -1252,9 +1252,17 @@
       const mx = Math.max(run5.maxDE, run5.maxDL, run13.maxDE, run13.maxDL);
       return { ok: mx < 1e-8, d: `max drift = ${mx.toExponential(1)}` };
     });
-    chk("T13", "Certified flip ratio N_flip(√13)/N_flip(√5) ≈ 0.569 at δ₀=10⁻²", "Отношение переворотов N_flip(√13)/N_flip(√5) ≈ 0.569 при δ₀=10⁻²", () => {
-      const rat = run13.flipRot / run5.flipRot;
-      return { ok: Math.abs(run5.flipRot - 3.81) < 0.08 && Math.abs(run13.flipRot - 2.17) < 0.08 && Math.abs(rat - 0.569) < 0.02, d: `${run5.flipRot.toFixed(2)} → ${run13.flipRot.toFixed(2)} (×${rat.toFixed(3)})` };
+    chk("T13", "RK4 flip times match exact elliptic integral K(k) via AGM (4.14 vs 2.80 rot, ×0.677)", "Перевороты RK4 совпадают с точным эллиптическим интегралом K(k) (4.14 vs 2.80, ×0.677)", () => {
+      const exactFlip = (I1, I2, I3, d0) => {
+        const eps = (d0 / Math.sqrt(1 - d0 * d0)) * Math.sqrt((I1 * (I3 - I1)) / (I2 * (I3 - I2)));
+        let a = 1.0, b = eps / Math.sqrt(1 + eps * eps);
+        for (let k = 0; k < 10; k++) { const an = 0.5 * (a + b); b = Math.sqrt(a * b); a = an; }
+        return (Math.PI / (2 * a)) / (2 * Math.PI * exactDecrement(I1, I2, I3) * Math.sqrt(1 - d0 * d0) * Math.sqrt(1 + eps * eps));
+      };
+      const ex5 = exactFlip(SQRT2, SQRT3, SQRT5, 1e-2), ex13 = exactFlip(SQRT2, SQRT3, SQRT13, 1e-2);
+      const rat = run13.flipRot / run5.flipRot, exRat = ex13 / ex5;
+      const err = Math.max(Math.abs(run5.flipRot - ex5), Math.abs(run13.flipRot - ex13));
+      return { ok: err < 0.02 && Math.abs(rat - exRat) < 0.005, d: `${run5.flipRot.toFixed(2)} → ${run13.flipRot.toFixed(2)} (×${rat.toFixed(3)} · AGM err=${err.toFixed(4)})` };
     });
     chk("T14", "Kummer exclusion: 13 ∤ 30 ⇒ √13 ∉ K = ℚ(√2,√3,√5)", "Исключение Куммера: 13 ∤ 30 ⇒ √13 ∉ K = ℚ(√2,√3,√5)", () => ({
       ok: (30 % 13 !== 0) && ![1, 2, 3, 5, 6, 10, 15, 30].includes(13),
@@ -2044,7 +2052,7 @@
       const x = xLog(Math.pow(10, p));
       cS.ctx.strokeStyle = "rgba(148,163,184,0.35)"; cS.ctx.beginPath(); cS.ctx.moveTo(x, yBar + barH); cS.ctx.lineTo(x, yBar + barH + 8); cS.ctx.stroke();
       cS.ctx.fillStyle = "#94a3b8"; cS.ctx.font = "10px monospace"; cS.ctx.textAlign = "center";
-      cS.ctx.fillText(p === 0 ? "1 AU" : (p === 3 ? "1k" : (p === 4 ? "10k" : (p === 5 ? "100k AU" : `${Math.pow(10, p)}`))), x, yBar + barH + 21);
+      cS.ctx.textAlign = p === 5 ? "right" : "center"; cS.ctx.fillText(p === 0 ? "1 AU" : (p === 3 ? "1k" : (p === 4 ? "10k" : (p === 5 ? "100k AU" : `${Math.pow(10, p)}`))), x, yBar + barH + 21);
     }
 
     const landmarks = [
@@ -2060,7 +2068,7 @@
       cS.ctx.strokeStyle = col; cS.ctx.setLineDash([3, 3]); cS.ctx.lineWidth = 1.2;
       cS.ctx.beginPath(); cS.ctx.moveTo(x, yBar); cS.ctx.lineTo(x, yBar + dy + 5); cS.ctx.stroke();
       cS.ctx.setLineDash([]); cS.ctx.fillStyle = col; cS.ctx.font = "bold 9.5px monospace"; cS.ctx.textAlign = "center";
-      cS.ctx.fillText(lbl, x, yBar + dy);
+      cS.ctx.textAlign = au >= 100000 ? "right" : "center"; cS.ctx.fillText(lbl, x, yBar + dy);
     }
 
     evals.forEach((ev, idx) => {
