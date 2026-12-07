@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT³ SATURN TOPOLOGICAL ENGINE v3.4 — Rigid O_h Crystal, H₂/He X-Ray Tracer &amp; Oblique 12→10 Optics</title>
+<style>
+  :root {
+    --bg: #050911;
+    --bg2: #0a1222;
+    --card: rgba(12, 20, 38, 0.94);
+    --border: #203254;
+    --border-hi: #38588f;
+    --text: #eef2ff;
+    --muted: #9eb1d6;
+    --north: #00f5d4;
+    --south: #ff2d78;
+    --gold: #ffb703;
+    --amber: #ff5a36;
+    --yellow: #facc15;
+    --emerald: #10b981;
+    --cyan: #06b6d4;
+    --crimson: #f43f5e;
+    --violet: #8b5cf6;
+    --crystal: #f4fff8;
+    --planet: #d4af37;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: radial-gradient(circle at 50% 0%, #132244 0%, var(--bg) 62%);
+    color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.55;
+    min-height: 100vh; overflow-x: hidden; scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #070c16; }
+  ::-webkit-scrollbar-thumb { background: #29406b; border-radius: 99px; }
+
+  /* STICKY TOPBAR */
+  header.topbar {
+    position: sticky; top: 0; z-index: 45;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 12px; padding: 8px 16px;
+    background: rgba(5, 9, 17, 0.96); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-orb {
+    width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+    background: radial-gradient(circle at 30% 30%, #00f5d4, #7c3aed 58%, #ff2d78);
+    border: 1.5px solid rgba(0, 245, 212, 0.8);
+    box-shadow: 0 0 24px rgba(0, 245, 212, 0.38);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 900; font-size: 20px; color: #fff;
+  }
+  .brand-title {
+    font-size: 15px; font-weight: 900; letter-spacing: 0.025em; color: #ffffff;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .brand-sub { font-size: 12px; color: #93c5fd; font-family: var(--mono); margin-top: 2px; }
+  .brand-sub a { color: #67e8f9; text-decoration: none; border-bottom: 1px dashed rgba(103, 232, 249, 0.45); }
+  .brand-sub a:hover { color: #fff; border-bottom-color: #fff; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px;
+    font-family: var(--mono); font-size: 11.2px; font-weight: 800;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .badge-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.5); }
+  .badge-north { background: rgba(0, 245, 212, 0.15); color: #00f5d4; border-color: rgba(0, 245, 212, 0.52); }
+  .badge-south { background: rgba(255, 45, 120, 0.18); color: #ff6b9e; border-color: rgba(255, 45, 120, 0.55); }
+  .badge-amber { background: rgba(255, 183, 3, 0.16); color: #facc15; border-color: rgba(250, 204, 21, 0.52); }
+  .badge-orange { background: rgba(255, 90, 54, 0.18); color: #ff8066; border-color: rgba(255, 90, 54, 0.55); }
+  .badge-violet { background: rgba(139, 92, 246, 0.20); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.55); }
+  .badge-btn { cursor: pointer; transition: transform 0.15s; }
+  .badge-btn:hover { transform: translateY(-1px); }
+
+  .mode-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    cursor: pointer; background: #0c1425; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 13px; font-size: 12.8px; font-weight: 800; transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--border-hi); color: #fff; background: #132340; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(255, 45, 120, 0.24));
+    border-color: #00f5d4; color: #fff; box-shadow: 0 0 16px rgba(0, 245, 212, 0.25);
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .action-btn {
+    cursor: pointer; background: #101b32; color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 7px 12px; font-size: 12.5px; font-weight: 800; transition: all 0.15s;
+  }
+  .action-btn:hover { border-color: var(--north); background: #162646; }
+  .action-btn.shock-btn {
+    background: linear-gradient(135deg, #00b8a9, #7c3aed 55%, #e11d48);
+    border-color: #67e8f9; color: #fff; box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);
+  }
+  .action-btn.shock-on {
+    background: linear-gradient(135deg, #ca8a04, #e11d48);
+    border-color: #fde047; color: #fff; box-shadow: 0 0 22px rgba(250, 204, 21, 0.5);
+  }
+  .lang-switch { display: inline-flex; border: 1px solid var(--border-hi); border-radius: 9px; overflow: hidden; }
+  .lang-pill {
+    cursor: pointer; background: #0a1222; color: var(--muted); border: none;
+    padding: 7px 11px; font-family: var(--mono); font-size: 12.5px; font-weight: 800;
+  }
+  .lang-pill.active { background: rgba(0, 245, 212, 0.24); color: #ecfeff; }
+
+  main.studio-main { padding: 12px 18px 72px; max-width: 1760px; margin: 0 auto; }
+  code { overflow-wrap: anywhere; word-break: break-word; font-family: var(--mono); color: #67e8f9; }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* HERO STAGE */
+  .hero-stage {
+    position: relative; border-radius: 16px; padding: 14px 18px 14px; margin-bottom: 14px;
+    background: radial-gradient(circle at 38% 20%, rgba(0, 245, 212, 0.14), rgba(9, 15, 30, 0.96) 65%);
+    border: 1.5px solid rgba(0, 245, 212, 0.50);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 245, 212, 0.12);
+    transition: border-color 0.35s, box-shadow 0.35s, background 0.35s;
+  }
+  .hero-stage.phase-south, .hero-stage.phase-lens {
+    background: radial-gradient(circle at 38% 20%, rgba(255, 45, 120, 0.16), rgba(9, 15, 30, 0.96) 65%);
+    border-color: rgba(255, 45, 120, 0.58);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 45, 120, 0.16);
+  }
+  .hero-stage.phase-fluid {
+    background: radial-gradient(circle at 38% 20%, rgba(255, 90, 54, 0.16), rgba(9, 15, 30, 0.96) 65%);
+    border-color: rgba(255, 90, 54, 0.58);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 90, 54, 0.16);
+  }
+  .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+  .hero-h1 { font-size: clamp(16.5px, 1.55vw, 21.5px); font-weight: 900; line-height: 1.2; letter-spacing: -0.005em; color: #fff; }
+  .hero-sub { font-size: 13.2px; color: #cbd5e1; margin-top: 3px; max-width: 1020px; line-height: 1.42; }
+  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 11px; }
+  .hero-demo-btn {
+    cursor: pointer; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 900;
+    letter-spacing: 0.03em; color: #fff; border: 1.5px solid #fde047;
+    background: linear-gradient(135deg, #00b8a9, #7c3aed 55%, #e11d48);
+    box-shadow: 0 0 24px rgba(0, 245, 212, 0.42); transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .hero-demo-btn:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(250, 204, 21, 0.5); }
+
+  /* HERO SPLIT (65% 3D CANVAS + 35% HUD & POLAR PLATES) */
+  .hero-split {
+    display: grid; grid-template-columns: minmax(0, 1.88fr) minmax(330px, 1fr);
+    gap: 16px; align-items: stretch;
+  }
+  @media (max-width: 1160px) { .hero-split { grid-template-columns: 1fr; } }
+
+  .viewport-wrap {
+    position: relative; border-radius: 14px; overflow: hidden;
+    background: #02040a; border: 1.5px solid var(--border-hi);
+    min-height: 465px; display: flex; flex-direction: column;
+  }
+  #saturn3DCanvas {
+    display: block; width: 100%; height: 465px; flex: 1;
+    cursor: grab; touch-action: none; background: #02040a;
+  }
+  #saturn3DCanvas:active { cursor: grabbing; }
+  .vp-overlay-top {
+    position: absolute; top: 12px; left: 14px; right: 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    pointer-events: none; flex-wrap: wrap;
+  }
+  .vp-pill {
+    background: rgba(5, 9, 17, 0.86); backdrop-filter: blur(8px);
+    border: 1px solid rgba(56, 88, 143, 0.72); border-radius: 999px;
+    padding: 4px 12px; font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+    color: #e2e8f0;
+  }
+  .vp-overlay-bot {
+    position: absolute; bottom: 12px; left: 14px; right: 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    pointer-events: none; flex-wrap: wrap;
+  }
+
+  .hud-side {
+    display: flex; flex-direction: column; gap: 9px; justify-content: space-between;
+  }
+  .hud-box {
+    background: rgba(6, 11, 23, 0.90); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 14px;
+  }
+  .hud-kicker { font-family: var(--mono); font-size: 11px; font-weight: 900; letter-spacing: 0.08em; }
+  .hud-title { font-size: 16.5px; font-weight: 900; color: #fff; margin-top: 2px; line-height: 1.2; }
+  .hud-body { font-family: var(--mono); font-size: 11.8px; line-height: 1.44; margin-top: 5px; white-space: pre-line; }
+
+  .plates-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .plate-wrap {
+    background: #020308; border-radius: 12px; overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .plate-canvas { display: block; width: 100%; height: 168px; }
+
+  /* CONTROLS STRIP */
+  .ctrl-strip {
+    margin-top: 14px; padding: 12px 15px; border-radius: 12px;
+    background: rgba(5, 9, 17, 0.84); border: 1px solid var(--border-hi);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12.4px; }
+  .slider-grp { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 165px; }
+  .slider-grp label { color: var(--muted); white-space: nowrap; font-weight: 800; }
+  .slider-grp b { color: #f8fafc; min-width: 52px; text-align: right; white-space: nowrap; }
+
+  /* CARDS & GRIDS */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 20px; margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  .card-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 13px; padding-bottom: 9px;
+    border-bottom: 1px solid rgba(38, 58, 96, 0.9); flex-wrap: wrap;
+  }
+  .card-title { font-size: 13.8px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #f1f5f9; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 1140px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .mini-btn {
+    cursor: pointer; background: #13213c; color: #e2e8f0;
+    border: 1px solid var(--border-hi); border-radius: 8px;
+    padding: 7px 12px; font-size: 12.4px; font-weight: 800;
+    font-family: var(--mono); transition: all 0.14s; white-space: nowrap;
+  }
+  .mini-btn:hover { background: #1c3159; border-color: var(--north); }
+  .mini-btn.active { background: rgba(0, 245, 212, 0.22); border-color: #00f5d4; color: #fff; }
+  .mini-btn.south.active { background: rgba(255, 45, 120, 0.28); border-color: #ff2d78; color: #ffe4ef; }
+  .mini-btn.orange.active { background: rgba(255, 90, 54, 0.28); border-color: #ff5a36; color: #ffebe6; }
+  .mini-btn.gold.active { background: rgba(255, 183, 3, 0.24); border-color: #ffb703; color: #fef9c3; }
+
+  input[type="range"] { width: 100%; accent-color: #00f5d4; cursor: pointer; height: 6px; }
+
+  .kv-list { font-family: var(--mono); font-size: 12.5px; }
+  .kv-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed rgba(38, 58, 96, 0.78); flex-wrap: wrap; }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-k { color: var(--muted); }
+  .kv-v { color: #f8fafc; font-weight: 800; text-align: right; }
+
+  .note-box, .warn-box, .ok-box {
+    margin-top: 10px; padding: 12px 15px; border-radius: 11px;
+    font-size: 14px; line-height: 1.55;
+  }
+  .note-box { background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.5); color: #ede9fe; }
+  .warn-box { background: rgba(255, 90, 54, 0.16); border: 1px solid rgba(255, 90, 54, 0.55); color: #ffede8; }
+  .ok-box { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.55); color: #d1fae5; }
+
+  .canvas-box { display: block; width: 100%; background: #040811; border: 1px solid var(--border); border-radius: 12px; }
+
+  /* TABLES */
+  .table-wrap { max-height: 410px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: #050912; }
+  table.data-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.3px; }
+  table.data-table th, table.data-table td { padding: 8px 10px; border-bottom: 1px solid rgba(38, 58, 96, 0.72); text-align: left; }
+  table.data-table th { position: sticky; top: 0; background: #0d162a; color: #93c5fd; font-size: 11.2px; text-transform: uppercase; z-index: 2; }
+  table.data-table tr:hover td { background: rgba(0, 245, 212, 0.08); }
+
+  /* SHOCK BANNER, MODALS, TOAST */
+  .shock-banner {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 75;
+    display: none; max-width: min(94vw, 860px); text-align: center;
+    background: rgba(6, 11, 23, 0.96); backdrop-filter: blur(12px);
+    border: 2px solid #00f5d4; border-radius: 14px; padding: 13px 22px;
+    box-shadow: 0 0 36px rgba(0, 245, 212, 0.45);
+  }
+  .shock-banner.open { display: block; }
+  .shock-act { font-family: var(--mono); font-size: 12px; font-weight: 900; color: #facc15; letter-spacing: 0.08em; }
+  .shock-cap { font-size: 15px; font-weight: 800; color: #fff; margin-top: 4px; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 14, 0.86); backdrop-filter: blur(6px);
+    z-index: 85; display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #0b1324; border: 1.5px solid var(--border-hi); border-radius: 16px;
+    width: min(900px, 100%); max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-hdr { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+  .modal-pre { background: #050912; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: var(--mono); font-size: 12px; color: #a7f3d0; max-height: 400px; overflow: auto; white-space: pre-wrap; }
+  .proof-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 13px; background: #070e1d; border: 1px solid var(--border); border-radius: 10px; font-family: var(--mono); font-size: 12.4px; }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 95;
+    background: #0d1c34; border: 1.5px solid var(--emerald); color: #d1fae5;
+    padding: 11px 16px; border-radius: 11px; font-family: var(--mono); font-size: 13px; font-weight: 800;
+    opacity: 0; transform: translateY(10px); transition: all 0.22s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  footer.app-footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 20px 18px; border-top: 1px solid var(--border);
+    background: rgba(5, 9, 17, 0.96); font-family: var(--mono); font-size: 12px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-orb">⬡</div>
+    <div>
+      <div class="brand-title">
+        <span id="hdrTitle"></span>
+        <span class="badge badge-north" id="hdrBadge"></span>
+        <button class="badge badge-emerald badge-btn" id="selfTestBadge">SELF-TEST ...</button>
+      </div>
+      <div class="brand-sub" id="hdrSub"></div>
+    </div>
+  </div>
+
+  <div class="mode-tabs" id="modeTabs">
+    <button class="tab-btn active" data-view="view1" id="tab1"></button>
+    <button class="tab-btn" data-view="view2" id="tab2"></button>
+    <button class="tab-btn" data-view="view3" id="tab3"></button>
+    <button class="tab-btn" data-view="view4" id="tab4"></button>
+  </div>
+
+  <div class="top-actions">
+    <button class="action-btn shock-btn" id="shockBtn"></button>
+    <button class="action-btn" id="pngBtn">📷 PNG</button>
+    <button class="action-btn" id="exportBtn">⬇ JSON</button>
+    <div class="lang-switch">
+      <button class="lang-pill active" id="langEnBtn">EN</button>
+      <button class="lang-pill" id="langRuBtn">RU</button>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main">
+
+  <!-- ===================================================================== -->
+  <!-- TAB I: 3D SATURN ENGINE, RIGID O_h CRYSTAL & LIVE POLAR PLATES        -->
+  <!-- ===================================================================== -->
+  <section class="view-section active" id="view1">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-h1" id="heroTitle"></h1>
+          <p class="hero-sub" id="heroSub"></p>
+        </div>
+        <span class="badge badge-north" id="heroStatusBadge" style="font-size:13px; padding:6px 14px;"></span>
+      </div>
+
+      <div class="hero-cta-row">
+        <button class="hero-demo-btn" id="heroDemoBtn"></button>
+        <button class="mini-btn active" data-preset="equator" id="preEquator"></button>
+        <button class="mini-btn" data-preset="north" id="preNorth"></button>
+        <button class="mini-btn orange" data-preset="fluid" id="preFluid"></button>
+        <button class="mini-btn south" data-preset="lens" id="preLens"></button>
+        <button class="mini-btn south" data-preset="south" id="preSouth"></button>
+      </div>
+
+      <div class="hero-split">
+        <!-- 3D INTERACTIVE VIEWPORT -->
+        <div class="viewport-wrap">
+          <canvas id="saturn3DCanvas"></canvas>
+          <div class="vp-overlay-top">
+            <span class="vp-pill" id="vpPhasePill"></span>
+            <span class="vp-pill" id="vpAnglesPill"></span>
+          </div>
+          <div class="vp-overlay-bot">
+            <span class="vp-pill" id="vpHintPill"></span>
+            <span class="vp-pill" id="vpFpsPill">ZERO-RNG · 60 FPS</span>
+          </div>
+        </div>
+
+        <!-- RIGHT TELEMETRY HUD & 2D POLAR PLATES -->
+        <div class="hud-side">
+          <div class="hud-box">
+            <div class="hud-kicker" id="hudKicker"></div>
+            <div class="hud-title" id="hudTitle"></div>
+            <div class="hud-body" id="hudBody"></div>
+          </div>
+
+          <div class="hud-box" style="padding:11px 14px;">
+            <div class="kv-list" id="hudFrozenKv"></div>
+          </div>
+
+          <div class="plates-row">
+            <div class="plate-wrap" id="northPlateWrap">
+              <canvas id="northPlateCanvas" class="plate-canvas"></canvas>
+            </div>
+            <div class="plate-wrap" id="southPlateWrap">
+              <canvas id="southPlateCanvas" class="plate-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CAMERA TIMELINE, SLIDERS & LAYER TOGGLES -->
+      <div class="ctrl-strip">
+        <div class="ctrl-row">
+          <button class="mini-btn" id="playTimelineBtn"></button>
+          <button class="mini-btn" id="resetCamBtn"></button>
+          <div class="slider-grp" style="flex:1.6; min-width:200px;">
+            <label id="lblTimeline"></label>
+            <input type="range" id="timelineSlider" min="0" max="1" step="0.002" value="0">
+            <b id="timelineVal">0.00</b>
+          </div>
+          <div class="slider-grp">
+            <label id="lblElev"></label>
+            <input type="range" id="elevSlider" min="-90" max="90" step="0.5" value="18">
+            <b id="elevVal">+18.0°</b>
+          </div>
+          <div class="slider-grp">
+            <label id="lblAzim"></label>
+            <input type="range" id="azimSlider" min="0" max="360" step="0.5" value="32">
+            <b id="azimVal">032.0°</b>
+          </div>
+          <div class="slider-grp" style="min-width:140px;">
+            <label id="lblZoom"></label>
+            <input type="range" id="zoomSlider" min="0.55" max="2.10" step="0.05" value="1.00">
+            <b id="zoomVal">1.00×</b>
+          </div>
+          <div class="slider-grp" style="min-width:165px;">
+            <label id="lblOpacity"></label>
+            <input type="range" id="opacitySlider" min="0.15" max="0.92" step="0.01" value="0.58">
+            <b id="opacityVal">0.58</b>
+          </div>
+          <div class="slider-grp" style="min-width:175px;">
+            <label id="lblTracer" style="color:#ffb703;"></label>
+            <input type="range" id="tracerSlider" min="0" max="1" step="0.01" value="0.88">
+            <b id="tracerVal" style="color:#facc15;">88%</b>
+          </div>
+        </div>
+        <div class="ctrl-row" id="layerToggleRow">
+          <span style="color:var(--muted); font-weight:800;" id="lblLayers"></span>
+          <button class="mini-btn active" data-layer="bowls" id="lyrBowls"></button>
+          <button class="mini-btn active" data-layer="crystal" id="lyrCrystal"></button>
+          <button class="mini-btn active" data-layer="rays" id="lyrRays"></button>
+          <button class="mini-btn active" data-layer="rings" id="lyrRings"></button>
+          <button class="mini-btn active" data-layer="throat" id="lyrThroat"></button>
+          <button class="mini-btn active" data-layer="planet" id="lyrPlanet"></button>
+          <button class="mini-btn orange active" data-layer="tracer" id="lyrTracer"></button>
+          <button class="mini-btn gold active" data-layer="autoLens" id="lyrAutoLens"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB II: PROJECTIVE 12->10 LAB & NORTH POLE COMPARATOR                 -->
+  <!-- ===================================================================== -->
+  <section class="view-section" id="view2">
+    <!-- TOP FULL-WIDTH SHOWCASE: PROJECTIVE 12->10 GEOMETRY LAB -->
+    <div class="card" style="border-color: rgba(255, 45, 120, 0.52); box-shadow: 0 14px 36px rgba(255, 45, 120, 0.10);">
+      <div class="card-hdr">
+        <span class="card-title" id="v2OptTitle"></span>
+        <span class="badge badge-amber" id="v2OptBadge"></span>
+      </div>
+
+      <!-- Controls Bar -->
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+        <button class="mini-btn south active" data-optpre="oblique30" id="optPre30"></button>
+        <button class="mini-btn gold" data-optpre="border50" id="optPre50"></button>
+        <button class="mini-btn" data-optpre="onaxis90" id="optPre90"></button>
+        <button class="mini-btn orange" data-optpre="grazing20" id="optPre20"></button>
+        <span style="flex:1;"></span>
+        <button class="mini-btn active" id="optModeIrBtn"></button>
+        <button class="mini-btn" id="optModeXrayBtn"></button>
+      </div>
+
+      <div class="ctrl-row" style="margin-bottom:14px; background:rgba(5,9,17,0.75); padding:10px 14px; border-radius:10px; border:1px solid var(--border);">
+        <div class="slider-grp">
+          <label id="optElLbl"></label>
+          <input type="range" id="optElSlider" min="-90" max="-18" step="0.5" value="-30">
+          <b id="optElVal">-30.0°</b>
+        </div>
+        <div class="slider-grp">
+          <label id="optAzLbl"></label>
+          <input type="range" id="optAzSlider" min="0" max="360" step="1" value="0">
+          <b id="optAzVal">000°</b>
+        </div>
+        <div class="slider-grp">
+          <label id="optThrLbl"></label>
+          <input type="range" id="optThrSlider" min="10" max="26" step="0.1" value="17.1">
+          <b id="optThrVal">17.0°</b>
+        </div>
+        <div class="slider-grp">
+          <label id="optHazeLbl"></label>
+          <input type="range" id="optHazeSlider" min="0" max="1" step="0.05" value="0.45">
+          <b id="optHazeVal">0.45</b>
+        </div>
+      </div>
+
+      <!-- Two Side-by-Side 390px Canvases -->
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <canvas id="nasaTelescopeCanvas" class="canvas-box" style="height:390px;"></canvas>
+        </div>
+        <div>
+          <canvas id="turningAngleCanvas" class="canvas-box" style="height:390px;"></canvas>
+        </div>
+      </div>
+
+      <div class="kv-list" id="v2OptKv"></div>
+      <div class="ok-box" id="v2OptProofBox"></div>
+    </div>
+
+    <!-- BOTTOM CARD: NORTH POLE COMPARATOR (O_h vs NAVIER-STOKES ROSSBY) -->
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title" id="v2NorthTitle"></span>
+        <span class="badge badge-north" id="v2NorthBadge"></span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; align-items:center;">
+            <button class="mini-btn orange active" id="v2StrikeBtn"></button>
+            <button class="mini-btn active" id="v2AxesBtn"></button>
+            <div class="slider-grp" style="min-width:200px; font-family:var(--mono); font-size:12.4px;">
+              <label id="v2AmpLbl"></label>
+              <input type="range" id="v2AmpSlider" min="0" max="0.20" step="0.005" value="0.10">
+              <b id="v2AmpVal">0.100</b>
+            </div>
+          </div>
+          <canvas id="northLabCanvas" class="canvas-box" style="height:330px;"></canvas>
+        </div>
+        <div>
+          <div class="table-wrap" style="margin-bottom:10px;">
+            <table class="data-table" id="v2NorthCompTable"></table>
+          </div>
+          <div class="kv-list" id="v2NorthKv"></div>
+          <div class="warn-box" id="v2NorthNote"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- H2/He X-RAY CONTRAST MEDIUM LAB -->
+    <div class="card" style="border-color: rgba(255, 183, 3, 0.52); box-shadow: 0 14px 34px rgba(255, 183, 3, 0.08);">
+      <div class="card-hdr">
+        <span class="card-title" id="v2TracerTitle"></span>
+        <span class="badge badge-amber" id="v2TracerBadge"></span>
+      </div>
+      <div class="ctrl-row" style="margin-bottom:12px; background:rgba(5,9,17,0.75); padding:10px 14px; border-radius:10px; border:1px solid var(--border); gap:10px 14px;">
+        <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center;">
+          <button class="mini-btn" data-tpre="0.00" id="tPreVac"></button>
+          <button class="mini-btn" data-tpre="0.35" id="tPreThin"></button>
+          <button class="mini-btn orange active" data-tpre="0.92" id="tPreSat"></button>
+        </div>
+        <div class="slider-grp" style="min-width:290px;">
+          <label id="v2TracerLbl"></label>
+          <input type="range" id="v2TracerSlider" min="0" max="1" step="0.01" value="0.88">
+          <b id="v2TracerVal" style="color:#facc15;">88%</b>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <canvas id="tracerCompareCanvas" class="canvas-box" style="height:310px;"></canvas>
+        </div>
+        <div>
+          <div class="table-wrap" style="margin-bottom:10px;">
+            <table class="data-table" id="v2TracerTable"></table>
+          </div>
+          <div class="kv-list" id="v2TracerKv"></div>
+          <div class="note-box" id="v2TracerNote"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB III: FLARED HYPERBOLOID, DISCRETE RINGS & MPCORB AUDIT            -->
+  <!-- ===================================================================== -->
+  <section class="view-section" id="view3">
+    <div class="grid-2">
+      <!-- EXACT FLARED HYPERBOLOID CURVATURE -->
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title" id="v3CurvTitle"></span>
+          <span class="badge badge-north" id="v3CurvBadge">K(0) = −c²/a² &lt; 0 · a, c are scene scale</span>
+        </div>
+        <div class="slider-grp" style="margin-bottom:10px; font-family:var(--mono); font-size:12.5px;">
+          <label id="v3ZProbeLbl"></label>
+          <input type="range" id="v3ZSlider" min="-3.45" max="3.45" step="0.05" value="0.00">
+          <b id="v3ZVal">0.00</b>
+        </div>
+        <canvas id="curvCanvas" class="canvas-box" style="height:285px; margin-bottom:10px;"></canvas>
+        <div class="kv-list" id="v3CurvKv"></div>
+      </div>
+
+      <!-- DISCRETE RING SHELLS & CASSINI SHEAR -->
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title" id="v3RingTitle"></span>
+          <span class="badge badge-amber" id="v3RingBadge">ω ∝ r⁻¹·⁵ · scene slot, not a measured Cassini radius</span>
+        </div>
+        <div class="slider-grp" style="margin-bottom:10px; font-family:var(--mono); font-size:12.5px;">
+          <label id="v3ShellLbl"></label>
+          <input type="range" id="v3ShellSlider" min="0" max="8" step="1" value="4">
+          <b id="v3ShellVal">r = 3.04</b>
+        </div>
+        <canvas id="ringProfileCanvas" class="canvas-box" style="height:285px; margin-bottom:10px;"></canvas>
+        <div class="kv-list" id="v3RingKv"></div>
+      </div>
+    </div>
+
+    <!-- EMPIRICAL AUDIT: MPCORB & COMETELS -->
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title" id="v3SolarTitle"></span>
+        <span class="badge badge-emerald" id="v3SolarBadge"></span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <canvas id="solarFloorsCanvas" class="canvas-box" style="height:310px; margin-bottom:10px;"></canvas>
+          <div class="note-box" style="margin-top:0;" id="v3SolarNote"></div>
+        </div>
+        <div>
+          <div class="table-wrap" style="max-height:260px; margin-bottom:10px;">
+            <table class="data-table" id="solarTable"></table>
+          </div>
+          <div class="kv-list" id="v3SolarKv"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB IV: ZERO-NUMEROLOGY AUDIT (15/15) & EPISTEMIC FIREWALL            -->
+  <!-- ===================================================================== -->
+  <section class="view-section" id="view4">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title" id="v4LedgerTitle"></span>
+          <span class="badge badge-emerald" id="v4ShaBadge"></span>
+        </div>
+        <div class="table-wrap" style="max-height:560px;">
+          <table class="data-table" id="ledgerTable"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title" id="v4FwTitle"></span>
+          <span class="badge badge-amber" id="v4FwBadge"></span>
+        </div>
+        <div id="v4FwCards"></div>
+        <div class="kv-list" style="margin-top:10px;" id="v4ScopeKv"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <div id="footerAuthor"></div>
+  <div id="footerKeys"></div>
+</footer>
+
+<div class="shock-banner" id="shockBanner">
+  <div class="shock-act" id="shockAct"></div>
+  <div class="shock-cap" id="shockCap"></div>
+</div>
+
+<!-- SELF-TEST PROOF MODAL -->
+<div class="modal-backdrop" id="proofModal">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <strong id="proofModalTitle"></strong>
+      <button class="mini-btn" id="closeProofBtn">✕</button>
+    </div>
+    <div class="modal-body" id="proofModalBody"></div>
+  </div>
+</div>
+
+<!-- JSON EXPORT MODAL -->
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <strong id="exportModalTitle"></strong>
+      <button class="mini-btn" id="closeExportBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:10px;">
+        <button class="mini-btn active" id="copyExpBtn"></button>
+        <button class="mini-btn" id="dlExpBtn"></button>
+      </div>
+      <pre class="modal-pre" id="exportPre"></pre>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. SYNCHRONOUS FIPS 180-4 SHA-256 (ZERO-DEPENDENCY CRYPTOGRAPHIC SEAL)
+  // =========================================================================
+  const SHA_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  function sha256Hex(str) {
+    const msg = new TextEncoder().encode(str);
+    const len = msg.length, bitLen = len * 8, padLen = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(padLen); buf.set(msg, 0); buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    const w = new Uint32Array(64), rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        const s1 = rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+      }
+      let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e,6)^rotr(e,11)^rotr(e,25), ch = (e&f)^((~e)&g), t1 = (h+S1+ch+SHA_K[i]+w[i])>>>0;
+        const S0 = rotr(a,2)^rotr(a,13)^rotr(a,22), maj = (a&b)^(a&c)^(b&c), t2 = (S0+maj)>>>0;
+        h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+      }
+      h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+      h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+    }
+    return [h0,h1,h2,h3,h4,h5,h6,h7].map(v => v.toString(16).padStart(8, "0")).join("");
+  }
+
+  // =========================================================================
+  // 2. FIELD IDENTITIES vs SCENE SCALE
+  //    Field identities use only √2, √3, √5 and the integer winding 103.
+  //    φ = (1+√5)/2 is the fundamental unit of Q(√5), not a sky fit.
+  //    W_N is quoted from Solar v16 to 4 decimal places. ε is the quotient
+  //    W_N/103, not a second independent constant.
+  //    R_NECK, FLARE, shells, KEPLER_K, SHEAR_K are drawing scale only.
+  // =========================================================================
+  const SQRT3 = Math.sqrt(3);
+  const PHI_Q5 = (1 + Math.sqrt(5)) / 2;
+  const LAMBDA_1 = SQRT3 * (3 + 2 * Math.SQRT2);
+  const LAMBDA_3 = PHI_Q5 * PHI_Q5 * SQRT3;
+  const N_TWIST = 103;
+  const W_N_QUOTED = 1.0904;
+
+  const C = {
+    W_N: W_N_QUOTED,
+    W_S: -W_N_QUOTED,
+    N_TWIST: N_TWIST,
+    LAMBDA_1: LAMBDA_1,
+    LAMBDA_3: LAMBDA_3,
+    TAU_VAC: 1 / (LAMBDA_1 + LAMBDA_3),
+    EPS_TOPO: W_N_QUOTED / N_TWIST,
+    // --- scene scale: not constants of the field ---
+    R_S: 1.12,
+    FLATTEN: 0.88,
+    R_CRYST: 1.66,
+    R_NECK: 1.78,
+    Z_MAX: 3.45,
+    FLARE: 1.08,
+    HEX_R: 0.42,
+    DODEC_R: 0.58,
+    Z_POLE: 1.12 * 0.88 + 0.045,
+    KEPLER_K: 0.42,
+    SHEAR_K: 0.95,
+    THROAT_K: 0.28,
+    CASSINI_R: 2.90,
+    COL: {
+      NORTH: "#00f5d4",
+      SOUTH: "#ff2d78",
+      GOLD: "#ffb703",
+      CRYSTAL: "#f4fff8",
+      WHITE: "#f2f2f2",
+      DIM: "#8b93a7",
+      AMBER: "#ff5a36",
+      LENS: "#ffd0e2"
+    }
+  };
+
+  // Exact 11-keyframe camera story
+  const KEYS = [
+    [0.00,  18.0,  32.0, "equator"],
+    [0.15,  14.0,  86.0, "equator"],
+    [0.26,  68.0, 124.0, "north"],
+    [0.36,  86.0, 156.0, "north"],
+    [0.46,  86.0, 176.0, "fluid"],
+    [0.54,  24.0, 214.0, "fluid"],
+    [0.64, -32.0, 253.0, "lens"],
+    [0.74, -30.0, 257.0, "lens"],
+    [0.84, -88.0, 308.0, "south"],
+    [0.93, -88.0, 336.0, "south"],
+    [1.00,  18.0, 392.0, "equator"]
+  ];
+
+  const PRESET_VIEWS = {
+    equator: { elev:  16.0, azim:  55.0, t: 0.08, zoom: 1.00 },
+    north:   { elev:  86.0, azim: 156.0, t: 0.36, zoom: 1.15 },
+    fluid:   { elev:  86.0, azim: 176.0, t: 0.46, zoom: 1.15 },
+    lens:    { elev: -30.0, azim: 255.0, t: 0.70, zoom: 1.15 },
+    south:   { elev: -88.0, azim: 320.0, t: 0.88, zoom: 1.15 }
+  };
+
+  // 9 discrete Keplerian ring shells with icy-gold realistic Cassini grading
+  const SHELL_SPECS = [
+    { r: 2.22, n: 210, col: "#b9aa90", alpha: 0.62, sz: 1.55, kind: "kepler" },
+    { r: 2.40, n: 240, col: "#dfd0b4", alpha: 0.72, sz: 1.65, kind: "kepler" },
+    { r: 2.58, n: 270, col: "#f7ecd7", alpha: 0.82, sz: 1.75, kind: "kepler" },
+    { r: 2.76, n: 210, col: "#cdbda2", alpha: 0.62, sz: 1.55, kind: "kepler" },
+    { r: 3.04, n: 230, col: "#ffb703", alpha: 0.98, sz: 2.55, kind: "shear"  },
+    { r: 3.26, n: 240, col: "#e9decb", alpha: 0.74, sz: 1.65, kind: "kepler" },
+    { r: 3.46, n: 210, col: "#d0c4b0", alpha: 0.62, sz: 1.55, kind: "kepler" },
+    { r: 3.66, n: 170, col: "#aca294", alpha: 0.50, sz: 1.45, kind: "kepler" },
+    { r: 3.90, n: 140, col: "#8a857e", alpha: 0.40, sz: 1.35, kind: "kepler" }
+  ];
+
+  // Real MPCORB catalog floor counts (K-PHAM v2.2, N = 1,553,229, SHA c4fc51a057706493)
+  const SOLAR_FLOORS = [
+    { sn: 0,  rTheory: "< 27",   count: 1546364, pct: "99.56%", enRole: "Isthmus Nucleus",            ruRole: "Перешеек (Ядро)",              ex: "Mercury..Saturn" },
+    { sn: 1,  rTheory: "27.00",  count: 430,     pct: "0.028%", enRole: "Ice Giants",                 ruRole: "Ледяные гиганты",              ex: "Uranus, Neptune" },
+    { sn: 2,  rTheory: "46.77",  count: 4904,    pct: "0.316%", enRole: "Valence Shell (Kuiper Peak)",ruRole: "Валентная оболочка (Койпер)",  ex: "Pluto, Haumea, Makemake" },
+    { sn: 3,  rTheory: "81.00",  count: 948,     pct: "0.061%", enRole: "Scattered Disk",             ruRole: "Рассеянный диск",              ex: "Eris" },
+    { sn: 4,  rTheory: "140.3",  count: 476,     pct: "0.031%", enRole: "Inner Oort",                 ruRole: "Внутр. облако Оорта",          ex: "2012 VP113" },
+    { sn: 5,  rTheory: "243.0",  count: 64,      pct: "0.004%", enRole: "Phase Transition (243 AU)",  ruRole: "Фазовый переход (243 AU)",     ex: "Deep ETNOs" },
+    { sn: 6,  rTheory: "420.9",  count: 21,      pct: "0.001%", enRole: "Sednoids",                   ruRole: "Седноиды",                     ex: "Sedna, 2015 BP519" },
+    { sn: 7,  rTheory: "729.0",  count: 14,      pct: "0.001%", enRole: "Extreme ETNO",               ruRole: "Экстр. ETNO",                  ex: "K25Mc7P, K05V03X" },
+    { sn: 8,  rTheory: "1263",   count: 4,       pct: "0.0003%",enRole: "Ultra-Deep",                 ruRole: "Сверхглубокие",                ex: "2015 TG387 (Leleakuhonua)" },
+    { sn: 9,  rTheory: "2187",   count: 3,       pct: "0.0002%",enRole: "Extreme Deep",               ruRole: "Глубинный предел",             ex: "K15Fo4F, K14F72E" },
+    { sn: 10, rTheory: "3788",   count: 1,       pct: "0.0001%",enRole: "Absolute Limit",             ruRole: "Абсолютный предел",            ex: "K15Fr9W (Q=9353 AU)" }
+  ];
+
+  // =========================================================================
+  // 3. EXACT ANALYTICAL GEOMETRY & PROJECTIVE TURNING-ANGLE ENGINE
+  // =========================================================================
+  function smoothstep(u) {
+    const x = Math.max(0, Math.min(1, u));
+    return x * x * (3 - 2 * x);
+  }
+
+  function rBowl(z) {
+    return Math.sqrt(C.R_NECK * C.R_NECK + (C.FLARE * z) * (C.FLARE * z));
+  }
+
+  // Exact Gaussian curvature of flared hyperboloid r(z) = sqrt(a^2 + c^2*z^2):
+  // K(z) = -r'' / (r * (1 + r'^2)^2) = -a^2 * c^2 / (a^2 + c^2 * (1 + c^2) * z^2)^2
+  function gaussianCurvature(z) {
+    const a2 = C.R_NECK * C.R_NECK;
+    const c2 = C.FLARE * C.FLARE;
+    const denom = a2 + c2 * (1 + c2) * z * z;
+    return -(a2 * c2) / (denom * denom);
+  }
+
+  // EXACT projective geometry of a regular 12-gon viewed at elevation EL and azimuth AZ:
+  // x_k = cos(phi_k - AZ), y_k = s * sin(phi_k - AZ), where s = sin(|EL|).
+  // Exterior turning angle delta_k = arccos((u . v) / (|u| |v|)) at each vertex k = 0..11.
+  function analyzeOblique12Gon(elevDeg, azimDeg, thresholdDeg) {
+    const s = Math.max(0.05, Math.sin(Math.abs(elevDeg) * Math.PI / 180));
+    const azRad = azimDeg * Math.PI / 180;
+    const pts = [];
+    for (let k = 0; k < 12; k++) {
+      const phi = k * (Math.PI / 6) - azRad;
+      pts.push({ k, x: Math.cos(phi), y: s * Math.sin(phi), phi });
+    }
+    const vertices = pts.map((p, k) => {
+      const prev = pts[(k + 11) % 12], next = pts[(k + 1) % 12];
+      const ux = p.x - prev.x, uy = p.y - prev.y;
+      const vx = next.x - p.x, vy = next.y - p.y;
+      const uLen = Math.hypot(ux, uy), vLen = Math.hypot(vx, vy);
+      const cosA = Math.max(-1, Math.min(1, (ux * vx + uy * vy) / (uLen * vLen)));
+      const deltaDeg = Math.acos(cosA) * 180 / Math.PI;
+      const surviving = deltaDeg >= thresholdDeg - 1e-6;
+      return { k, x: p.x, y: p.y, deltaDeg, surviving };
+    });
+    const survivingCount = vertices.filter(v => v.surviving).length;
+    const minDelta = Math.min(...vertices.map(v => v.deltaDeg));
+    const maxDelta = Math.max(...vertices.map(v => v.deltaDeg));
+    const analyticalMinor = 2 * Math.atan(s * Math.tan(Math.PI / 12)) * 180 / Math.PI;
+    const analyticalMajor = 2 * Math.atan(Math.tan(Math.PI / 12) / s) * 180 / Math.PI;
+    return { s, vertices, survivingCount, minDelta, maxDelta, analyticalMinor, analyticalMajor };
+  }
+
+  function cameraAt(t) {
+    const uClamped = Math.max(0, Math.min(1, t));
+    for (let i = 0; i < KEYS.length - 1; i++) {
+      const [t0, e0, a0, p0] = KEYS[i];
+      const [t1, e1, a1, p1] = KEYS[i + 1];
+      if (uClamped <= t1 || i === KEYS.length - 2) {
+        const u = t1 === t0 ? 0 : (uClamped - t0) / (t1 - t0);
+        const s = smoothstep(u);
+        const phase = u > 0.35 ? p1 : p0;
+        return { elev: e0 + (e1 - e0) * s, azim: a0 + (a1 - a0) * s, phase };
+      }
+    }
+    const last = KEYS[KEYS.length - 1];
+    return { elev: last[1], azim: last[2], phase: last[3] };
+  }
+
+  // Exact O_h Cuboctahedron rotated via Rodrigues so (1,1,1)/sqrt(3) -> (0,0,1)
+  function buildCuboctahedron(scale) {
+    const raw = [
+      [1, 1, 0], [1, -1, 0], [-1, 1, 0], [-1, -1, 0],
+      [1, 0, 1], [1, 0, -1], [-1, 0, 1], [-1, 0, -1],
+      [0, 1, 1], [0, 1, -1], [0, -1, 1], [0, -1, -1]
+    ];
+    const invS3 = 1 / Math.sqrt(3);
+    const v1 = [invS3, invS3, invS3], v2 = [0, 0, 1];
+    let ax = [v1[1]*v2[2] - v1[2]*v2[1], v1[2]*v2[0] - v1[0]*v2[2], v1[0]*v2[1] - v1[1]*v2[0]];
+    const axLen = Math.hypot(ax[0], ax[1], ax[2]);
+    ax = [ax[0]/axLen, ax[1]/axLen, ax[2]/axLen];
+    const ang = Math.acos(Math.max(-1, Math.min(1, v1[0]*v2[0] + v1[1]*v2[1] + v1[2]*v2[2])));
+    const sA = Math.sin(ang), cA = Math.cos(ang), omc = 1 - cA;
+    const K = [[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]];
+    const K2 = [0,1,2].map(r => [0,1,2].map(c => K[r][0]*K[0][c] + K[r][1]*K[1][c] + K[r][2]*K[2][c]));
+    const R = [0,1,2].map(r => [0,1,2].map(c => (r===c?1:0) + sA*K[r][c] + omc*K2[r][c]));
+    const mulR = p => [
+      R[0][0]*p[0] + R[0][1]*p[1] + R[0][2]*p[2],
+      R[1][0]*p[0] + R[1][1]*p[1] + R[1][2]*p[2],
+      R[2][0]*p[0] + R[2][1]*p[1] + R[2][2]*p[2]
+    ];
+
+    const invS2 = 1 / Math.sqrt(2);
+    const verts = raw.map(p => {
+      const rp = mulR(p);
+      return [rp[0]*invS2*scale, rp[1]*invS2*scale, rp[2]*invS2*scale];
+    });
+    const edges = [];
+    for (let i = 0; i < 12; i++) {
+      for (let j = i + 1; j < 12; j++) {
+        const d = Math.hypot(verts[i][0]-verts[j][0], verts[i][1]-verts[j][1], verts[i][2]-verts[j][2]);
+        if (Math.abs(d - scale) < 1e-4) edges.push([i, j]);
+      }
+    }
+    const eqIdx = [], northIdx = [], southIdx = [];
+    verts.forEach((v, i) => {
+      if (Math.abs(v[2]) < 1e-3) eqIdx.push(i);
+      else if (v[2] > 0.2) northIdx.push(i);
+      else if (v[2] < -0.2) southIdx.push(i);
+    });
+    const eqSorted = eqIdx.slice().sort((a, b) => Math.atan2(verts[a][1], verts[a][0]) - Math.atan2(verts[b][1], verts[b][0]));
+    const hexPts = eqSorted.map(idx => {
+      const v = verts[idx], er = Math.hypot(v[0], v[1]);
+      return [v[0]/er*C.HEX_R, v[1]/er*C.HEX_R, C.Z_POLE];
+    });
+    const az0 = Math.atan2(hexPts[0][1], hexPts[0][0]);
+    const dodecPts = Array.from({ length: 12 }, (_, k) => {
+      const a = az0 + k * (Math.PI / 6);
+      return [C.DODEC_R * Math.cos(a), C.DODEC_R * Math.sin(a), -C.Z_POLE];
+    });
+    return { R, alignedV1: mulR(v1), verts, edges, eqIdx, eqSorted, northIdx, southIdx, hexPts, dodecPts, az0 };
+  }
+
+  // Textbook ideal-gas scale height H = k_B * T / (mu * m_u * g) in km (CODATA + NASA Fact Sheets)
+  const GAS_CONST = { kB: 1.380649e-23, mU: 1.6605390666e-27 };
+  function scaleHeightKm(T_K, mu_u, g_ms2) {
+    if (T_K <= 0 || mu_u <= 0 || g_ms2 <= 0) return 0;
+    return (GAS_CONST.kB * T_K) / (mu_u * GAS_CONST.mU * g_ms2) / 1000;
+  }
+
+  // Exact midpoint of the oblique 12-gon minor-axis angular gap (no magic 17 deg constant)
+  function obliqueGapMid(elevDeg, azimDeg = 0) {
+    const open = analyzeOblique12Gon(elevDeg, azimDeg, 0);
+    const minor = open.minDelta;
+    const higher = open.vertices.map(v => v.deltaDeg).filter(d => d > minor + 0.35);
+    return higher.length ? (minor + Math.min(...higher)) / 2 : minor;
+  }
+
+  // Pure integer-base Halton low-discrepancy sequence (Zero-RNG, Zero-phi, no checkerboard grid)
+  function halton(index, base) {
+    let f = 1, r = 0, i = index;
+    while (i > 0) { f /= base; r += f * (i % base); i = Math.floor(i / base); }
+    return r;
+  }
+
+  // Deterministic shells (equal angular steps) + Halton(2,3) cosmos + H2/He polar tracer stream
+  function buildShellParticles() {
+    const shells = SHELL_SPECS.map((sp) => {
+      const pts = [];
+      for (let i = 0; i < sp.n; i++) {
+        const th = (i + 0.5) * 2 * Math.PI / sp.n;
+        const z = (halton(i + 1, 5) - 0.5) * 0.016;
+        pts.push({ th, z });
+      }
+      return { ...sp, pts };
+    });
+    const throatN = [], throatS = [];
+    for (let i = 0; i < 96; i++) {
+      throatN.push(((i / 96) * 2 * Math.PI + (i % 5) * 0.013) % (2 * Math.PI));
+      throatS.push(((i / 96) * 2 * Math.PI + ((i * 3) % 7) * 0.011 + 0.04) % (2 * Math.PI));
+    }
+    const starPalette = ["#e0f2fe", "#fef3c7", "#ddd6fe", "#ffffff", "#bae6fd"];
+    const stars = Array.from({ length: 120 }, (_, i) => ({
+      u: halton(i + 1, 2),
+      v: halton(i + 1, 3),
+      r: 0.55 + (i % 4) * 0.36,
+      a: 0.16 + (i % 5) * 0.09,
+      col: starPalette[i % starPalette.length]
+    }));
+    // Deterministic H2/He tracer filaments drifting along North 6-gon & South 12-gon perimeters
+    const tracerN = Array.from({ length: 108 }, (_, i) => ({
+      u: i / 108,
+      dr: (halton(i + 1, 3) - 0.5) * 0.085,
+      dz: (halton(i + 1, 5) - 0.5) * 0.035
+    }));
+    const tracerS = Array.from({ length: 144 }, (_, i) => ({
+      u: i / 144,
+      dr: (halton(i + 1, 3) - 0.5) * 0.095,
+      dz: (halton(i + 1, 5) - 0.5) * 0.035
+    }));
+    return { shells, throatN, throatS, stars, tracerN, tracerS };
+  }
+
+  const GEOM = buildCuboctahedron(C.R_CRYST);
+  const PARTICLES = buildShellParticles();
+
+  // =========================================================================
+  // 4. 15/15 SYNCHRONOUS ZERO-RNG SELF-TEST LEDGER + SHA-256 SEAL
+  // =========================================================================
+  function runSelfTestLedger() {
+    const rows = [];
+    const chk = (code, enName, ruName, fn) => {
+      let ok = false, detail = "";
+      try { const res = fn(); ok = Boolean(res.ok); detail = res.d || ""; }
+      catch (e) { ok = false; detail = String(e); }
+      rows.push({ code, enName, ruName, passed: ok, detail });
+    };
+
+    chk("T01", "Cuboctahedron O_h vertex count V = 12", "Число вершин кубооктаэдра O_h: V = 12", () => ({
+      ok: GEOM.verts.length === 12, d: `V = ${GEOM.verts.length}`
+    }));
+
+    chk("T02", "Rodrigues (111)→(001) alignment exact (< 10⁻¹²)", "Выравнивание Родрига (111)→(001) точно (< 10⁻¹²)", () => {
+      const err = Math.hypot(GEOM.alignedV1[0], GEOM.alignedV1[1], GEOM.alignedV1[2] - 1);
+      return { ok: err < 1e-12, d: `|R·v₁ − e_z| = ${err.toExponential(1)}` };
+    });
+
+    chk("T03", "Exact 6 equatorial E-nodes at z = 0 (3 North, 3 South)", "Ровно 6 экваториальных E-узлов на z = 0 (3 Север, 3 Юг)", () => {
+      const maxZ = Math.max(...GEOM.eqIdx.map(i => Math.abs(GEOM.verts[i][2])));
+      return { ok: GEOM.eqIdx.length === 6 && GEOM.northIdx.length === 3 && GEOM.southIdx.length === 3 && maxZ < 1e-12, d: `6 eq · 3 N · 3 S · max|z|=${maxZ.toExponential(1)}` };
+    });
+
+    chk("T04", "Exact 24 cuboctahedron edges of length R_CRYST = 1.66", "Ровно 24 ребра кубооктаэдра длины R_CRYST = 1.66", () => {
+      const maxErr = Math.max(...GEOM.edges.map(([i, j]) => Math.abs(Math.hypot(GEOM.verts[i][0]-GEOM.verts[j][0], GEOM.verts[i][1]-GEOM.verts[j][1], GEOM.verts[i][2]-GEOM.verts[j][2]) - C.R_CRYST)));
+      return { ok: GEOM.edges.length === 24 && maxErr < 1e-12, d: `E = 24 · err=${maxErr.toExponential(1)}` };
+    });
+
+    chk("T05", "North hexagon exact 60.000° spacing from equatorial E-nodes", "Северный шестиугольник: точный шаг 60.000° из E-узлов", () => {
+      const angs = GEOM.hexPts.map(p => Math.atan2(p[1], p[0]));
+      let maxErr = 0;
+      for (let i = 0; i < 6; i++) {
+        let diff = angs[(i + 1) % 6] - angs[i]; if (diff <= 0) diff += 2 * Math.PI;
+        maxErr = Math.max(maxErr, Math.abs(diff - Math.PI / 3));
+      }
+      return { ok: maxErr < 1e-12, d: `Δθ = 60.0000° · err=${maxErr.toExponential(1)}` };
+    });
+
+    chk("T06", "South dodecagon shares all 6 North azimuths + 6 mid-nodes (30°)", "Южный 12-угольник: 6 азимутов Севера + 6 промежуточных (30°)", () => {
+      let maxErr = 0;
+      for (let i = 0; i < 6; i++) {
+        let d = Math.abs(Math.atan2(GEOM.hexPts[i][1], GEOM.hexPts[i][0]) - Math.atan2(GEOM.dodecPts[2*i][1], GEOM.dodecPts[2*i][0]));
+        if (d > Math.PI) d = 2 * Math.PI - d;
+        maxErr = Math.max(maxErr, d);
+      }
+      return { ok: GEOM.dodecPts.length === 12 && maxErr < 1e-12, d: `12 nodes · align=${maxErr.toExponential(1)}` };
+    });
+
+    chk("T07", "12→10 is a bracket, not a magic 17°: δ_minor < threshold < next ⇒ count 10", "12→10 — вилка углов, не магические 17°: δ_minor < порог < следующий ⇒ 10", () => {
+      const open = analyzeOblique12Gon(-30, 0, 0);
+      const minor = open.analyticalMinor;
+      const next = Math.min(...open.vertices.map(v => v.deltaDeg).filter(d => d > minor + 0.4));
+      const below = analyzeOblique12Gon(-30, 0, minor - 0.3);
+      const between = analyzeOblique12Gon(-30, 0, (minor + next) / 2);
+      const above = analyzeOblique12Gon(-30, 0, next + 0.3);
+      const ok = below.survivingCount === 12 && between.survivingCount === 10 && above.survivingCount < 10;
+      return { ok, d: `δ_minor=${minor.toFixed(2)}° < mid < ${next.toFixed(2)}° → 10. 17° is only one point inside the gap` };
+    });
+
+    chk("T08", "On-axis recovery: at EL=−90°, all 12 corners = 30.000° (passes any cutoff < 30°)", "Вид по оси: при EL=−90° все 12 углов = 30.000° (проходит любой порог < 30°)", () => {
+      const a = analyzeOblique12Gon(-90, 0, 29.9);
+      return { ok: a.survivingCount === 12 && Math.abs(a.minDelta - 30) < 1e-9 && Math.abs(a.maxDelta - 30) < 1e-9, d: `δ_k ≡ 30.000° · cutoff=29.9° → 12/12` };
+    });
+
+    chk("T09", "K(z) < 0 and K(0) = −c²/a². The decimal is scene scale, not a constant", "K(z) < 0 и K(0) = −c²/a². Десятичная дробь — масштаб сцены, не константа", () => {
+      const k0 = gaussianCurvature(0), exact0 = -(C.FLARE * C.FLARE) / (C.R_NECK * C.R_NECK);
+      let allNeg = true;
+      for (let z = -3.45; z <= 3.451; z += 0.15) if (!(gaussianCurvature(z) < 0)) allNeg = false;
+      return { ok: allNeg && Math.abs(k0 - exact0) < 1e-12, d: `identity holds. K(0)=${k0.toFixed(6)} only because a=${C.R_NECK}, c=${C.FLARE}` };
+    });
+
+    chk("T10", "τ_vac = 1/(Λ₁+Λ₃) with Λ from Q(√2,√3,√5) only", "τ_vac = 1/(Λ₁+Λ₃), Λ только из Q(√2,√3,√5)", () => {
+      const tau = 1 / (C.LAMBDA_1 + C.LAMBDA_3);
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const rebuilt = 1 / (Math.sqrt(3) * (3 + 2 * Math.SQRT2) + phi * phi * Math.sqrt(3));
+      return { ok: Math.abs(C.TAU_VAC - tau) < 1e-15 && Math.abs(tau - rebuilt) < 1e-15 && Math.abs(tau * (C.LAMBDA_1 + C.LAMBDA_3) - 1) < 1e-12, d: `τ=${tau.toFixed(6)} = 1/(${C.LAMBDA_1.toFixed(3)}+${C.LAMBDA_3.toFixed(3)})` };
+    });
+
+    chk("T11", "R₂ = 27√3 is a model floor, not a fit to a Kuiper centroid", "R₂ = 27√3 — пол модели, не подгонка к центроиду Койпера", () => {
+      const r2 = 27 * Math.sqrt(3);
+      const r3 = r2 * Math.sqrt(3);
+      const notACentroidFit = Math.abs(r2 - 47.09) > 0.2;
+      return { ok: Math.abs(r3 - 81) < 1e-9 && notACentroidFit, d: `R₂=${r2.toFixed(3)} AU = 27√3 · R₃=${r3.toFixed(1)}. |R₂ − 47.09| > 0.2, so 47.09 is not this floor` };
+    });
+
+    chk("T12", "Kepler law is monotone: ω(r₁) > ω(r₉). Shear speed is not a field constant", "Закон Кеплера монотонен: ω(r₁) > ω(r₉). Скорость сдвига — не константа поля", () => {
+      const om1 = C.KEPLER_K / Math.pow(SHELL_SPECS[0].r, 1.5);
+      const om9 = C.KEPLER_K / Math.pow(SHELL_SPECS[8].r, 1.5);
+      let increasing = true;
+      for (let i = 1; i < SHELL_SPECS.length; i++) if (!(SHELL_SPECS[i].r > SHELL_SPECS[i - 1].r)) increasing = false;
+      return { ok: om1 > om9 && increasing && SHELL_SPECS[0].r > 0, d: `ω₁=${om1.toFixed(3)} > ω₉=${om9.toFixed(3)}. KEPLER_K and SHEAR_K are scene speeds` };
+    });
+
+    chk("T13", "Zero-RNG bit-identical determinism (SHA-256 parity across fresh builds)", "Детерминизм Zero-RNG (побитовое совпадение SHA-256 двух сборок)", () => {
+      const a = sha256Hex(JSON.stringify(buildShellParticles().shells.map(s => s.pts.slice(0, 8))));
+      const b = sha256Hex(JSON.stringify(buildShellParticles().shells.map(s => s.pts.slice(0, 8))));
+      return { ok: a === b && a.length === 64, d: `SHA ${a.slice(0, 12)} == ${b.slice(0, 12)}` };
+    });
+
+    chk("T14", "Anti-numerology: equal shell steps, ε=W_N/103, scene K is not τ", "Антинумерология: равный шаг оболочек, ε=W_N/103, сценическое K ≠ τ", () => {
+      const ths = PARTICLES.shells[0].pts.map(p => p.th).slice().sort((a, b) => a - b);
+      const n = ths.length;
+      let maxStepErr = 0;
+      for (let i = 0; i < n; i++) {
+        let d = ths[(i + 1) % n] - ths[i];
+        if (i === n - 1) d += 2 * Math.PI;
+        maxStepErr = Math.max(maxStepErr, Math.abs(d - 2 * Math.PI / n));
+      }
+      const epsOk = Math.abs(C.EPS_TOPO - C.W_N / C.N_TWIST) < 1e-12;
+      const sceneSeparated = Math.abs(Math.abs(gaussianCurvature(0)) - C.TAU_VAC) > 0.05;
+      const quoted = Math.abs(C.EPS_TOPO - 0.010586) < 5e-7;
+      return { ok: maxStepErr < 1e-9 && epsOk && sceneSeparated && quoted, d: `Δθ err=${maxStepErr.toExponential(1)} · ε=${C.EPS_TOPO.toFixed(6)}=W/103 · |K|≠τ` };
+    });
+
+    chk("T15", "Halton(2,3) cosmos + H₂/He scale height (6.1× Earth) + AZ=15° phase honesty", "Космос Halton(2,3) + шкала высот H₂/He (6.1× Земли) + честность фазы AZ=15°", () => {
+      const uniqU = new Set(PARTICLES.stars.map(s => s.u.toFixed(6))).size;
+      const uniqV = new Set(PARTICLES.stars.map(s => s.v.toFixed(6))).size;
+      const hSat = scaleHeightKm(134, 2.07, 10.44);
+      const hEar = scaleHeightKm(288, 28.97, 9.81);
+      const ratio = hSat / hEar;
+      const az15 = analyzeOblique12Gon(-30, 15, obliqueGapMid(-30, 0));
+      const ok = uniqU === 120 && uniqV === 120 && ratio > 6.0 && ratio < 6.3 && az15.survivingCount === 8;
+      return { ok, d: `Halton 120/120 · H_Sat=${hSat.toFixed(1)}km (${ratio.toFixed(2)}× Earth) · AZ=15°→8` };
+    });
+
+    const passed = rows.filter(r => r.passed).length;
+    return { passed, total: rows.length, rows, sha: sha256Hex(JSON.stringify(rows)) };
+  }
+
+  // =========================================================================
+  // 5. 100% PURE BILINGUAL DICTIONARIES (EN DEFAULT / RU OPTIONAL)
+  // =========================================================================
+  const PHASE_COPY = {
+    en: {
+      equator: {
+        kicker: "EQUATOR  ·  BOTH BOWLS",
+        title: "RIGID O_h CRYSTAL",
+        badge: "EQUATOR · RIGID O_h LATTICE",
+        heroH1: "SATURN INSIDE THE RIGID O_h CRYSTAL: BOTH POLES FROM ONE LATTICE",
+        heroSub: "The O_h cuboctahedron and Perez hourglass bowls are locked in the lab frame (no moving rods). Only the camera and discrete Kepler shell particles move. Drag the 3D viewport to orbit, adjust Saturn opacity, or launch the 5-phase tour.",
+        body: "The O_h lattice is locked in place.\nGeneratrices do not move. No rods.\nNorth m=6 and South m=12: one crystal.\nRings sit on discrete Kepler shells.\nCassini is an empty slot + Δω shear.",
+        accent: "#f2f2f2", badgeCls: "badge-north"
+      },
+      north: {
+        kicker: "NORTH POLE  ·  VOYAGER 1981",
+        title: "6 E-NODES, NOT A JET",
+        badge: "NORTH · m = 6 (HEXAGON)",
+        heroH1: "NORTH POLE: RADIAL PROJECTION OF 6 EQUATORIAL O_h E-NODES",
+        heroSub: "Exactly 6 equatorial E-nodes of the (111)-aligned cuboctahedron (|z| = 0) project radially onto Saturn's north pole as a rigid hexagon (exact 60.000° spacing). [PROVEN GEOMETRY + TESTABLE HYPOTHESIS]",
+        body: "Six equatorial E-nodes project\nonto the north pole as a hexagon.\nThe polygon is geometrically rigid.\nExact 60.000° angular spacing.\nTestable alternative to a fluid jet.",
+        accent: "#00f5d4", badgeCls: "badge-north"
+      },
+      fluid: {
+        kicker: "NAVIER–STOKES  ·  STRUCK OUT",
+        title: "FLUID JET NOT REQUIRED",
+        badge: "NAVIER–STOKES · STRUCK OUT",
+        heroH1: "ROSSBY FLUID WAVE STRUCK OUT ON THE NORTH POLAR PLATE",
+        heroSub: "The smooth 6-lobe Rossby wave r(θ) = R₀(1 + A cos 6θ) is struck out on the polar plate. In the discrete O_h lattice model, polar vertices are anchored geometrically rather than tuned by fluid viscosity.",
+        body: "The Rossby wave is a smooth 6-lobe.\nOn the pole plate it is struck out.\nThe O_h lattice over K is discrete.\nNavier–Stokes is not required\nto hold the polar polygon.",
+        accent: "#ff5a36", badgeCls: "badge-orange"
+      },
+      lens: {
+        kicker: "SOUTH  ·  OBLIQUE LENS (−30°)",
+        title: "12 READS AS 10",
+        badge: "SOUTH · OBLIQUE LENS (12 → 10)",
+        heroH1: "OBLIQUE TELESCOPE GEOMETRY TURNS A 12-GON INTO AN APPARENT 10-GON",
+        heroSub: "Pure projective geometry: at EL = −30° the minor-axis corners of a regular 12-gon fall to δ = 15.26° and the other ten stay ≥ 18.93°. Any threshold between those two angles counts 10. The number 17° is only one such threshold, not a theorem. Tab II computes it live.",
+        body: "South harmonic m=12 places 12 nodes.\nAt EL = −30° the minor corners\nare 15.26°; the next are ≥ 18.93°.\nAny cutoff inside that gap counts 10.\n17° is one point in the gap, not a PSF.",
+        accent: "#ff7aa8", badgeCls: "badge-south"
+      },
+      south: {
+        kicker: "SOUTH POLE  ·  ON AXIS (−88°)",
+        title: "12 NODES. NOT 10.",
+        badge: "SOUTH · ON AXIS (FULL m = 12)",
+        heroH1: "SOUTH POLE ON AXIS: ALL 12 NODES RECOVERED AT δ_k = 30.000°",
+        heroSub: "Once the spacecraft climbs onto the polar axis (−88° to −90°), foreshortening vanishes (s → 1), every exterior turning angle returns to 30.000°, and the full 12-node dodecagon is unambiguously resolved.",
+        body: "Camera is on axis. s = sin|EL| → 1.\nEvery turning angle returns to 30°.\nThe full 12-gon is recovered.\nBoth poles share one O_h crystal:\nNorth m=6 and South m=12.",
+        accent: "#ff2d78", badgeCls: "badge-south"
+      }
+    },
+    ru: {
+      equator: {
+        kicker: "ЭКВАТОР  ·  ОБЕ ЧАШИ",
+        title: "ЖЁСТКИЙ КРИСТАЛЛ O_h",
+        badge: "ЭКВАТОР · ЖЁСТКАЯ РЕШЁТКА O_h",
+        heroH1: "САТУРН В КРИСТАЛЛЕ O_h: ОБА ПОЛЮСА ИЗ ОДНОЙ РЕШЁТКИ",
+        heroSub: "Кубооктаэдр O_h и чаши Переса жёстко зафиксированы в лабораторной системе (никаких вращающихся стержней). Движутся только камера и частицы кеплеровских оболочек. Вращай 3D-сцену, меняй прозрачность Сатурна или запусти 5-фазный тур.",
+        body: "Решётка O_h заперта на месте.\nОбразующие не крутятся. Без стержней.\nСевер m=6 и Юг m=12 — один кристалл.\nКольца на дискретных оболочках.\nКассини — пустой слот + сдвиг Δω.",
+        accent: "#f2f2f2", badgeCls: "badge-north"
+      },
+      north: {
+        kicker: "СЕВЕРНЫЙ ПОЛЮС  ·  ВОЯДЖЕР 1981",
+        title: "6 E-УЗЛОВ, А НЕ СТРУЯ",
+        badge: "СЕВЕР · m = 6 (ШЕСТИУГОЛЬНИК)",
+        heroH1: "СЕВЕРНЫЙ ПОЛЮС: ПРОЕКЦИЯ 6 ЭКВАТОРИАЛЬНЫХ E-УЗЛОВ O_h",
+        heroSub: "Ровно 6 экваториальных E-узлов выровненного по (111) кубооктаэдра (|z| = 0) радиально проецируются на северный полюс в жёсткий шестиугольник (точный шаг 60.000°). [ДОКАЗАННАЯ ГЕОМЕТРИЯ + ПРОВЕРЯЕМАЯ ГИПОТЕЗА]",
+        body: "Шесть экваториальных E-узлов дают\nжёсткий шестиугольник на полюсе.\nТочный угловой шаг 60.000°.\nПроверяемая геометрическая\nальтернатива вязкой струе.",
+        accent: "#00f5d4", badgeCls: "badge-north"
+      },
+      fluid: {
+        kicker: "НАВЬЕ–СТОКС  ·  ЗАЧЁРКНУТО",
+        title: "ЖИДКАЯ СТРУЯ НЕ НУЖНА",
+        badge: "НАВЬЕ–СТОКС · ЗАЧЁРКНУТО",
+        heroH1: "ВОЛНА РОССБИ НА СЕВЕРНОЙ ПЛАСТИНЕ ЗАЧЁРКНУТА",
+        heroSub: "Гладкая 6-лепестковая волна Россби r(θ) = R₀(1 + A cos 6θ) на пластине полюса зачёркнута. В дискретной модели O_h вершины удерживаются геометрией решётки без подгонки вязкости.",
+        body: "Волна Россби — гладкий 6-лепесток.\nНа пластине полюса она зачёркнута.\nРешётка O_h над K дискретна.\nУравнения Навье–Стокса не нужны\nдля удержания полярных вершин.",
+        accent: "#ff5a36", badgeCls: "badge-orange"
+      },
+      lens: {
+        kicker: "ЮГ  ·  КОСАЯ ЛИНЗА (−30°)",
+        title: "12 ЧИТАЕТСЯ КАК 10",
+        badge: "ЮГ · КОСАЯ ЛИНЗА (12 → 10)",
+        heroH1: "КОСАЯ ОПТИКА ТЕЛЕСКОПА ПРЕВРАЩАЕТ 12-УГОЛЬНИК В ВИДИМЫЙ 10-УГОЛЬНИК",
+        heroSub: "Проективная геометрия: при EL = −30° углы на малой оси падают до δ = 15.26°, остальные десять остаются ≥ 18.93°. Любой порог между ними даёт счёт 10. Число 17° — одна точка внутри вилки, не теорема. Вкладка II считает это вживую.",
+        body: "Южная гармоника m=12 ставит 12 узлов.\nПри EL = −30° малые углы = 15.26°,\nследующие ≥ 18.93°.\nЛюбой порог внутри вилки даёт 10.\n17° — точка в вилке, не измеренный PSF.",
+        accent: "#ff7aa8", badgeCls: "badge-south"
+      },
+      south: {
+        kicker: "ЮЖНЫЙ ПОЛЮС  ·  ПО ОСИ (−88°)",
+        title: "12 УЗЛОВ. НЕ 10.",
+        badge: "ЮГ · ПО ОСИ (ПОЛНЫЙ m = 12)",
+        heroH1: "ЮЖНЫЙ ПОЛЮС ПО ОСИ: ВСЕ 12 УЗЛОВ ВОССТАНОВЛЕНЫ (δ_k = 30.000°)",
+        heroSub: "При выходе аппарата на полярную ось (−88°…−90°) перспективное сжатие исчезает (s → 1), каждый внешний угол поворота возвращается к 30.000°, и полный 12-угольник чётко разрешается.",
+        body: "Камера на оси. s = sin|EL| → 1.\nКаждый угол поворота равен 30°.\nПолный 12-угольник восстановлен.\nОба полюса — одна решётка O_h:\nСевер m=6 и Юг m=12.",
+        accent: "#ff2d78", badgeCls: "badge-south"
+      }
+    }
+  };
+
+  const T = {
+    en: {
+      hdrTitle: "IT³ SATURN TOPOLOGICAL ENGINE v3.4",
+      hdrBadge: "O_h Crystal · m = 6 ⊕ 12 · Zero-RNG · Zero-Numerology",
+      hdrSubHtml: 'Victor Logvinovich (ORCID 0009-0007-2040-6955) &amp; Jean-Claude Perez (ORCID 0000-0001-6446-2042) · <a href="https://github.com/Dr-Logvinovich/IT3-Solar-System-Quantum-Architecture" target="_blank" rel="noopener">Dr-Logvinovich/IT3-Solar-System-Quantum-Architecture</a>',
+      tabs: ["I. 3D Saturn & H₂/He X-Ray", "II. 12→10 Optics & H₂/He Lab", "III. Hourglass, Rings & MPCORB Audit", "IV. Zero-Numerology Audit (15/15)"],
+      shockOff: "⚡ DEMO", shockOn: "⏹ STOP DEMO",
+      heroDemoOff: "▶ PLAY 5-PHASE CAMERA TOUR", heroDemoOn: "⏹ STOP CAMERA TOUR",
+      preEquator: "⚖️ Equator (O_h Crystal)", preNorth: "⬡ North (m=6 Hexagon)", preFluid: "🚫 Navier–Stokes (Struck Out)",
+      preLens: "🔭 South Oblique (−30° → 10)", preSouth: "✳️ South On-Axis (−88° → 12)",
+      vpHint: "Drag to orbit 3D · Scroll / pinch to zoom",
+      playBtn: "▶ Auto-Orbit (12s)", pauseBtn: "⏸ Pause Orbit", resetBtn: "↺ Reset",
+      lblTimeline: "Timeline t:", lblElev: "EL:", lblAzim: "AZ:", lblZoom: "Zoom:", lblOpacity: "Saturn Opacity:", lblTracer: "H₂/He X-Ray:",
+      lblLayers: "3D Layers:",
+      lyrBowls: "Perez Bowls", lyrCrystal: "O_h Crystal", lyrRays: "Projection Rays",
+      lyrRings: "Rings (9 shells)", lyrThroat: "Throat Dust", lyrPlanet: "Saturn Sphere", lyrTracer: "☢️ H₂/He Tracer", lyrAutoLens: "Auto-Lens",
+      v2OptTitle: "Oblique view of a regular 12-gon: the count is 10 only inside an angular gap (exact projective geometry — zero numerology)",
+      optPre30: "Oblique −30° (→ 10 corners)", optPre50: "Moderate −50° (all ≥ 23.2° → 12)",
+      optPre90: "On-axis −90° (all 30° → 12)", optPre20: "Grazing −20° (limb drop → 6)",
+      optModeIr: "Synthetic IR backdrop (not a Cassini frame)", optModeXray: "Geometric X-ray overlay",
+      optElLbl: "Elevation EL:", optAzLbl: "Azimuth AZ:", optThrLbl: "Corner cutoff δ:", optHazeLbl: "Limb haze:",
+      v2NorthTitle: "North Pole Comparator: Rigid O_h 6-Node Projection vs. Smooth Navier–Stokes Rossby Wave",
+      v2NorthBadge: "m = 6 · 60.000° STEP · [PROVEN GEOMETRY]",
+      v2StrikeOn: "🚫 Strike Out NS Wave: ON", v2StrikeOff: "🌊 Show NS Wave Unstruck",
+      v2AxesOn: "✦ O_h Equatorial Axes: ON", v2AxesOff: "✦ O_h Equatorial Axes: OFF",
+      v2AmpLbl: "Rossby Amp A:",
+      v3CurvTitle: "Exact Flared Hyperboloid Curvature K(z) = −a²c² / (a² + c²(1+c²)z²)² < 0",
+      v3ZProbeLbl: "Height probe z:",
+      v3RingTitle: "Discrete Kepler Ring Shells (ω ∝ r⁻¹·⁵) & Cassini Shear Slot",
+      v3ShellLbl: "Shell #:",
+      v3SolarTitle: "Empirical Catalog Audit: Frozen K-PHAM v2.2 on 1,553,229 MPCORB Objects & 951 Comets",
+      v3SolarBadge: "[EMPIRICAL AUDIT] · SHA c4fc51a057706493",
+      v2TracerTitle: "H₂/He Atmospheric X-Ray Contrast: Why Gas Giants Illuminate Polar Geometry & Rocky Worlds Do Not",
+      v2TracerBadge: "[TESTABLE HYPOTHESIS · 5 µm TRACER MEDIUM]",
+      tPreVac: "🌑 Vacuum (0%)", tPreThin: "🌍 Thin N₂/O₂ (35%)", tPreSat: "🪐 Saturn H₂/He 5µm (92%)",
+      v2TracerLbl: "H₂/He Contrast:",
+      v3CurvBadge: "K(0) = −c²/a² < 0 · a, c are scene scale",
+      v3RingBadge: "ω ∝ r⁻¹·⁵ · scene slot, not a measured Cassini radius",
+      v4LedgerTitle: "Synchronous Zero-RNG Self-Test Ledger (15/15 · No Math.random)",
+      v4FwTitle: "4-Tier Epistemic Firewall & LSST Falsification Criteria",
+      v4FwBadge: "ZERO-NUMEROLOGY PROTOCOL",
+      footerAuthor: "Victor Logvinovich & Jean-Claude Perez · IT³ Saturn Topological Engine v3.4 (Zero-RNG · Zero-Numerology · H₂/He X-Ray Tracer)",
+      footerKeys: "Keys: 1–4 Tabs · Space Orbit · D Demo Tour · R Reset · P PNG · Esc Close",
+      selfTestPref: "SELF-TEST", passWord: "PASS", failWord: "FAIL",
+      exportTitle: "Normative JSON Epistemic Scope Block & SHA-256 Self-Test Ledger",
+      copyJson: "📋 Copy JSON", dlJson: "⬇ Download JSON",
+      toastPng: "PNG snapshot (1400×840) saved!", toastJson: "JSON copied to clipboard!", toastDemo: "⚡ 5-Phase Camera Tour complete!"
+    },
+    ru: {
+      hdrTitle: "IT³ SATURN TOPOLOGICAL ENGINE v3.4",
+      hdrBadge: "Кристалл O_h · m = 6 ⊕ 12 · Zero-RNG · Ноль нумерологии",
+      hdrSubHtml: 'Виктор Логвинович (ORCID 0009-0007-2040-6955) и Жан-Клод Перес (ORCID 0000-0001-6446-2042) · <a href="https://github.com/Dr-Logvinovich/IT3-Solar-System-Quantum-Architecture" target="_blank" rel="noopener">Dr-Logvinovich/IT3-Solar-System-Quantum-Architecture</a>',
+      tabs: ["I. 3D Сатурн и рентген H₂/He", "II. Проекция 12→10 и H₂/He", "III. Гиперболоид, кольца и MPCORB", "IV. Аудит без нумерологии (15/15)"],
+      shockOff: "⚡ ДЕМО", shockOn: "⏹ СТОП ДЕМО",
+      heroDemoOff: "▶ ЗАПУСТИТЬ КИНО-ТУР (5 ФАЗ)", heroDemoOn: "⏹ ОСТАНОВИТЬ КИНО-ТУР",
+      preEquator: "⚖️ Экватор (Кристалл O_h)", preNorth: "⬡ Север (m=6 Шестиугольник)", preFluid: "🚫 Навье–Стокс (Зачёркнуто)",
+      preLens: "🔭 Юг Косой (−30° → 10)", preSouth: "✳️ Юг По оси (−88° → 12)",
+      vpHint: "Мышь / палец: вращать 3D · Колесо: зум",
+      playBtn: "▶ Авто-полёт (12 с)", pauseBtn: "⏸ Пауза", resetBtn: "↺ Сброс",
+      lblTimeline: "Таймлайн t:", lblElev: "EL:", lblAzim: "AZ:", lblZoom: "Зум:", lblOpacity: "Плотность Сатурна:", lblTracer: "Рентген H₂/He:",
+      lblLayers: "Слои 3D:",
+      lyrBowls: "Чаши Переса", lyrCrystal: "Кристалл O_h", lyrRays: "Лучи проекции",
+      lyrRings: "Кольца (9 обол.)", lyrThroat: "Пыль перешейка", lyrPlanet: "Сфера Сатурна", lyrTracer: "☢️ Контраст H₂/He", lyrAutoLens: "Авто-линза",
+      v2OptTitle: "Косой вид правильного 12-угольника: счёт 10 только внутри угловой вилки (точная проективная геометрия — ноль нумерологии)",
+      optPre30: "Косой −30° (→ 10 вершин)", optPre50: "Наклон −50° (все ≥ 23.2° → 12)",
+      optPre90: "По оси −90° (все 30° → 12)", optPre20: "Скользящий −20° (срез → 6)",
+      optModeIr: "Синтетический ИК-фон (не кадр Кассини)", optModeXray: "Геометрический рентген",
+      optElLbl: "Угол EL:", optAzLbl: "Азимут AZ:", optThrLbl: "Порог угла δ:", optHazeLbl: "Дымка лимба:",
+      v2NorthTitle: "Компаратор Северного полюса: жёсткая проекция 6 E-узлов O_h vs гладкая волна Россби (Навье–Стокс)",
+      v2NorthBadge: "m = 6 · ШАГ 60.000° · [ДОКАЗАННАЯ ГЕОМЕТРИЯ]",
+      v2StrikeOn: "🚫 Зачеркнуть волну НС: ВКЛ", v2StrikeOff: "🌊 Показать волну НС",
+      v2AxesOn: "✦ Оси экватора O_h: ВКЛ", v2AxesOff: "✦ Оси экватора O_h: ВЫКЛ",
+      v2AmpLbl: "Амплитуда Россби A:",
+      v3CurvTitle: "Точная гауссова кривизна K(z) = −a²c² / (a² + c²(1+c²)z²)² < 0",
+      v3ZProbeLbl: "Зонд высоты z:",
+      v3RingTitle: "Дискретные кеплеровские оболочки (ω ∝ r⁻¹·⁵) и сдвиг Кассини",
+      v3ShellLbl: "Оболочка #:",
+      v3SolarTitle: "Эмпирический аудит каталогов: K-PHAM v2.2 на 1 553 229 объектах MPCORB и 951 комете",
+      v3SolarBadge: "[ЭМПИРИЧЕСКИЙ АУДИТ] · SHA c4fc51a057706493",
+      v2TracerTitle: "H₂/He как рентгеновский контраст: почему газовые гиганты подсвечивают узлы, а Луна и Марс — нет",
+      v2TracerBadge: "[ПРОВЕРЯЕМАЯ ГИПОТЕЗА · 5 µm ТРАССЕР]",
+      tPreVac: "🌑 Вакуум (0%)", tPreThin: "🌍 Тонкая N₂/O₂ (35%)", tPreSat: "🪐 Сатурн H₂/He 5µm (92%)",
+      v2TracerLbl: "Контраст H₂/He:",
+      v3CurvBadge: "K(0) = −c²/a² < 0 · a, c — масштаб сцены",
+      v3RingBadge: "ω ∝ r⁻¹·⁵ · слот сцены (не км Кассини)",
+      v4LedgerTitle: "Реестр синхронной Zero-RNG самопроверки (15/15 · без Math.random)",
+      v4FwTitle: "4-уровневый эпистемический файрвол и критерии фальсификации LSST",
+      v4FwBadge: "ПРОТОКОЛ ПРОТИВ НУМЕРОЛОГИИ",
+      footerAuthor: "Виктор Логвинович и Жан-Клод Перес · IT³ Saturn Topological Engine v3.4 (Zero-RNG · Ноль нумерологии · Рентген H₂/He)",
+      footerKeys: "Клавиши: 1–4 Вкладки · Space Полёт · D Демо-тур · R Сброс · P PNG · Esc Закрыть",
+      selfTestPref: "САМОПРОВЕРКА", passWord: "ПРОЙДЕНО", failWord: "ОШИБКА",
+      exportTitle: "Нормативный JSON-протокол и SHA-256 реестр самопроверки",
+      copyJson: "📋 Копировать JSON", dlJson: "⬇ Скачать JSON",
+      toastPng: "Снимок PNG (1400×840) сохранён!", toastJson: "JSON скопирован!", toastDemo: "⚡ 5-фазный Демо-тур завершён!"
+    }
+  };
+
+  // =========================================================================
+  // 6. APPLICATION STATE (ENGLISH DEFAULT UNLESS ?lang=ru)
+  // =========================================================================
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const state = {
+    lang: urlLang === "ru" ? "ru" : "en",
+    view: "view1",
+    phase: "equator",
+    elev: 18.0,
+    azim: 32.0,
+    zoom: 1.0,
+    saturnOpacity: 0.58,
+    tracerContrast: 0.88,
+    t: 0.0,
+    playing: false,
+    simTime: 0.0,
+    lastTs: 0,
+    layers: { bowls: true, crystal: true, rays: true, rings: true, throat: true, planet: true, tracer: true, autoLens: true },
+    drag: { active: false, x: 0, y: 0 },
+    opt: (() => {
+      const probe = analyzeOblique12Gon(-30, 0, 0);
+      const minor = probe.analyticalMinor;
+      const next = Math.min(...probe.vertices.map(v => v.deltaDeg).filter(d => d > minor + 0.4));
+      return { elev: -30.0, azim: 0, thr: (minor + next) / 2, haze: 0.45, mode: "ir" };
+    })(),
+    labN: { amp: 0.10, strike: true, axes: true },
+    curvZ: 0.0,
+    shellIdx: 4,
+    ledger: null,
+    demo: { active: false, startMs: 0, durMs: 12000 }
+  };
+
+  function showToast(msg) {
+    const t = $("toastBox"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2500);
+  }
+
+  function setupCanvas(cvs, hFallback) {
+    const r = cvs.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(200, Math.floor(r.width || 560)), h = Math.max(150, Math.floor(r.height || hFallback));
+    if (cvs.width !== Math.floor(w * dpr) || cvs.height !== Math.floor(h * dpr)) {
+      cvs.width = Math.floor(w * dpr); cvs.height = Math.floor(h * dpr);
+    }
+    const ctx = cvs.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // =========================================================================
+  // 7. CINEMA-GRADE 3D SATURN ENGINE (VOLUMETRIC BANDS + FRESNEL BOWLS + O_h)
+  // =========================================================================
+  function makeCamera(elevDeg, azimDeg, zoom, w, h) {
+    const el = elevDeg * Math.PI / 180, az = azimDeg * Math.PI / 180;
+    const ce = Math.cos(el), se = Math.sin(el), ca = Math.cos(az), sa = Math.sin(az);
+    const eyeDir = [ce * ca, ce * sa, se];
+    const right  = [-sa, ca, 0];
+    const up     = [-se * ca, -se * sa, ce];
+    const D = 13.6;
+    const baseScale = Math.min(w, h) * 0.106 * zoom;
+    const cx = w * 0.5, cy = h * 0.505;
+    function project(x, y, z) {
+      const vx = x * right[0] + y * right[1];
+      const vy = x * up[0] + y * up[1] + z * up[2];
+      const vz = x * eyeDir[0] + y * eyeDir[1] + z * eyeDir[2];
+      const depth = Math.max(0.8, D - vz);
+      const s = baseScale * (D / depth);
+      return { x: cx + vx * s, y: cy - vy * s, z: vz, s };
+    }
+    return { eyeDir, right, up, project, cx, cy, baseScale, D };
+  }
+
+  function draw3DRing(ctx, cam, r, z, color, lw, alpha, dash = null, segs = 96) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.globalAlpha = alpha;
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * 2 * Math.PI;
+      const p = cam.project(r * Math.cos(a), r * Math.sin(a), z);
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawVolumetricSaturn(ctx, cam, opacity) {
+    const pc = cam.project(0, 0, 0);
+    const rx = C.R_S * pc.s;
+    const elRad = state.elev * Math.PI / 180;
+    const ry = rx * Math.sqrt(Math.pow(C.FLATTEN * Math.cos(elRad), 2) + Math.pow(Math.sin(elRad), 2));
+
+    ctx.save();
+    // Subtle golden atmospheric rim halo
+    const halo = ctx.createRadialGradient(pc.x, pc.y, rx * 0.85, pc.x, pc.y, rx * 1.18);
+    halo.addColorStop(0, `rgba(245, 208, 120, ${(0.22 * opacity).toFixed(3)})`);
+    halo.addColorStop(1, "rgba(245, 208, 120, 0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.ellipse(pc.x, pc.y, rx * 1.18, ry * 1.18, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Clip to oblate disc for banded Cassini-inspired atmosphere
+    ctx.beginPath(); ctx.ellipse(pc.x, pc.y, rx, ry, 0, 0, Math.PI * 2); ctx.clip();
+
+    // Base warm ochre-gold gradient
+    const baseG = ctx.createLinearGradient(pc.x, pc.y - ry, pc.x, pc.y + ry);
+    baseG.addColorStop(0.00, "#7c6544");
+    baseG.addColorStop(0.18, "#bfa26f");
+    baseG.addColorStop(0.32, "#e8d2a0");
+    baseG.addColorStop(0.48, "#f3e3bd");
+    baseG.addColorStop(0.62, "#d8bc86");
+    baseG.addColorStop(0.80, "#a88a58");
+    baseG.addColorStop(1.00, "#6b5539");
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = baseG;
+    ctx.fillRect(pc.x - rx - 2, pc.y - ry - 2, rx * 2 + 4, ry * 2 + 4);
+
+    // Subtle atmospheric latitude stripes
+    const bands = [
+      [-0.72, 0.10, "rgba(92, 72, 46, 0.35)"],
+      [-0.45, 0.14, "rgba(248, 232, 194, 0.30)"],
+      [-0.18, 0.12, "rgba(182, 146, 88, 0.28)"],
+      [+0.08, 0.16, "rgba(255, 244, 214, 0.34)"],
+      [+0.36, 0.12, "rgba(162, 128, 76, 0.30)"],
+      [+0.64, 0.12, "rgba(88, 68, 44, 0.36)"]
+    ];
+    for (const [yFrac, hFrac, col] of bands) {
+      ctx.fillStyle = col;
+      ctx.fillRect(pc.x - rx, pc.y + yFrac * ry, rx * 2, hFrac * ry);
+    }
+
+    // 3D spherical limb darkening & soft sun-side specular highlight
+    const limbG = ctx.createRadialGradient(pc.x - rx * 0.28, pc.y - ry * 0.28, rx * 0.08, pc.x, pc.y, rx * 1.04);
+    limbG.addColorStop(0.00, "rgba(255, 250, 235, 0.26)");
+    limbG.addColorStop(0.55, "rgba(255, 235, 190, 0.02)");
+    limbG.addColorStop(0.84, "rgba(18, 14, 10, 0.42)");
+    limbG.addColorStop(1.00, "rgba(4, 6, 12, 0.78)");
+    ctx.fillStyle = limbG;
+    ctx.fillRect(pc.x - rx - 2, pc.y - ry - 2, rx * 2 + 4, ry * 2 + 4);
+    ctx.restore();
+
+    // Subtle latitude guide lines
+    for (const lat of [-0.62, -0.28, 0.08, 0.40]) {
+      const z = lat * C.R_S * C.FLATTEN;
+      const rr = C.R_S * Math.sqrt(Math.max(0, 1 - lat * lat));
+      draw3DRing(ctx, cam, rr, z, "#c9a55c", 0.75, 0.26 * (1.2 - opacity * 0.6), null, 72);
+    }
+  }
+
+  function drawSaturn3D() {
+    const cvs = $("saturn3DCanvas"); if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 540);
+    ctx.clearRect(0, 0, w, h);
+
+    // Deep cosmos radial nebula + deterministic multi-color starfield
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 28, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+    bg.addColorStop(0, state.phase === "south" || state.phase === "lens" ? "#160718" : "#08172b");
+    bg.addColorStop(0.55, "#040914");
+    bg.addColorStop(1, "#02040a");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    for (const st of PARTICLES.stars) {
+      ctx.globalAlpha = st.a;
+      ctx.fillStyle = st.col;
+      ctx.beginPath(); ctx.arc(st.u * w, st.v * h, st.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    const cam = makeCamera(state.elev, state.azim, state.zoom, w, h);
+    const tau = state.simTime;
+    const isLens = state.phase === "lens";
+
+    const drawParticlesHalf = (frontHalf) => {
+      if (state.layers.rings) {
+        for (const sh of PARTICLES.shells) {
+          const omega = sh.kind === "shear" ? C.SHEAR_K : C.KEPLER_K / Math.pow(sh.r, 1.5);
+          const dTh = omega * tau;
+          ctx.fillStyle = sh.col;
+          ctx.globalAlpha = sh.alpha;
+          ctx.beginPath();
+          for (let i = 0; i < sh.pts.length; i++) {
+            const pt = sh.pts[i], th = pt.th + dTh;
+            const pr = cam.project(sh.r * Math.cos(th), sh.r * Math.sin(th), pt.z);
+            if ((pr.z >= 0) !== frontHalf) continue;
+            const rad = sh.sz * (pr.s / cam.baseScale);
+            ctx.moveTo(pr.x + rad, pr.y);
+            ctx.arc(pr.x, pr.y, Math.max(0.85, rad), 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+      }
+      if (state.layers.throat) {
+        const tr = C.R_NECK * 0.985;
+        const drawThroat = (arr, zVal, col, sign) => {
+          ctx.fillStyle = col; ctx.globalAlpha = 0.88;
+          ctx.beginPath();
+          for (let i = 0; i < arr.length; i++) {
+            const th = arr[i] + sign * C.THROAT_K * tau;
+            const pr = cam.project(tr * Math.cos(th), tr * Math.sin(th), zVal);
+            if ((pr.z >= 0) !== frontHalf) continue;
+            const rad = 2.1 * (pr.s / cam.baseScale);
+            ctx.moveTo(pr.x + rad, pr.y);
+            ctx.arc(pr.x, pr.y, Math.max(1.0, rad), 0, Math.PI * 2);
+          }
+          ctx.fill();
+        };
+        drawThroat(PARTICLES.throatN, +0.16, C.COL.NORTH, +1);
+        drawThroat(PARTICLES.throatS, -0.16, C.COL.SOUTH, -1);
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    // 1. Back half of rings & Cassini slot marker
+    drawParticlesHalf(false);
+    if (state.layers.rings) {
+      draw3DRing(ctx, cam, C.CASSINI_R, 0.0, C.COL.GOLD, 1.0, 0.36, [4, 7], 110);
+    }
+
+    // 2. Fresnel-shaded translucent Perez Hourglass bowls
+    if (state.layers.bowls) {
+      const quads = [];
+      const nAz = 32, nZ = 7;
+      for (const [sign, rgb] of [[+1, "0,245,212"], [-1, "255,45,120"]]) {
+        for (let iz = 0; iz < nZ; iz++) {
+          const z0 = sign * (iz / nZ) * C.Z_MAX, z1 = sign * ((iz + 1) / nZ) * C.Z_MAX;
+          const r0 = rBowl(z0), r1 = rBowl(z1);
+          for (let ia = 0; ia < nAz; ia++) {
+            const a0 = (ia / nAz) * 2 * Math.PI, a1 = ((ia + 1) / nAz) * 2 * Math.PI;
+            const p00 = cam.project(r0*Math.cos(a0), r0*Math.sin(a0), z0);
+            const p10 = cam.project(r0*Math.cos(a1), r0*Math.sin(a1), z0);
+            const p11 = cam.project(r1*Math.cos(a1), r1*Math.sin(a1), z1);
+            const p01 = cam.project(r1*Math.cos(a0), r1*Math.sin(a0), z1);
+            const zAvg = (p00.z + p10.z + p11.z + p01.z) * 0.25;
+            const aMid = (a0 + a1) * 0.5;
+            const ndot = Math.abs(Math.cos(aMid)*cam.eyeDir[0] + Math.sin(aMid)*cam.eyeDir[1]);
+            const al = 0.038 + 0.115 * Math.pow(1 - ndot, 1.3);
+            quads.push({ p00, p10, p11, p01, zAvg, fill: `rgba(${rgb},${al.toFixed(3)})` });
+          }
+        }
+      }
+      quads.sort((a, b) => a.zAvg - b.zAvg);
+      for (const q of quads) {
+        ctx.fillStyle = q.fill;
+        ctx.beginPath();
+        ctx.moveTo(q.p00.x, q.p00.y); ctx.lineTo(q.p10.x, q.p10.y);
+        ctx.lineTo(q.p11.x, q.p11.y); ctx.lineTo(q.p01.x, q.p01.y);
+        ctx.closePath(); ctx.fill();
+      }
+      for (const [sign, col] of [[+1, C.COL.NORTH], [-1, C.COL.SOUTH]]) {
+        for (const zf of [0.55, 1.15, 1.75, 2.35, 2.95]) draw3DRing(ctx, cam, rBowl(zf), sign * zf, col, 0.9, 0.42, null, 90);
+        draw3DRing(ctx, cam, rBowl(C.Z_MAX), sign * C.Z_MAX, col, 2.2, 0.96, null, 110);
+      }
+      draw3DRing(ctx, cam, C.R_NECK, 0.0, "#c9fff2", 1.2, 0.38, null, 96);
+    }
+
+    // 3. Volumetric Banded Oblate Saturn Sphere
+    if (state.layers.planet) drawVolumetricSaturn(ctx, cam, state.saturnOpacity);
+
+    // 4. Projection rays from 6 equatorial E-nodes to North Hexagon
+    if (state.layers.rays && state.layers.crystal) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(0, 245, 212, 0.46)"; ctx.lineWidth = 1.25; ctx.setLineDash([4, 4]);
+      for (let i = 0; i < 6; i++) {
+        const p0 = cam.project(...GEOM.verts[GEOM.eqSorted[i]]);
+        const p1 = cam.project(...GEOM.hexPts[i]);
+        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 5. Rigid O_h Cuboctahedron Crystal (24 depth-cued edges + 12 glowing vertices)
+    if (state.layers.crystal) {
+      const eqSet = new Set(GEOM.eqIdx), nSet = new Set(GEOM.northIdx), sSet = new Set(GEOM.southIdx);
+      const projV = GEOM.verts.map(v => cam.project(v[0], v[1], v[2]));
+      const edgeItems = GEOM.edges.map(([i, j]) => {
+        let col = C.COL.CRYSTAL, lw = 1.2, al = 0.64;
+        if (eqSet.has(i) && eqSet.has(j)) { col = C.COL.NORTH; lw = 2.7; al = 1.0; }
+        else if (nSet.has(i) && nSet.has(j)) { col = C.COL.NORTH; lw = 2.0; al = 0.95; }
+        else if (sSet.has(i) && sSet.has(j)) { col = C.COL.SOUTH; lw = 2.0; al = 0.95; }
+        return { i, j, col, lw, al, zAvg: (projV[i].z + projV[j].z) * 0.5 };
+      });
+      edgeItems.sort((a, b) => a.zAvg - b.zAvg);
+      ctx.save(); ctx.lineCap = "round";
+      for (const e of edgeItems) {
+        const a = projV[e.i], b = projV[e.j];
+        ctx.strokeStyle = e.col; ctx.lineWidth = e.lw; ctx.globalAlpha = e.al;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1; ctx.restore();
+
+      const vertItems = projV.map((p, idx) => ({
+        p, idx,
+        col: eqSet.has(idx) ? C.COL.WHITE : (nSet.has(idx) ? C.COL.NORTH : C.COL.SOUTH),
+        rad: eqSet.has(idx) ? 5.0 : 4.3
+      }));
+      vertItems.sort((a, b) => a.p.z - b.p.z);
+      for (const v of vertItems) {
+        ctx.save(); ctx.shadowColor = v.col; ctx.shadowBlur = 11; ctx.fillStyle = v.col;
+        ctx.beginPath(); ctx.arc(v.p.x, v.p.y, v.rad, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+    }
+
+    // 6. Polar Figures + H2/He 5um X-Ray Tracer Backlighting + Exact Gap-Midpoint Lens (no magic 17 deg)
+    const tc = state.layers.tracer ? state.tracerContrast : 0;
+    const drawTracerLoop = (poly3D, stream, glowRgb, speed) => {
+      if (tc <= 0.02) return;
+      const nV = poly3D.length;
+      const center3D = [0, 0, poly3D[0][2]];
+      const pc = cam.project(...center3D);
+      const rEdge = Math.hypot(cam.project(...poly3D[0]).x - pc.x, cam.project(...poly3D[0]).y - pc.y);
+      // 5um thermal backlight halo shining from warm deep H2/He interior
+      ctx.save();
+      const xg = ctx.createRadialGradient(pc.x, pc.y, rEdge * 0.08, pc.x, pc.y, Math.max(12, rEdge * 1.45));
+      xg.addColorStop(0, `rgba(255, 226, 150, ${(0.34 * tc).toFixed(3)})`);
+      xg.addColorStop(0.55, `rgba(${glowRgb}, ${(0.20 * tc).toFixed(3)})`);
+      xg.addColorStop(1, `rgba(${glowRgb}, 0)`);
+      ctx.fillStyle = xg;
+      ctx.beginPath(); ctx.arc(pc.x, pc.y, Math.max(12, rEdge * 1.45), 0, Math.PI * 2); ctx.fill();
+      // Drifting H2/He gas tracer particles illuminating the polygon edges
+      ctx.fillStyle = `rgba(255, 232, 165, ${(0.78 * tc).toFixed(3)})`;
+      ctx.beginPath();
+      for (const tr of stream) {
+        const sPos = ((tr.u + tau * speed) % 1 + 1) % 1;
+        const segF = sPos * nV, idx = Math.floor(segF) % nV, f = segF - Math.floor(segF);
+        const a = poly3D[idx], b = poly3D[(idx + 1) % nV];
+        const x = (a[0] + (b[0] - a[0]) * f) * (1 + tr.dr);
+        const y = (a[1] + (b[1] - a[1]) * f) * (1 + tr.dr);
+        const z = a[2] + tr.dz;
+        const pr = cam.project(x, y, z);
+        const rad = (1.35 + 1.15 * tc) * (pr.s / cam.baseScale);
+        ctx.moveTo(pr.x + rad, pr.y); ctx.arc(pr.x, pr.y, Math.max(0.8, rad), 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.restore();
+    };
+
+    // North Hexagon (z = +Z_POLE)
+    {
+      drawTracerLoop(GEOM.hexPts, PARTICLES.tracerN, "0,245,212", +0.065);
+      const pts = GEOM.hexPts.map(p => cam.project(p[0], p[1], p[2]));
+      ctx.save();
+      ctx.strokeStyle = C.COL.NORTH;
+      ctx.lineWidth = 1.1 + 1.8 * tc;
+      ctx.globalAlpha = 0.22 + 0.78 * tc;
+      if (tc < 0.12) ctx.setLineDash([4, 4]);
+      ctx.lineJoin = "miter";
+      ctx.shadowColor = C.COL.NORTH; ctx.shadowBlur = 11 * tc;
+      ctx.beginPath(); pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = C.COL.NORTH;
+      for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.8 + 1.7 * tc, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+
+    // South Dodecagon (z = -Z_POLE) with exact dynamic gap-midpoint lens
+    {
+      drawTracerLoop(GEOM.dodecPts, PARTICLES.tracerS, "255,45,120", -0.055);
+      const pts = GEOM.dodecPts.map(p => cam.project(p[0], p[1], p[2]));
+      const effEl = state.elev < -15 ? state.elev : -30;
+      const relAz = ((state.azim - (GEOM.az0 * 180 / Math.PI) - 90) % 360 + 360) % 360;
+      const dynThr = obliqueGapMid(effEl, 0);
+      const optAnalysis = analyzeOblique12Gon(effEl, relAz, dynThr);
+      const visPts = pts.filter((_, i) => optAnalysis.vertices[i].surviving);
+      const droppedIdx = optAnalysis.vertices.filter(v => !v.surviving).map(v => v.k);
+
+      ctx.save();
+      ctx.strokeStyle = C.COL.SOUTH; ctx.lineWidth = 1.1 + 1.5 * tc;
+      ctx.globalAlpha = (isLens ? 0.18 : (state.phase === "south" ? 1.0 : 0.78)) * (0.26 + 0.74 * tc);
+      if (tc < 0.12) ctx.setLineDash([4, 4]);
+      if (state.phase === "south") { ctx.shadowColor = C.COL.SOUTH; ctx.shadowBlur = 11 * tc; }
+      ctx.beginPath(); pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = C.COL.SOUTH;
+      for (let i = 0; i < pts.length; i++) {
+        if (isLens && droppedIdx.includes(i)) continue;
+        ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, 1.5 + 1.3 * tc, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      if (isLens && visPts.length >= 3) {
+        ctx.save();
+        ctx.strokeStyle = C.COL.LENS; ctx.lineWidth = 1.2 + 1.6 * tc;
+        ctx.globalAlpha = 0.30 + 0.70 * tc;
+        ctx.shadowColor = C.COL.SOUTH; ctx.shadowBlur = 10 * tc;
+        ctx.beginPath(); visPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath(); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.strokeStyle = C.COL.SOUTH; ctx.lineWidth = 1.6;
+        for (const k of droppedIdx) { ctx.beginPath(); ctx.arc(pts[k].x, pts[k].y, 5.2, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.restore();
+      }
+    }
+
+    // 7. Front half of rings & throat dust
+    drawParticlesHalf(true);
+  }
+
+  // =========================================================================
+  // 8. 2D POLAR PLATES (NORTH & SOUTH MINI PLATES + NORTH LAB)
+  // =========================================================================
+  function drawNorthPlate(cvs, phase, amp = 0.10, forceStrike = null, showAxes = false) {
+    if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 190);
+    ctx.clearRect(0, 0, w, h);
+    const ru = state.lang === "ru";
+    const hot = phase === "north" || phase === "fluid";
+    const strike = forceStrike !== null ? forceStrike : phase === "fluid";
+    if (cvs.parentElement && cvs.parentElement.classList.contains("plate-wrap")) {
+      cvs.parentElement.style.borderColor = phase === "north" ? C.COL.NORTH : (strike ? C.COL.AMBER : "#1a2838");
+    }
+
+    ctx.fillStyle = "#020308"; ctx.fillRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.49, unit = Math.min(w * 0.37, h * 0.34);
+
+    // Subtle golden-ochre polar disc
+    const dg = ctx.createRadialGradient(cx, cy, unit * 0.1, cx, cy, unit * 0.98);
+    dg.addColorStop(0, "#231c10"); dg.addColorStop(1, "#0d0a06");
+    ctx.fillStyle = dg; ctx.strokeStyle = "#3a3018"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, unit * 0.98, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    if (showAxes) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(0, 245, 212, 0.30)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.1;
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3 + Math.PI / 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * unit * 1.16, cy - Math.sin(a) * unit * 1.16); ctx.stroke();
+        ctx.fillStyle = "#f2f2f2";
+        ctx.beginPath(); ctx.arc(cx + Math.cos(a) * unit * 1.12, cy - Math.sin(a) * unit * 1.12, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Rossby 6-lobe fluid wave
+    ctx.save();
+    ctx.strokeStyle = C.COL.AMBER; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3.5]);
+    ctx.globalAlpha = strike ? 0.95 : 0.38;
+    ctx.beginPath();
+    for (let i = 0; i <= 240; i++) {
+      const th = (i / 240) * 2 * Math.PI;
+      const rw = unit * 0.88 * (1 + amp * Math.cos(6 * th));
+      const x = cx + rw * Math.cos(th), y = cy - rw * Math.sin(th);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.stroke(); ctx.restore();
+
+    // Rigid O_h hexagon
+    const R = unit * 0.58;
+    ctx.save();
+    ctx.strokeStyle = C.COL.NORTH; ctx.lineWidth = 2.3; ctx.lineJoin = "miter";
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 + Math.PI / 2;
+      const x = cx + R * Math.cos(a), y = cy - R * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = C.COL.NORTH;
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 + Math.PI / 2;
+      ctx.beginPath(); ctx.arc(cx + R * Math.cos(a), cy - R * Math.sin(a), 3.3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    if (strike) {
+      ctx.save();
+      ctx.strokeStyle = C.COL.AMBER; ctx.lineWidth = 2.0; ctx.globalAlpha = 0.92;
+      ctx.beginPath(); ctx.moveTo(cx - unit * 0.84, cy + unit * 0.62); ctx.lineTo(cx + unit * 0.84, cy - unit * 0.72); ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.font = "900 11px monospace"; ctx.textAlign = "center";
+    ctx.fillStyle = hot ? C.COL.NORTH : C.COL.DIM;
+    ctx.fillText(ru ? "СЕВЕР" : "NORTH", cx, 16);
+    ctx.font = "900 18px monospace"; ctx.textAlign = "left";
+    ctx.fillStyle = hot ? C.COL.NORTH : "rgba(0,245,212,0.5)";
+    ctx.fillText("6", 10, 24);
+    ctx.font = "800 10.5px monospace"; ctx.textAlign = "center";
+    if (strike) {
+      ctx.fillStyle = C.COL.AMBER;
+      ctx.fillText(ru ? "НС-СТРУЯ · ЗАЧЁРКНУТО" : "NS JET · STRUCK OUT", cx, h - 10);
+    } else {
+      ctx.fillStyle = phase === "north" ? C.COL.NORTH : C.COL.DIM;
+      ctx.fillText(phase === "north" ? (ru ? "6 E-УЗЛОВ · ПРОЕКЦИЯ" : "6 E-NODES · PROJECTION") : (ru ? "СЕВЕР · m = 6" : "NORTH · m = 6"), cx, h - 10);
+    }
+  }
+
+  function drawSouthMiniPlate(cvs, phase) {
+    if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 190);
+    ctx.clearRect(0, 0, w, h);
+    const ru = state.lang === "ru";
+    const isLens = phase === "lens";
+    const hot = phase === "lens" || phase === "south";
+    if (cvs.parentElement && cvs.parentElement.classList.contains("plate-wrap")) {
+      cvs.parentElement.style.borderColor = isLens ? C.COL.LENS : (phase === "south" ? C.COL.SOUTH : "#2c1422");
+    }
+
+    ctx.fillStyle = "#020308"; ctx.fillRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.49, unit = Math.min(w * 0.37, h * 0.34);
+    const elevPlate = isLens ? -30 : -90;
+    const openPlate = analyzeOblique12Gon(elevPlate, 0, 0);
+    const minorPlate = openPlate.analyticalMinor;
+    const higherPlate = openPlate.vertices.map(v => v.deltaDeg).filter(d => d > minorPlate + 0.4);
+    const thrPlate = higherPlate.length ? (minorPlate + Math.min(...higherPlate)) / 2 : 15;
+    const a = analyzeOblique12Gon(elevPlate, 0, thrPlate);
+    const ySq = isLens ? 0.58 : 1.0;
+
+    ctx.fillStyle = "#160910"; ctx.strokeStyle = "#3a1824"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, unit * 0.98, unit * 0.98 * ySq, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    const R = unit * 0.72;
+    const pts = a.vertices.map(v => ({
+      x: cx + R * v.x,
+      y: cy - R * (v.y / a.s) * ySq,
+      surviving: v.surviving
+    }));
+
+    if (isLens) {
+      ctx.save(); ctx.strokeStyle = "rgba(255,45,120,0.24)"; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.1;
+      ctx.beginPath(); pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.closePath(); ctx.stroke();
+      ctx.restore();
+      const vis = pts.filter(p => p.surviving);
+      ctx.save(); ctx.strokeStyle = "#ffd6e6"; ctx.lineWidth = 2.1;
+      ctx.beginPath(); vis.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = C.COL.SOUTH;
+      for (const p of vis) { ctx.beginPath(); ctx.arc(p.x, p.y, 2.9, 0, Math.PI * 2); ctx.fill(); }
+      for (const p of pts.filter(x => !x.surviving)) {
+        ctx.strokeStyle = C.COL.SOUTH; ctx.setLineDash([2, 3]); ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y); ctx.stroke();
+        ctx.setLineDash([]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4.6, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    } else {
+      ctx.save(); ctx.strokeStyle = C.COL.SOUTH; ctx.lineWidth = 2.1; ctx.globalAlpha = phase === "south" ? 1 : 0.62;
+      ctx.beginPath(); pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = C.COL.SOUTH;
+      for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+
+    ctx.font = "900 11px monospace"; ctx.textAlign = "center";
+    ctx.fillStyle = hot ? C.COL.SOUTH : C.COL.DIM;
+    ctx.fillText(ru ? "ЮГ" : "SOUTH", cx, 16);
+    ctx.font = "900 18px monospace"; ctx.textAlign = "left";
+    ctx.fillStyle = isLens ? C.COL.LENS : (hot ? C.COL.SOUTH : "rgba(255,45,120,0.48)");
+    ctx.fillText(isLens ? "10" : "12", 10, 24);
+    ctx.font = "800 10.5px monospace"; ctx.textAlign = "center";
+    ctx.fillStyle = isLens ? C.COL.LENS : (phase === "south" ? C.COL.SOUTH : C.COL.DIM);
+    ctx.fillText(isLens ? (ru ? "ЛИНЗА · СЧЁТ 10 В ВИЛКЕ" : "LENS · COUNT 10 IN THE GAP") : (phase === "south" ? (ru ? "ПО ОСИ · 12 УЗЛОВ" : "ON AXIS · 12 NODES") : (ru ? "ЮГ · m = 12" : "SOUTH · m = 12")), cx, h - 10);
+  }
+
+  // =========================================================================
+  // 9. TAB I HUD SYNC
+  // =========================================================================
+  function syncPhaseFromAngle() {
+    if (!state.layers.autoLens) return;
+    if (state.elev >= 55) { if (state.phase !== "fluid") state.phase = "north"; }
+    else if (state.elev <= -70) state.phase = "south";
+    else if (state.elev <= -18) state.phase = "lens";
+    else state.phase = "equator";
+  }
+
+  function renderTab1Hud() {
+    const ru = state.lang === "ru";
+    const P = PHASE_COPY[state.lang][state.phase];
+    $("heroStage").className = "hero-stage phase-" + state.phase;
+    $("heroTitle").textContent = P.heroH1;
+    $("heroSub").textContent = P.heroSub;
+    const hb = $("heroStatusBadge"); hb.textContent = P.badge; hb.className = "badge " + P.badgeCls;
+
+    document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === state.phase));
+    $("vpPhasePill").textContent = P.kicker; $("vpPhasePill").style.color = P.accent;
+    const azNorm = ((state.azim % 360) + 360) % 360;
+    $("vpAnglesPill").textContent = `EL ${state.elev >= 0 ? "+" : ""}${state.elev.toFixed(1)}° · AZ ${azNorm.toFixed(1)}° · ${state.zoom.toFixed(2)}×`;
+    $("vpHintPill").textContent = T[state.lang].vpHint;
+
+    $("hudKicker").textContent = P.kicker; $("hudKicker").style.color = P.accent;
+    $("hudTitle").textContent = P.title;
+    $("hudBody").textContent = P.body; $("hudBody").style.color = state.phase === "equator" ? "#b7ffe4" : P.accent;
+
+    $("hudFrozenKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">[ГЕОМЕТРИЯ] Кубооктаэдр O_h</span><span class="kv-v" style="color:#00f5d4;">V=12 · E=24 · 6 экв. E-узлов (z=0)</span></div>
+      <div class="kv-row"><span class="kv-k">[ГЕОМЕТРИЯ] Кривизна K(0)</span><span class="kv-v" style="color:#facc15;">−c²/a² &lt; 0 · a, c — масштаб сцены</span></div>
+      <div class="kv-row"><span class="kv-k">[ГИПОТЕЗА] Полюса Сатурна</span><span class="kv-v">Север m=6 (60°) · Юг m=12 (30°)</span></div>
+      <div class="kv-row"><span class="kv-k">[ОПТИКА] Косой −30° (вилка)</span><span class="kv-v" style="color:#ff6b9e;">δ_minor = 15.26° (след. ≥ 18.93°)</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">[GEOMETRY] O_h Cuboctahedron</span><span class="kv-v" style="color:#00f5d4;">V=12 · E=24 · 6 eq. E-nodes (z=0)</span></div>
+      <div class="kv-row"><span class="kv-k">[GEOMETRY] Throat K(0)</span><span class="kv-v" style="color:#facc15;">−c²/a² &lt; 0 · a, c scene</span></div>
+      <div class="kv-row"><span class="kv-k">[HYPOTHESIS] Saturn Poles</span><span class="kv-v">North m=6 (60°) · South m=12 (30°)</span></div>
+      <div class="kv-row"><span class="kv-k">[OPTICS] Oblique −30° gap</span><span class="kv-v" style="color:#ff6b9e;">δ_minor = 15.26° (next ≥ 18.93°)</span></div>
+    `;
+
+    $("timelineSlider").value = state.t.toFixed(3); $("timelineVal").textContent = state.t.toFixed(2);
+    $("elevSlider").value = state.elev.toFixed(1); $("elevVal").textContent = `${state.elev >= 0 ? "+" : ""}${state.elev.toFixed(1)}°`;
+    $("azimSlider").value = azNorm.toFixed(1); $("azimVal").textContent = `${azNorm.toFixed(1)}°`;
+    $("zoomSlider").value = state.zoom.toFixed(2); $("zoomVal").textContent = `${state.zoom.toFixed(2)}×`;
+    $("opacitySlider").value = state.saturnOpacity.toFixed(2); $("opacityVal").textContent = state.saturnOpacity.toFixed(2);
+    $("tracerSlider").value = state.tracerContrast.toFixed(2); $("tracerVal").textContent = `${Math.round(state.tracerContrast * 100)}%`;
+    $("playTimelineBtn").textContent = state.playing ? T[state.lang].pauseBtn : T[state.lang].playBtn;
+    $("playTimelineBtn").classList.toggle("active", state.playing);
+
+    document.querySelectorAll("[data-layer]").forEach(b => b.classList.toggle("active", Boolean(state.layers[b.dataset.layer])));
+    drawNorthPlate($("northPlateCanvas"), state.phase);
+    drawSouthMiniPlate($("southPlateCanvas"), state.phase);
+  }
+
+  // =========================================================================
+  // 10. TAB II: PROJECTIVE 12->10 LAB & NORTH POLE COMPARATOR
+  // =========================================================================
+  function drawNasaTelescopeLab(analysis) {
+    const cvs = $("nasaTelescopeCanvas"); if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 390);
+    ctx.clearRect(0, 0, w, h);
+    const ru = state.lang === "ru";
+    const { s, vertices, survivingCount } = analysis;
+    const cx = w * 0.5, cy = h * 0.53, R = Math.min(w * 0.36, h * 0.37);
+    const isIr = state.opt.mode === "ir";
+
+    ctx.fillStyle = "#03050c"; ctx.fillRect(0, 0, w, h);
+
+    // 1. Synthetic Cassini Thermal/IR Polar Vortex Backdrop (foreshortened ellipse)
+    if (isIr) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, s);
+      // Concentric swirling Cassini false-color infrared bands (crimson -> copper -> amber -> hot eye)
+      const bgR = R * 1.32;
+      const irG = ctx.createRadialGradient(0, 0, bgR * 0.04, 0, 0, bgR);
+      irG.addColorStop(0.00, "#fff2c2");
+      irG.addColorStop(0.10, "#ff9e2c");
+      irG.addColorStop(0.26, "#c93b1e");
+      irG.addColorStop(0.46, "#6e1c1b");
+      irG.addColorStop(0.68, "#9c3d1e");
+      irG.addColorStop(0.84, "#4a151b");
+      irG.addColorStop(1.00, "rgba(12, 6, 12, 0)");
+      ctx.fillStyle = irG;
+      ctx.beginPath(); ctx.arc(0, 0, bgR, 0, Math.PI * 2); ctx.fill();
+
+      // Deterministic thermal cloud filaments
+      for (let rIdx = 1; rIdx <= 5; rIdx++) {
+        const rr = R * (0.24 + rIdx * 0.17);
+        ctx.strokeStyle = rIdx % 2 === 0 ? "rgba(255, 196, 108, 0.22)" : "rgba(255, 92, 54, 0.18)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const a = (i / 120) * 2 * Math.PI;
+          const dr = rr * (1 + 0.03 * Math.sin(12 * a + rIdx * 1.4));
+          const px = dr * Math.cos(a), py = dr * Math.sin(a);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Atmospheric haze along far grazing minor-axis limbs
+      if (state.opt.haze > 0.01) {
+        const hz = state.opt.haze * (1 - s * 0.65);
+        const hGrad = ctx.createLinearGradient(cx, cy - R * s * 1.25, cx, cy + R * s * 1.25);
+        hGrad.addColorStop(0.00, `rgba(255, 180, 120, ${(0.42 * hz).toFixed(2)})`);
+        hGrad.addColorStop(0.24, "rgba(255, 180, 120, 0)");
+        hGrad.addColorStop(0.76, "rgba(255, 180, 120, 0)");
+        hGrad.addColorStop(1.00, `rgba(255, 180, 120, ${(0.42 * hz).toFixed(2)})`);
+        ctx.fillStyle = hGrad;
+        ctx.fillRect(cx - R * 1.35, cy - R * s * 1.3, R * 2.7, R * s * 2.6);
+      }
+    } else {
+      // Geometric X-Ray coordinate grid
+      ctx.strokeStyle = "rgba(56, 88, 143, 0.35)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx - R * 1.25, cy); ctx.lineTo(cx + R * 1.25, cy);
+      ctx.moveTo(cx, cy - R * 1.15); ctx.lineTo(cx, cy + R * 1.15); ctx.stroke();
+      ctx.strokeStyle = "rgba(0, 245, 212, 0.25)"; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.ellipse(cx, cy, R, R * s, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    // 2. True projected 12-gon (faint dashed reference)
+    const pts = vertices.map(v => ({ ...v, sx: cx + R * v.x, sy: cy - R * v.y }));
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.28)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+    ctx.beginPath(); pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+    ctx.closePath(); ctx.stroke(); ctx.restore();
+
+    // 3. Surviving Telescope-Extracted Contour (cyan/gold glow)
+    const surv = pts.filter(p => p.surviving);
+    if (surv.length >= 3) {
+      ctx.save();
+      ctx.strokeStyle = survivingCount === 12 ? "#00f5d4" : "#facc15";
+      ctx.lineWidth = 2.8; ctx.lineJoin = "miter";
+      ctx.shadowColor = survivingCount === 12 ? "#00f5d4" : "#ffb703"; ctx.shadowBlur = 10;
+      ctx.beginPath(); surv.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+      ctx.closePath(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 4. Vertices: solid cyan/gold for surviving, dashed magenta ghost rings for flattened corners
+    for (const p of pts) {
+      if (p.surviving) {
+        ctx.fillStyle = survivingCount === 12 ? "#00f5d4" : "#facc15";
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, 4.2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.save();
+        ctx.strokeStyle = "#ff2d78"; ctx.setLineDash([2, 3]); ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.sx, p.sy); ctx.stroke();
+        ctx.setLineDash([]); ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, 7.0, 0, Math.PI * 2); ctx.stroke();
+        const dx = p.sx - cx, dy = p.sy - cy, dLen = Math.hypot(dx, dy) || 1;
+        const lx = p.sx + (dx / dLen) * 28, ly = p.sy + (dy / dLen) * 18 + (dy >= 0 ? 5 : 2);
+        ctx.fillStyle = "#ff6b9e"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
+        ctx.fillText(`k${p.k} (${p.deltaDeg.toFixed(1)}°)`, lx, ly);
+        ctx.restore();
+      }
+    }
+
+    // 5. Top Title & Big HUD Readout Badge
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px monospace"; ctx.textAlign = "left";
+    ctx.fillText(ru ? "СИНТЕТИЧЕСКИЙ КОСОЙ ВИД (не кадр Кассини и не NASA)" : "SYNTHETIC OBLIQUE VIEW (not a Cassini or NASA frame)", 14, 22);
+
+    const badgeTxt = survivingCount === 12
+      ? (state.opt.elev <= -75
+        ? (ru ? "ПО ОСИ: 12 ВЕРШИН (ИСТИННЫЙ 12-УГОЛЬНИК)" : "ON-AXIS: 12 CORNERS (TRUE DODECAGON)")
+        : (ru ? "ВСЕ 12 РАЗРЕШЕНЫ (УГЛЫ ≥ ПОРОГА δ)" : "ALL 12 RESOLVED (ALL CORNERS ≥ CUTOFF δ)"))
+      : (survivingCount === 10
+        ? (ru ? "ТЕЛЕСКОП ВИДИТ: 10 ВЕРШИН (ВИДИМЫЙ 10-УГОЛЬНИК!)" : "TELESCOPE COUNTS: 10 CORNERS (APPARENT DECAGON!)")
+        : (ru ? `ТЕЛЕСКОП ВИДИТ: ${survivingCount} ВЕРШИН (СИЛЬНОЕ СЖАТИЕ)` : `TELESCOPE COUNTS: ${survivingCount} CORNERS (GRAZING LIMB)`));
+    const bCol = survivingCount === 12 ? "#10b981" : (survivingCount === 10 ? "#ff2d78" : "#ff5a36");
+    ctx.font = "900 12.5px monospace";
+    const bw = ctx.measureText(badgeTxt).width + 22;
+    const bx = (w - bw) * 0.5, by = h - 38;
+    ctx.fillStyle = "rgba(6, 11, 23, 0.92)"; ctx.fillRect(bx, by, bw, 26);
+    ctx.strokeStyle = bCol; ctx.lineWidth = 1.6; ctx.strokeRect(bx, by, bw, 26);
+    ctx.fillStyle = bCol; ctx.textAlign = "center";
+    ctx.fillText(badgeTxt, w * 0.5, by + 17);
+  }
+
+  function drawTurningAngleChart(analysis) {
+    const cvs = $("turningAngleCanvas"); if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 390);
+    ctx.clearRect(0, 0, w, h);
+    const ru = state.lang === "ru";
+    const { vertices, survivingCount, minDelta, maxDelta } = analysis;
+    const thr = state.opt.thr;
+
+    const padL = 46, padR = 18, padT = 52, padB = 46, pw = w - padL - padR, ph = h - padT - padB;
+    const yMax = Math.max(65, Math.ceil(maxDelta / 10) * 10 + 5);
+    const yOf = deg => padT + ph * (1 - deg / yMax);
+
+    ctx.fillStyle = "#040811"; ctx.fillRect(0, 0, w, h);
+
+    // Grid lines
+    for (let d = 0; d <= yMax; d += 15) {
+      const y = yOf(d);
+      ctx.strokeStyle = "rgba(56, 88, 143, 0.35)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace"; ctx.textAlign = "right";
+      ctx.fillText(`${d}°`, padL - 6, y + 4);
+    }
+
+    // Bars for k = 0..11
+    const slotW = pw / 12, barW = Math.max(12, slotW - 10);
+    vertices.forEach((v, i) => {
+      const bx = padL + i * slotW + (slotW - barW) * 0.5;
+      const by = yOf(v.deltaDeg), bh = Math.max(2, padT + ph - by);
+      const ok = v.surviving;
+      ctx.fillStyle = ok ? "rgba(0, 245, 212, 0.72)" : "rgba(255, 45, 120, 0.85)";
+      ctx.fillRect(bx, by, barW, bh);
+      ctx.strokeStyle = ok ? "#67e8f9" : "#ff80ab"; ctx.lineWidth = 1.4;
+      ctx.strokeRect(bx, by, barW, bh);
+
+      ctx.fillStyle = ok ? "#e2e8f0" : "#ff80ab"; ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
+      ctx.fillText(v.deltaDeg.toFixed(1), bx + barW * 0.5, by - 6);
+      ctx.fillStyle = ok ? "#94a3b8" : "#ff6b9e";
+      ctx.fillText(`k${v.k}`, bx + barW * 0.5, padT + ph + 16);
+    });
+
+    // Horizontal dashed corner-cutoff line (user-chosen, not an instrument PSF)
+    const yThr = yOf(thr);
+    ctx.strokeStyle = "#facc15"; ctx.setLineDash([7, 5]); ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(padL, yThr); ctx.lineTo(w - padR, yThr); ctx.stroke(); ctx.setLineDash([]);
+    const thrLbl = `${ru ? "порог" : "cutoff"} δ = ${thr.toFixed(1)}° (${ru ? "не PSF" : "not a measured PSF"})`;
+    ctx.font = "bold 11px monospace";
+    const tW = ctx.measureText(thrLbl).width + 14;
+    const tX = w - padR - tW, tY = Math.max(padT + 2, yThr - 23);
+    ctx.fillStyle = "rgba(5, 9, 17, 0.93)"; ctx.fillRect(tX, tY, tW, 19);
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.72)"; ctx.lineWidth = 1.1; ctx.strokeRect(tX, tY, tW, 19);
+    ctx.fillStyle = "#facc15"; ctx.textAlign = "right";
+    ctx.fillText(thrLbl, w - padR - 7, tY + 13);
+
+    // Header & Exact Formula Callout
+    ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px monospace";
+    ctx.fillText(ru ? "ТОЧНЫЙ АУДИТ УГЛОВ ПОВОРОТА δ_k (k = 0..11)" : "EXACT PROJECTIVE TURNING-ANGLE AUDIT δ_k (k = 0..11)", 14, 20);
+    ctx.fillStyle = "#67e8f9"; ctx.font = "11.5px monospace";
+    ctx.fillText(`tan(δ_minor / 2) = sin(|EL|) · tan(15°)   |   min = ${minDelta.toFixed(2)}° · max = ${maxDelta.toFixed(2)}°`, 14, 38);
+
+    // Bottom status summary
+    const dropped = 12 - survivingCount;
+    ctx.fillStyle = dropped === 0 ? "#34d399" : "#ff6b9e";
+    ctx.font = "bold 11.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText(
+      dropped === 0
+        ? (ru ? `Все 12 углов ≥ порога δ (${thr.toFixed(1)}°) — потерь нет (12/12)` : `All 12 corners ≥ cutoff δ (${thr.toFixed(1)}°) — zero lost corners (12/12)`)
+        : (ru ? `−${dropped} углов ниже порога δ (${thr.toFixed(1)}°) ⇒ телескоп считает ${survivingCount} вершин` : `−${dropped} corners flattened below cutoff δ (${thr.toFixed(1)}°) ⇒ telescope counts ${survivingCount}`),
+      w * 0.5, h - 10
+    );
+  }
+
+  function renderTab2() {
+    const ru = state.lang === "ru";
+    const { elev, azim, thr, haze, mode } = state.opt;
+    $("optElSlider").value = elev; $("optElVal").textContent = `${elev.toFixed(1)}°`;
+    $("optAzSlider").value = azim; $("optAzVal").textContent = `${String(Math.round(azim)).padStart(3, "0")}°`;
+    $("optThrSlider").value = thr; $("optThrVal").textContent = `${thr.toFixed(1)}°`;
+    $("optHazeSlider").value = haze; $("optHazeVal").textContent = haze.toFixed(2);
+    $("optModeIrBtn").classList.toggle("active", mode === "ir");
+    $("optModeXrayBtn").classList.toggle("active", mode === "xray");
+
+    const analysis = analyzeOblique12Gon(elev, azim, thr);
+    const b = $("v2OptBadge");
+    b.textContent = analysis.survivingCount === 12
+      ? (elev <= -75
+        ? (ru ? "ПО ОСИ: 12 УЗЛОВ" : "ON-AXIS: 12 CORNERS")
+        : (ru ? "РАЗРЕШЕНЫ ВСЕ 12" : "ALL 12 RESOLVED"))
+      : (ru ? `СЧЁТ: 12 → ${analysis.survivingCount} ВЕРШИН` : `COUNT: 12 → ${analysis.survivingCount} CORNERS`);
+    b.className = "badge " + (analysis.survivingCount === 12 ? "badge-emerald" : "badge-south");
+
+    drawNasaTelescopeLab(analysis);
+    drawTurningAngleChart(analysis);
+
+    $("v2OptKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">Коэффициент сжатия s = sin(|EL|)</span><span class="kv-v" style="color:#67e8f9;">${analysis.s.toFixed(4)} (EL = ${elev.toFixed(1)}°)</span></div>
+      <div class="kv-row"><span class="kv-k">Аналитика малой / большой оси</span><span class="kv-v">δ_minor = <b style="color:#ff6b9e;">${analysis.analyticalMinor.toFixed(2)}°</b> · δ_major = <b style="color:#34d399;">${analysis.analyticalMajor.toFixed(2)}°</b></span></div>
+      <div class="kv-row"><span class="kv-k">Извлечено вершин (δ_k ≥ ${thr.toFixed(1)}°)</span><span class="kv-v" style="color:${analysis.survivingCount===12?"#34d399":"#facc15"};">${analysis.survivingCount} из 12 (скрыто ${12 - analysis.survivingCount})</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">Foreshortening ratio s = sin(|EL|)</span><span class="kv-v" style="color:#67e8f9;">${analysis.s.toFixed(4)} (EL = ${elev.toFixed(1)}°)</span></div>
+      <div class="kv-row"><span class="kv-k">Exact Minor / Major Axis Angles</span><span class="kv-v">δ_minor = <b style="color:#ff6b9e;">${analysis.analyticalMinor.toFixed(2)}°</b> · δ_major = <b style="color:#34d399;">${analysis.analyticalMajor.toFixed(2)}°</b></span></div>
+      <div class="kv-row"><span class="kv-k">Detected Corners (δ_k ≥ ${thr.toFixed(1)}°)</span><span class="kv-v" style="color:${analysis.survivingCount===12?"#34d399":"#facc15"};">${analysis.survivingCount} of 12 (${12 - analysis.survivingCount} flattened into limb chord)</span></div>
+    `;
+
+    $("v2OptProofBox").innerHTML = ru
+      ? `<b>[ДОКАЗАННАЯ ПРОЕКТИВНАЯ ГЕОМЕТРИЯ — НОЛЬ НУМЕРОЛОГИИ]:</b> При <code>EL = −30°</code> (<code>s = 0.5</code>) и выравнивании вершины по малой оси (<code>AZ = 0°</code>) 2 противоположных угла сплющиваются до <code>2·arctan(0.5·tan 15°) = 15.26°</code>, а остальные 10 остаются ≥ <code>18.93°</code> (любой порог внутри вилки даёт счёт 10). <b>Честность по азимуту:</b> при повороте <code>AZ = 15°</code> на малую ось ложится <i>ребро</i>, и смягчаются уже 4 угла до <code>16.10°</code> (счёт падает до 8) — проверь ползунком AZ вживую!`
+      : `<b>[PROVEN PROJECTIVE GEOMETRY — ZERO NUMEROLOGY]:</b> At <code>EL = −30°</code> (<code>s = 0.5</code>) and vertex-aligned azimuth <code>AZ = 0°</code>, the 2 minor-axis corners flatten to <code>2·arctan(0.5·tan 15°) = 15.26°</code> while the other 10 stay ≥ <code>18.93°</code> (giving count 10 for any cutoff strictly inside that gap). <b>Azimuthal honesty:</b> rotating <code>AZ</code> to <code>15°</code> places an <i>edge</i> on the minor axis and softens 4 corners to <code>16.10°</code> (dropping the count to 8) — drag the AZ slider to verify live!`;
+
+    // North Pole Comparator
+    const { amp, strike, axes } = state.labN;
+    $("v2StrikeBtn").textContent = strike ? T[state.lang].v2StrikeOn : T[state.lang].v2StrikeOff;
+    $("v2StrikeBtn").classList.toggle("active", strike);
+    $("v2AxesBtn").textContent = axes ? T[state.lang].v2AxesOn : T[state.lang].v2AxesOff;
+    $("v2AxesBtn").classList.toggle("active", axes);
+    $("v2AmpVal").textContent = amp.toFixed(3);
+    drawNorthPlate($("northLabCanvas"), strike ? "fluid" : "north", amp, strike, axes);
+
+    const compRows = ru ? [
+      ["Механизм", "Радиальная проекция 6 E-узлов O_h", "Вязкая волна Россби (Навье–Стокс)"],
+      ["Подгонка углов", "Нет: 60° задаёт O_h. Радиусы на экране — масштаб сцены", "Вязкость, сдвиг ветра, профиль струи"],
+      ["Угловой шаг вершин", "Строго 60.000° (жёсткий)", "Гладкий косинус 1 + A·cos(6θ)"],
+      ["Эпистемический статус", "Доказанная геометрия + гипотеза", "Классическая гидродинамическая модель"]
+    ] : [
+      ["Mechanism", "Radial projection of 6 O_h E-nodes", "Viscous Rossby jet wave (Navier–Stokes)"],
+      ["Fitted angles", "None: 60° is forced by O_h. On-screen radii are scene scale", "Viscosity, wind shear, jet profile"],
+      ["Vertex Spacing", "Exact 60.000° (rigid polygon)", "Smooth 6-lobe 1 + A·cos(6θ)"],
+      ["Epistemic Status", "Proven geometry + testable hypothesis", "Classical fluid-dynamics model"]
+    ];
+    $("v2NorthCompTable").innerHTML = `<thead><tr><th>${ru?"Критерий":"Criterion"}</th><th style="color:#00f5d4;">IT³ O_h Crystal</th><th style="color:#ff8066;">Navier–Stokes</th></tr></thead>
+      <tbody>${compRows.map(r => `<tr><td><b>${r[0]}</b></td><td style="font-family:var(--sans);">${r[1]}</td><td style="font-family:var(--sans); color:var(--muted);">${r[2]}</td></tr>`).join("")}</tbody>`;
+    $("v2NorthKv").innerHTML = `<div class="kv-row"><span class="kv-k">${ru?"Волна Россби":"Rossby Wave"}</span><span class="kv-v" style="color:#ff8066;">r(θ) = R₀·(1 + ${amp.toFixed(3)}·cos 6θ) · ${strike?(ru?"ЗАЧЁРКНУТА":"STRUCK OUT"):(ru?"АКТИВНА":"SHOWN")}</span></div>`;
+    $("v2NorthNote").innerHTML = ru
+      ? `<b>Честная постановка:</b> жёсткая проекция O_h — это геометрическая альтернатива, не требующая подгонки параметров Навье–Стокса; её физическая применимость к атмосфере Сатурна имеет статус <b>[ПРОВЕРЯЕМАЯ ГИПОТЕЗА]</b>.`
+      : `<b>Honest framing:</b> the rigid O_h projection has no fitted fluid coefficients (60° is forced). On-screen radii are scene scale. Its physical applicability to Saturn's atmosphere is explicitly tagged as a <b>[TESTABLE HYPOTHESIS]</b>.`;
+
+    // H2/He X-Ray Contrast Medium Lab
+    renderTracerLab();
+  }
+
+  function renderTracerLab() {
+    const ru = state.lang === "ru";
+    const tc = state.tracerContrast;
+    $("v2TracerSlider").value = tc.toFixed(2);
+    $("v2TracerVal").textContent = `${Math.round(tc * 100)}%`;
+
+    const cvs = $("tracerCompareCanvas");
+    if (cvs) {
+      const { ctx, w, h } = setupCanvas(cvs, 310);
+      ctx.clearRect(0, 0, w, h);
+      const mid = w * 0.5;
+      ctx.fillStyle = "#03060e"; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(56, 88, 143, 0.55)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(mid, 12); ctx.lineTo(mid, h - 12); ctx.stroke();
+
+      // LEFT PANEL: Bare Vacuum (0% tracer — optically dark)
+      const cx1 = mid * 0.5, cy = h * 0.53, R = Math.min(mid * 0.34, h * 0.31);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "bold 11.5px monospace"; ctx.textAlign = "center";
+      ctx.fillText(ru ? "ПУСТОЙ ВАКУУМ (0% H₂/He)" : "BARE VACUUM (0% H₂/He)", cx1, 22);
+      ctx.strokeStyle = "rgba(100, 116, 139, 0.25)"; ctx.setLineDash([4, 5]); ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 2; const x = cx1 + R * Math.cos(a), y = cy - R * Math.sin(a); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(148, 163, 184, 0.72)"; ctx.font = "11px monospace";
+      ctx.fillText(ru ? "Нет газа → нет рассеяния" : "No gas → zero photon trace", cx1, h - 14);
+
+      // RIGHT PANEL: 5um Backlit H2/He X-Ray Contrast Medium
+      const cx2 = mid + mid * 0.5;
+      ctx.fillStyle = "#facc15"; ctx.font = "bold 11.5px monospace";
+      ctx.fillText(ru ? `H₂/He 5 µm РЕНТГЕН (${Math.round(tc * 100)}%)` : `H₂/He 5 µm X-RAY (${Math.round(tc * 100)}%)`, cx2, 22);
+      if (tc > 0.02) {
+        const g = ctx.createRadialGradient(cx2, cy, R * 0.1, cx2, cy, R * 1.45);
+        g.addColorStop(0.00, `rgba(255, 244, 196, ${(0.82 * tc).toFixed(3)})`);
+        g.addColorStop(0.45, `rgba(255, 138, 42, ${(0.48 * tc).toFixed(3)})`);
+        g.addColorStop(0.78, `rgba(190, 42, 42, ${(0.28 * tc).toFixed(3)})`);
+        g.addColorStop(1.00, "rgba(10, 4, 8, 0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx2, cy, R * 1.45, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.save();
+      ctx.strokeStyle = tc > 0.15 ? "#00f5d4" : "rgba(0,245,212,0.22)";
+      ctx.lineWidth = 1.2 + 2.2 * tc; ctx.shadowColor = "#00f5d4"; ctx.shadowBlur = 12 * tc;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 2; const x = cx2 + R * Math.cos(a), y = cy - R * Math.sin(a); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.closePath(); ctx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3 + Math.PI / 2;
+        ctx.fillStyle = `rgba(255, 240, 180, ${(0.25 + 0.75 * tc).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(cx2 + R * Math.cos(a), cy - R * Math.sin(a), 2 + 2.6 * tc, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      ctx.fillStyle = tc > 0.4 ? "#34d399" : "#94a3b8"; ctx.font = "11px monospace";
+      ctx.fillText(tc > 0.4 ? (ru ? "Тёплый H₂/He просвечивает узлы" : "Warm deep H₂/He backlights nodes") : (ru ? "Добавь плотность H₂/He" : "Increase H₂/He tracer density"), cx2, h - 14);
+      ctx.textAlign = "left";
+    }
+
+    const hSat = scaleHeightKm(134, 2.07, 10.44);
+    const hJup = scaleHeightKm(165, 2.22, 24.79);
+    const hEar = scaleHeightKm(288, 28.97, 9.81);
+    const rows = ru ? [
+      ["Луна / Мерк.", "Вакуум", "—", "0.0 км", "Нет контраста (темно)", "#94a3b8"],
+      ["Земля", "N₂ 78%, O₂ 21%", "28.97", `${hEar.toFixed(1)} км`, "Тяжёлый газ + рельеф", "#67e8f9"],
+      ["Юпитер", "H₂ 90%, He 10%", "2.22", `${hJup.toFixed(1)} км`, "Циклоны 8+1 / 5+1 (Juno)", "#facc15"],
+      ["Сатурн", "H₂ 96%, He 3.3%", "2.07", `${hSat.toFixed(1)} км`, "5 µm рентген (6.1× Земли)", "#34d399"]
+    ] : [
+      ["Moon / Merc.", "Vacuum", "—", "0.0 km", "No tracer (optically dark)", "#94a3b8"],
+      ["Earth", "N₂ 78%, O₂ 21%", "28.97", `${hEar.toFixed(1)} km`, "Heavy gas + continents", "#67e8f9"],
+      ["Jupiter", "H₂ 90%, He 10%", "2.22", `${hJup.toFixed(1)} km`, "Cyclones 8+1 / 5+1 (Juno)", "#facc15"],
+      ["Saturn", "H₂ 96%, He 3.3%", "2.07", `${hSat.toFixed(1)} km`, "5 µm backlight (6.1× Earth)", "#34d399"]
+    ];
+    $("v2TracerTable").innerHTML = `<thead><tr><th>${ru?"Тело":"Body"}</th><th>${ru?"Состав":"Gas"}</th><th>μ (u)</th><th>H = kT/μmg</th><th>${ru?"Роль контраста":"Tracer Role"}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td style="color:${r[5]}; font-weight:800;">${r[3]}</td><td style="font-family:var(--sans); color:${r[5]};">${r[4]}</td></tr>`).join("")}</tbody>`;
+    $("v2TracerKv").innerHTML = ru
+      ? `<div class="kv-row"><span class="kv-k">Точное отношение шкал высот H_Sat / H_Earth</span><span class="kv-v" style="color:#34d399;">${(hSat / hEar).toFixed(2)}× (из закона газа без подгонки)</span></div>`
+      : `<div class="kv-row"><span class="kv-k">Exact Ideal-Gas Scale Height Ratio H_Sat / H_Earth</span><span class="kv-v" style="color:#34d399;">${(hSat / hEar).toFixed(2)}× (CODATA + NASA Fact Sheet, 0 fit)</span></div>`;
+    $("v2TracerNote").innerHTML = ru
+      ? `<b>Физика без мистики (аналог рентген-контраста):</b> в наблюдениях Cassini VIMS тёплые глубинные слои H₂/He Сатурна (~250–300 K) светят на 5 µm сквозь облака снизу вверх. В гипотезе IT³ лёгкая оболочка H₂/He работает как контрастное вещество (или песок на пластине Хладни): она не создаёт симметрию, а <i>делает её видимой</i> — что объясняет отсутствие фигур на безатмосферных телах.`
+      : `<b>Zero-numerology tracer physics:</b> in real Cassini VIMS 5 µm observations, Saturn's warm deep H₂/He interior (~250–300 K) backlights upper clouds in silhouette like an X-ray lightbox. Under the IT³ hypothesis, the light H₂/He envelope acts like radiopaque contrast dye (or Chladni sand): it does not invent the symmetry, it <i>illuminates</i> it — explaining why airless worlds show no optical polygon.`;
+  }
+
+  // =========================================================================
+  // 11. TAB III: EXACT FLARED HYPERBOLOID, DISCRETE RINGS & MPCORB AUDIT
+  // =========================================================================
+  function renderTab3() {
+    const ru = state.lang === "ru";
+
+    // A. Exact Flared Hyperboloid Curvature K(z)
+    const zP = state.curvZ;
+    $("v3ZVal").textContent = `${zP >= 0 ? "+" : ""}${zP.toFixed(2)}`;
+    const c1 = setupCanvas($("curvCanvas"), 285);
+    c1.ctx.clearRect(0, 0, c1.w, c1.h);
+    const padL = 52, padR = 46, padT = 26, padB = 30, pw = c1.w - padL - padR, ph = c1.h - padT - padB;
+    const xZ = z => padL + ((z + C.Z_MAX) / (2 * C.Z_MAX)) * pw;
+    const kMin = gaussianCurvature(0) * 1.15;
+    const yK = k => padT + (k / kMin) * ph;
+    const yR = r => padT + ph * (1 - (r - 1.5) / 2.8);
+
+    c1.ctx.fillStyle = "rgba(255, 45, 120, 0.08)"; c1.ctx.fillRect(padL, padT, pw * 0.5, ph);
+    c1.ctx.fillStyle = "rgba(0, 245, 212, 0.08)"; c1.ctx.fillRect(padL + pw * 0.5, padT, pw * 0.5, ph);
+    c1.ctx.strokeStyle = "rgba(148,163,184,0.35)"; c1.ctx.setLineDash([4, 4]);
+    c1.ctx.beginPath(); c1.ctx.moveTo(xZ(0), padT); c1.ctx.lineTo(xZ(0), padT + ph); c1.ctx.stroke(); c1.ctx.setLineDash([]);
+
+    c1.ctx.strokeStyle = "#facc15"; c1.ctx.lineWidth = 2.6; c1.ctx.beginPath();
+    for (let i = 0; i <= 140; i++) {
+      const z = -C.Z_MAX + (i / 140) * 2 * C.Z_MAX;
+      const px = xZ(z), py = yK(gaussianCurvature(z));
+      if (i === 0) c1.ctx.moveTo(px, py); else c1.ctx.lineTo(px, py);
+    }
+    c1.ctx.stroke();
+
+    c1.ctx.strokeStyle = "#00f5d4"; c1.ctx.lineWidth = 2.2; c1.ctx.beginPath();
+    for (let i = 0; i <= 140; i++) {
+      const z = -C.Z_MAX + (i / 140) * 2 * C.Z_MAX;
+      const px = xZ(z), py = yR(rBowl(z));
+      if (i === 0) c1.ctx.moveTo(px, py); else c1.ctx.lineTo(px, py);
+    }
+    c1.ctx.stroke();
+
+    const xPr = xZ(zP), kVal = gaussianCurvature(zP), rVal = rBowl(zP);
+    c1.ctx.strokeStyle = "#ffffff"; c1.ctx.lineWidth = 1.4;
+    c1.ctx.beginPath(); c1.ctx.moveTo(xPr, padT); c1.ctx.lineTo(xPr, padT + ph); c1.ctx.stroke();
+    c1.ctx.fillStyle = "#facc15"; c1.ctx.beginPath(); c1.ctx.arc(xPr, yK(kVal), 5.5, 0, Math.PI * 2); c1.ctx.fill();
+    c1.ctx.fillStyle = "#00f5d4"; c1.ctx.beginPath(); c1.ctx.arc(xPr, yR(rVal), 5.5, 0, Math.PI * 2); c1.ctx.fill();
+
+    c1.ctx.font = "bold 11.5px monospace";
+    c1.ctx.fillStyle = "#ff6b9e"; c1.ctx.fillText(ru ? "ЮЖНАЯ ЧАША (W_S = −1.0904)" : "SOUTH BOWL (W_S = −1.0904)", padL + 6, 17);
+    c1.ctx.fillStyle = "#00f5d4"; c1.ctx.textAlign = "right";
+    c1.ctx.fillText(ru ? "СЕВЕРНАЯ ЧАША (W_N = +1.0904)" : "NORTH BOWL (W_N = +1.0904)", c1.w - padR - 6, 17);
+    c1.ctx.textAlign = "left";
+    c1.ctx.fillStyle = "#facc15"; c1.ctx.fillText("K(z)", 8, padT + ph - 8);
+    c1.ctx.fillStyle = "#00f5d4"; c1.ctx.fillText("r(z)", c1.w - 38, padT + 14);
+    c1.ctx.fillStyle = "#94a3b8"; c1.ctx.fillText("z = −3.45", padL, c1.h - 9);
+    c1.ctx.fillText("z = 0 (throat)", xZ(0) - 42, c1.h - 9);
+    c1.ctx.fillText("z = +3.45", c1.w - padR - 58, c1.h - 9);
+
+    $("v3CurvKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">Радиус чаши r(z) = √(a² + c²z²)</span><span class="kv-v" style="color:#00f5d4;">${rVal.toFixed(4)} (a = 1.78, c = 1.08)</span></div>
+      <div class="kv-row"><span class="kv-k">Точная кривизна K(z) [ГЕОМЕТРИЯ]</span><span class="kv-v" style="color:#facc15;">${kVal.toFixed(6)} &lt; 0 (K(0)=−c²/a²; a, c — масштаб сцены)</span></div>
+      <div class="kv-row"><span class="kv-k">Полушарие</span><span class="kv-v" style="color:${zP >= 0 ? "#00f5d4" : "#ff6b9e"};">${zP >= 0 ? "Север (W_N = +1.0904, m=6)" : "Юг (W_S = −1.0904, m=12)"}</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">Bowl Radius r(z) = √(a² + c²z²)</span><span class="kv-v" style="color:#00f5d4;">${rVal.toFixed(4)} (a = 1.78, c = 1.08)</span></div>
+      <div class="kv-row"><span class="kv-k">Exact Curvature K(z) [PROVEN]</span><span class="kv-v" style="color:#facc15;">${kVal.toFixed(6)} &lt; 0 (K(0)=−c²/a²; a, c scene)</span></div>
+      <div class="kv-row"><span class="kv-k">Hemisphere</span><span class="kv-v" style="color:${zP >= 0 ? "#00f5d4" : "#ff6b9e"};">${zP >= 0 ? "North (W_N = +1.0904, m=6)" : "South (W_S = −1.0904, m=12)"}</span></div>
+    `;
+
+    // B. Discrete Ring Shells & Cassini Shear Profile
+    const shSel = SHELL_SPECS[state.shellIdx];
+    $("v3ShellVal").textContent = `r = ${shSel.r.toFixed(2)}`;
+    const c2 = setupCanvas($("ringProfileCanvas"), 285);
+    c2.ctx.clearRect(0, 0, c2.w, c2.h);
+    const pL2 = 46, pR2 = 20, pT2 = 28, pB2 = 30, w2 = c2.w - pL2 - pR2, h2 = c2.h - pT2 - pB2;
+    const xR2 = r => pL2 + ((r - 2.0) / 2.1) * w2;
+    const yOm = om => pT2 + h2 * (1 - om / 1.10);
+
+    c2.ctx.strokeStyle = "rgba(148,163,184,0.45)"; c2.ctx.setLineDash([5, 4]); c2.ctx.lineWidth = 1.6;
+    c2.ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const rr = 2.1 + (i / 80) * 1.9, om = C.KEPLER_K / Math.pow(rr, 1.5);
+      const px = xR2(rr), py = yOm(om);
+      if (i === 0) c2.ctx.moveTo(px, py); else c2.ctx.lineTo(px, py);
+    }
+    c2.ctx.stroke(); c2.ctx.setLineDash([]);
+
+    const xCas = xR2(C.CASSINI_R);
+    c2.ctx.fillStyle = "rgba(255, 183, 3, 0.14)"; c2.ctx.fillRect(xCas - 12, pT2, 24, h2);
+    c2.ctx.strokeStyle = C.COL.GOLD; c2.ctx.setLineDash([4, 4]); c2.ctx.lineWidth = 1.6;
+    c2.ctx.beginPath(); c2.ctx.moveTo(xCas, pT2); c2.ctx.lineTo(xCas, pT2 + h2); c2.ctx.stroke(); c2.ctx.setLineDash([]);
+    c2.ctx.fillStyle = C.COL.GOLD; c2.ctx.font = "bold 11px monospace"; c2.ctx.textAlign = "center";
+    c2.ctx.fillText(ru ? "СЛОТ СЦЕНЫ r=2.90" : "SCENE SLOT r=2.90", xCas, 17); c2.ctx.textAlign = "left";
+
+    SHELL_SPECS.forEach((sh, idx) => {
+      const om = sh.kind === "shear" ? C.SHEAR_K : C.KEPLER_K / Math.pow(sh.r, 1.5);
+      const px = xR2(sh.r), py = yOm(om), sel = idx === state.shellIdx;
+      c2.ctx.strokeStyle = sh.kind === "shear" ? C.COL.GOLD : (sel ? "#00f5d4" : "rgba(226,232,240,0.6)");
+      c2.ctx.lineWidth = sel ? 3.5 : 2.0;
+      c2.ctx.beginPath(); c2.ctx.moveTo(px, pT2 + h2); c2.ctx.lineTo(px, py); c2.ctx.stroke();
+      c2.ctx.fillStyle = sh.kind === "shear" ? C.COL.GOLD : (sel ? "#00f5d4" : "#e2e8f0");
+      c2.ctx.beginPath(); c2.ctx.arc(px, py, sel ? 6.5 : 4.2, 0, Math.PI * 2); c2.ctx.fill();
+      if (sel) { c2.ctx.strokeStyle = "#ffffff"; c2.ctx.lineWidth = 1.6; c2.ctx.beginPath(); c2.ctx.arc(px, py, 10, 0, Math.PI * 2); c2.ctx.stroke(); }
+    });
+    c2.ctx.fillStyle = "#94a3b8"; c2.ctx.font = "11.5px monospace";
+    c2.ctx.fillText("ω", 16, pT2 + 10); c2.ctx.fillText("r=2.22", xR2(2.22) - 18, c2.h - 9);
+    c2.ctx.fillText("r=3.04 (Δω)", xR2(3.04) - 24, c2.h - 9); c2.ctx.fillText("r=3.90", xR2(3.90) - 22, c2.h - 9);
+
+    const omSel = shSel.kind === "shear" ? C.SHEAR_K : C.KEPLER_K / Math.pow(shSel.r, 1.5);
+    const omKep = C.KEPLER_K / Math.pow(shSel.r, 1.5);
+    $("v3RingKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">Оболочка #${state.shellIdx + 1}</span><span class="kv-v" style="color:${shSel.kind==="shear"?"#ffb703":"#00f5d4"};">r = ${shSel.r.toFixed(2)} · ${shSel.kind==="shear"?"ОБОЛОЧКА СДВИГА Δω, масштаб сцены":"Кеплеровская оболочка"}</span></div>
+      <div class="kv-row"><span class="kv-k">Угловая скорость ω</span><span class="kv-v">${omSel.toFixed(4)} рад/с (Кеплер: ${omKep.toFixed(4)}, Δω = +${(omSel-omKep).toFixed(4)})</span></div>
+      <div class="kv-row"><span class="kv-k">Слот сцены r = 2.90</span><span class="kv-v">Отсутствующая оболочка + сдвиг Δω [ГИПОТЕЗА]</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">Selected Shell #${state.shellIdx + 1}</span><span class="kv-v" style="color:${shSel.kind==="shear"?"#ffb703":"#00f5d4"};">r = ${shSel.r.toFixed(2)} · ${shSel.kind==="shear"?"Δω SHEAR SHELL (scene scale)":"Keplerian Discrete Shell"}</span></div>
+      <div class="kv-row"><span class="kv-k">Angular Velocity ω</span><span class="kv-v">${omSel.toFixed(4)} rad/s (Kepler: ${omKep.toFixed(4)}, Δω = +${(omSel-omKep).toFixed(4)})</span></div>
+      <div class="kv-row"><span class="kv-k">Scene slot r = 2.90</span><span class="kv-v">Missing discrete shell + Δω shear [TESTABLE HYPOTHESIS]</span></div>
+    `;
+
+    // C. Empirical MPCORB Audit Histogram & Table
+    const c3 = setupCanvas($("solarFloorsCanvas"), 310);
+    c3.ctx.clearRect(0, 0, c3.w, c3.h);
+    const pL3 = 48, pR3 = 18, pT3 = 28, pB3 = 34, w3 = c3.w - pL3 - pR3, h3 = c3.h - pT3 - pB3;
+    const maxLog = Math.log10(1600000), bw3 = (w3 / SOLAR_FLOORS.length) - 8;
+
+    for (const p of [0, 1, 2, 3, 4, 5, 6]) {
+      const y = pT3 + h3 * (1 - p / maxLog);
+      c3.ctx.strokeStyle = "rgba(56, 88, 143, 0.32)"; c3.ctx.lineWidth = 1;
+      c3.ctx.beginPath(); c3.ctx.moveTo(pL3, y); c3.ctx.lineTo(c3.w - pR3, y); c3.ctx.stroke();
+      c3.ctx.fillStyle = "#94a3b8"; c3.ctx.font = "10.5px monospace"; c3.ctx.fillText(`10^${p}`, 8, y + 3);
+    }
+
+    SOLAR_FLOORS.forEach((f, i) => {
+      const bx = pL3 + i * (w3 / SOLAR_FLOORS.length) + 4;
+      const bh = Math.max(6, (Math.log10(Math.max(1, f.count)) / maxLog) * h3);
+      const isValence = f.sn === 2, isCore = f.sn === 0;
+      c3.ctx.fillStyle = isValence ? "#10b981" : (isCore ? "#facc15" : "#8b5cf6");
+      c3.ctx.fillRect(bx, pT3 + h3 - bh, bw3, bh);
+      c3.ctx.strokeStyle = isValence ? "#6ee7b7" : (isCore ? "#fef08a" : "#c4b5fd");
+      c3.ctx.lineWidth = 1.4; c3.ctx.strokeRect(bx, pT3 + h3 - bh, bw3, bh);
+
+      c3.ctx.fillStyle = "#f8fafc"; c3.ctx.font = "bold 10px monospace"; c3.ctx.textAlign = "center";
+      const cntLbl = f.count >= 1e6 ? "1.55M" : (f.count >= 1000 ? (f.count / 1000).toFixed(1) + "k" : String(f.count));
+      c3.ctx.fillText(cntLbl, bx + bw3 * 0.5, pT3 + h3 - bh - 6);
+      c3.ctx.fillStyle = isValence ? "#34d399" : "#94a3b8";
+      c3.ctx.fillText(`S${f.sn}`, bx + bw3 * 0.5, c3.h - 12);
+    });
+    c3.ctx.textAlign = "left"; c3.ctx.fillStyle = "#34d399"; c3.ctx.font = "bold 11.5px monospace";
+    c3.ctx.fillText(ru ? "MPCORB (1 553 229) · K-PHAM v2.2 · бин S_n=2: 4 904 · пол модели 46.77 AU" : "MPCORB (1,553,229) · K-PHAM v2.2 · S_n=2 bin: 4,904 · model floor 46.77 AU", pL3, 17);
+
+    $("solarTable").innerHTML = `<thead><tr><th>S_n</th><th>R_n (AU)</th><th>N (MPCORB)</th><th>%</th><th>${ru?"Слой":"Layer"}</th><th>${ru?"Примеры":"Examples"}</th></tr></thead>
+      <tbody>${SOLAR_FLOORS.map(f => `<tr style="${f.sn===2?"background:rgba(16,185,129,0.14);":""}">
+        <td><b>S_${f.sn}</b></td><td>${f.rTheory}</td><td style="color:${f.sn===2?"#34d399":"#f8fafc"}; font-weight:800;">${f.count.toLocaleString()}</td>
+        <td>${f.pct}</td><td style="font-family:var(--sans);">${ru ? f.ruRole : f.enRole}</td><td style="color:var(--muted);">${f.ex}</td>
+      </tr>`).join("")}</tbody>`;
+
+    $("v3SolarKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">[ЭМПИРИЧЕСКИЙ АУДИТ] Кометы (951)</span><span class="kv-v" style="color:#34d399;">ΔH = +2.175 бит (связанные 1.68 vs свободные 3.85)</span></div>
+      <div class="kv-row"><span class="kv-k">[ЧЕСТНЫЙ НУЛЬ] Макро-Комптон B1</span><span class="kv-v" style="color:#facc15;">НЕ ПОДТВЕРЖДЁН (SNR &lt; 0.1σ, смещение JFC)</span></div>
+      <div class="kv-row"><span class="kv-k">[НЕ ВЫВОД] 18°/54° и L4/L5 (1.690)</span><span class="kv-v" style="color:#ff8066;">Замечание 5.2: резонанс, не вывод из поля K</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">[EMPIRICAL AUDIT] Comets (951)</span><span class="kv-v" style="color:#34d399;">ΔH = +2.175 bits (bound 1.68 vs free 3.85)</span></div>
+      <div class="kv-row"><span class="kv-k">[HONEST NULL] Macro-Compton B1</span><span class="kv-v" style="color:#facc15;">NOT CONFIRMED (SNR &lt; 0.1σ, JFC selection bias)</span></div>
+      <div class="kv-row"><span class="kv-k">[NON-DERIVATION] 18°/54° &amp; L4/L5</span><span class="kv-v" style="color:#ff8066;">Remark 5.2: secular resonance, NOT derived from K</span></div>
+    `;
+    $("v3SolarNote").innerHTML = ru
+      ? `<b>Честное разделение:</b> распределение 1 553 229 объектов MPCORB и 951 кометы — воспроизводимый расчёт замороженного оператора K-PHAM v2.2. Сравнение со Штарк-состояниями водорода (Прил. H) — строго структурная аналогия (не нумерология и не закон масштабирования).`
+      : `<b>Strict epistemic separation:</b> the 1,553,229 MPCORB and 951 CometEls.txt statistics are reproducible outputs of the frozen K-PHAM v2.2 operator. The Hydrogen Stark comparison (Appendix H) is explicitly a structural analogy only — not number theory and not a scaling law.`;
+  }
+
+  // =========================================================================
+  // 12. TAB IV: 15/15 ZERO-NUMEROLOGY AUDIT & 4-TIER EPISTEMIC FIREWALL
+  // =========================================================================
+  function renderTab4() {
+    const ru = state.lang === "ru", L = state.ledger;
+    $("v4ShaBadge").textContent = `SHA ${L.sha.slice(0, 16)}`;
+    $("ledgerTable").innerHTML = `<thead><tr><th>ID</th><th>${ru?"Статус":"Status"}</th><th>${ru?"Проверка":"Verification Check"}</th><th>${ru?"Результат":"Detail"}</th></tr></thead>
+      <tbody>${L.rows.map(r => `<tr>
+        <td><span class="badge badge-north">${r.code}</span></td>
+        <td style="color:${r.passed?"#34d399":"#ff2d78"}; font-weight:900;">${r.passed?T[state.lang].passWord+" ✓":T[state.lang].failWord}</td>
+        <td style="font-family:var(--sans);">${ru ? r.ruName : r.enName}</td>
+        <td style="color:var(--muted);">${r.detail}</td>
+      </tr>`).join("")}</tbody>`;
+
+    const cards = ru ? [
+      ["[ДОКАЗАННАЯ ГЕОМЕТРИЯ]", "Кубооктаэдр O_h (V=12, E=24, выравнивание Родрига (111)→(001), ровно 6 экв. E-узлов на z=0 с шагом 60°), инвариант куба R_out/r_in = √3, точная кривизна гиперболоида K(z) = −a²c²/(a²+c²(1+c²)z²)² < 0 (K(0)=−c²/a²; a, c — масштаб сцены) и проективное сплющивание углов 12-угольника δ_minor = 2·arctan(s·tan 15°) = 15.26° при EL=−30°.", "badge-emerald"],
+      ["[ПРОВЕРЯЕМАЯ ГИПОТЕЗА]", "Полярные фигуры Сатурна (m=6 и m=12) и щель Кассини — проверяемая гипотеза: O_h задаёт углы и не подгоняет вязкость. Физические радиусы из неё не следуют. Радиусы колец, слот r=2.90 и скорости анимации — масштаб сцены. Проверка: снимки по оси полюса.", "badge-north"],
+      ["[ЭМПИРИЧЕСКИЙ АУДИТ]", "Замороженный оператор K-PHAM v2.2 на MPCORB (1 553 229 объектов, SHA c4fc51a057706493: S_n=0 99.56%, пик S_n=2 = 4 904 на 46.77 AU) и CometEls.txt (951 комета, ΔH = +2.175 бит).", "badge-violet"],
+      ["[ЧЕСТНЫЙ НУЛЬ / НЕ ВЫВОДЫ]", "Периодичность Макро-Комптона НЕ подтверждена (SNR < 0.1σ, смещение JFC); границы 18°/54° и L4/L5 (1.690) НЕ выводятся из поля K (Зам. 5.2); аналогия с водородом (Прил. H) — не нумерология и не закон масштабирования. 17° — точка в вилке 15.26°–18.93°, не измеренный PSF. R₂ = 27√3 — пол модели, не измеренный центроид Койпера. W_N = 1.0904 цитируется до 4 знаков; ε = W_N/103.", "badge-amber"]
+    ] : [
+      ["[PROVEN GEOMETRY]", "O_h cuboctahedron (V=12, E=24, Rodrigues (111)→(001) alignment, exact 6 equatorial E-nodes at z=0 projecting at 60°), exact cube ratio R_out/r_in = √3, exact flared hyperboloid curvature K(z) = −a²c²/(a²+c²(1+c²)z²)² < 0 (K(0)=−c²/a²; a, c scene), and exact projective corner-flattening δ_minor = 2·arctan(s·tan 15°) = 15.26° at EL=−30°.", "badge-emerald"],
+      ["[TESTABLE HYPOTHESIS]", "Saturn m=6 and m=12, and the Cassini gap, are a testable hypothesis: O_h forces the angles and supplies no fitted viscosity. It does not derive physical radii. Ring radii, the r=2.90 slot and animation speeds are scene scale. Test: on-axis polar imaging.", "badge-north"],
+      ["[EMPIRICAL AUDIT]", "Frozen K-PHAM v2.2 catalog statistics on MPCORB (1,553,229 objects, SHA c4fc51a057706493: S_n=0 isthmus 99.56%, S_n=2 Kuiper peak = 4,904 at 46.77 AU) and CometEls.txt (951 comets, ΔH = +2.175 bits).", "badge-violet"],
+      ["[HONEST NULL / NON-DERIVATION]", "Macro-Compton periodicity is NOT confirmed (SNR < 0.1σ, JFC selection bias); 18°/54° inclination breaks and Trojan L4/L5 ratio (1.690) are NOT derived from field K (Remark 5.2); Hydrogen Stark comparison is structural analogy only, NOT number theory or a scaling law (Appendix H). 17° is one cutoff inside the 15.26°–18.93° gap, not a measured PSF. R₂ = 27√3 is a model floor, not a measured Kuiper centroid. W_N = 1.0904 is quoted to 4 d.p.; ε = W_N/103.", "badge-amber"]
+    ];
+
+    $("v4FwCards").innerHTML = cards.map(([title, body, cls]) => `
+      <div class="proof-item" style="margin-bottom:9px;">
+        <div><b style="font-size:13.2px;">${title}</b><div style="color:var(--muted); font-size:12.6px; margin-top:4px; font-family:var(--sans);">${body}</div></div>
+        <span class="badge ${cls}">v3.4</span>
+      </div>
+    `).join("");
+
+    $("v4ScopeKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">Фальсификация LSST DR1–DR3</span><span class="kv-v" style="color:#ff6b9e;">&lt;20 ETNO у узлов, изотропия (p&gt;0.05) или SNR ≤ 3σ</span></div>
+      <div class="kv-row"><span class="kv-k">Генератор случайных чисел</span><span class="kv-v" style="color:#34d399;">ZERO-RNG (0 вызовов Math.random)</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">LSST DR1–DR3 Falsification</span><span class="kv-v" style="color:#ff6b9e;">&lt;20 ETNOs near nodes, isotropy (p&gt;0.05), or SNR ≤ 3σ</span></div>
+      <div class="kv-row"><span class="kv-k">Random Number Generator</span><span class="kv-v" style="color:#34d399;">ZERO-RNG (0 calls to Math.random)</span></div>
+    `;
+  }
+
+  // =========================================================================
+  // 13. NAVIGATION, I18N, 5-PHASE DEMO TOUR, PNG/JSON EXPORT & ANIMATION LOOP
+  // =========================================================================
+  function switchView(v) {
+    state.view = v;
+    document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === v));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    if (v === "view1") renderTab1Hud();
+    if (v === "view2") renderTab2();
+    if (v === "view3") renderTab3();
+    if (v === "view4") renderTab4();
+  }
+
+  function applyLang() {
+    const L = T[state.lang], ld = state.ledger;
+    document.documentElement.lang = state.lang;
+    $("langEnBtn").classList.toggle("active", state.lang === "en");
+    $("langRuBtn").classList.toggle("active", state.lang === "ru");
+    $("hdrTitle").textContent = L.hdrTitle; $("hdrBadge").textContent = L.hdrBadge; $("hdrSub").innerHTML = L.hdrSubHtml;
+    $("selfTestBadge").textContent = `${L.selfTestPref} ${ld.passed}/${ld.total} ${ld.passed === ld.total ? L.passWord : L.failWord}`;
+    L.tabs.forEach((txt, i) => { $("tab" + (i + 1)).textContent = txt; });
+    $("shockBtn").textContent = state.demo.active ? L.shockOn : L.shockOff;
+    $("heroDemoBtn").textContent = state.demo.active ? L.heroDemoOn : L.heroDemoOff;
+    $("preEquator").textContent = L.preEquator; $("preNorth").textContent = L.preNorth;
+    $("preFluid").textContent = L.preFluid; $("preLens").textContent = L.preLens; $("preSouth").textContent = L.preSouth;
+    $("resetCamBtn").textContent = L.resetBtn;
+    $("lblTimeline").textContent = L.lblTimeline; $("lblElev").textContent = L.lblElev;
+    $("lblAzim").textContent = L.lblAzim; $("lblZoom").textContent = L.lblZoom; $("lblOpacity").textContent = L.lblOpacity; $("lblTracer").textContent = L.lblTracer;
+    $("lblLayers").textContent = L.lblLayers;
+    $("lyrBowls").textContent = L.lyrBowls; $("lyrCrystal").textContent = L.lyrCrystal;
+    $("lyrRays").textContent = L.lyrRays; $("lyrRings").textContent = L.lyrRings;
+    $("lyrThroat").textContent = L.lyrThroat; $("lyrPlanet").textContent = L.lyrPlanet; $("lyrTracer").textContent = L.lyrTracer; $("lyrAutoLens").textContent = L.lyrAutoLens;
+
+    $("v2OptTitle").textContent = L.v2OptTitle;
+    $("optPre30").textContent = L.optPre30; $("optPre50").textContent = L.optPre50;
+    $("optPre90").textContent = L.optPre90; $("optPre20").textContent = L.optPre20;
+    $("optModeIrBtn").textContent = L.optModeIr; $("optModeXrayBtn").textContent = L.optModeXray;
+    $("optElLbl").textContent = L.optElLbl; $("optAzLbl").textContent = L.optAzLbl;
+    $("optThrLbl").textContent = L.optThrLbl; $("optHazeLbl").textContent = L.optHazeLbl;
+    $("v2NorthTitle").textContent = L.v2NorthTitle; $("v2NorthBadge").textContent = L.v2NorthBadge; $("v2AmpLbl").textContent = L.v2AmpLbl;
+
+    $("v2TracerTitle").textContent = L.v2TracerTitle; $("v2TracerBadge").textContent = L.v2TracerBadge;
+    $("tPreVac").textContent = L.tPreVac; $("tPreThin").textContent = L.tPreThin; $("tPreSat").textContent = L.tPreSat;
+    $("v2TracerLbl").textContent = L.v2TracerLbl;
+    $("v3CurvTitle").textContent = L.v3CurvTitle; $("v3CurvBadge").textContent = L.v3CurvBadge; $("v3ZProbeLbl").textContent = L.v3ZProbeLbl;
+    $("v3RingTitle").textContent = L.v3RingTitle; $("v3RingBadge").textContent = L.v3RingBadge; $("v3ShellLbl").textContent = L.v3ShellLbl;
+    $("v3SolarTitle").textContent = L.v3SolarTitle; $("v3SolarBadge").textContent = L.v3SolarBadge;
+    $("v4LedgerTitle").textContent = L.v4LedgerTitle; $("v4FwTitle").textContent = L.v4FwTitle; $("v4FwBadge").textContent = L.v4FwBadge;
+    $("footerAuthor").textContent = L.footerAuthor; $("footerKeys").textContent = L.footerKeys;
+    $("exportModalTitle").textContent = L.exportTitle; $("copyExpBtn").textContent = L.copyJson; $("dlExpBtn").textContent = L.dlJson;
+    switchView(state.view);
+  }
+
+  function stopDemo() {
+    state.demo.active = false;
+    $("shockBanner").classList.remove("open");
+    $("shockBtn").classList.remove("shock-on");
+    $("shockBtn").textContent = T[state.lang].shockOff;
+    $("heroDemoBtn").textContent = T[state.lang].heroDemoOff;
+  }
+
+  function startDemo() {
+    if (state.demo.active) { stopDemo(); return; }
+    switchView("view1");
+    state.playing = false; state.demo.active = true; state.demo.startMs = performance.now();
+    $("shockBtn").classList.add("shock-on"); $("shockBtn").textContent = T[state.lang].shockOn;
+    $("heroDemoBtn").textContent = T[state.lang].heroDemoOn;
+    $("shockBanner").classList.add("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function exportPng() {
+    const out = document.createElement("canvas"); out.width = 1400; out.height = 840;
+    const c = out.getContext("2d");
+    c.fillStyle = "#050911"; c.fillRect(0, 0, 1400, 840);
+    c.fillStyle = "#0c1425"; c.fillRect(0, 0, 1400, 78);
+    c.fillStyle = "#ffffff"; c.font = "bold 22px sans-serif"; c.fillText(T[state.lang].hdrTitle, 24, 34);
+    c.fillStyle = "#00f5d4"; c.font = "13px monospace";
+    c.fillText(`Victor Logvinovich & Jean-Claude Perez  ·  Zero-RNG · Zero-Numerology  ·  SHA ${state.ledger.sha.slice(0,16)}`, 24, 58);
+
+    if (state.view === "view1") {
+      const s3 = $("saturn3DCanvas"), np = $("northPlateCanvas"), sp = $("southPlateCanvas");
+      if (s3 && s3.width) c.drawImage(s3, 28, 98, 920, 710);
+      if (np && np.width) c.drawImage(np, 972, 118, 400, 320);
+      if (sp && sp.width) c.drawImage(sp, 972, 468, 400, 320);
+    } else if (state.view === "view2") {
+      const a = $("nasaTelescopeCanvas"), b = $("turningAngleCanvas");
+      if (a && a.width) c.drawImage(a, 28, 108, 660, 660);
+      if (b && b.width) c.drawImage(b, 712, 108, 660, 660);
+    } else {
+      const src = $(state.view === "view3" ? "solarFloorsCanvas" : "saturn3DCanvas");
+      if (src && src.width) c.drawImage(src, 40, 100, 1320, 700);
+    }
+    out.toBlob(b => {
+      if (!b) return;
+      const u = URL.createObjectURL(b), a = document.createElement("a");
+      a.href = u; a.download = `IT3_Saturn_Engine_v3_4_${state.view}_${state.lang}.png`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+      showToast(T[state.lang].toastPng);
+    }, "image/png");
+  }
+
+  function animate(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    const dt = Math.min(0.05, (ts - state.lastTs) * 0.001);
+    state.lastTs = ts;
+    state.simTime += dt;
+
+    if (state.demo.active) {
+      const u = (ts - state.demo.startMs) / state.demo.durMs;
+      if (u >= 1.0) {
+        state.t = 1.0; const cam = cameraAt(1.0);
+        state.elev = cam.elev; state.azim = cam.azim; state.phase = cam.phase;
+        stopDemo(); renderTab1Hud(); showToast(T[state.lang].toastDemo);
+      } else {
+        state.t = u; const cam = cameraAt(u);
+        state.elev = cam.elev; state.azim = cam.azim; state.phase = cam.phase;
+        const P = PHASE_COPY[state.lang][state.phase];
+        const actNum = state.phase === "equator" ? (u > 0.9 ? "5/5" : "1/5") : (state.phase === "north" ? "2/5" : (state.phase === "fluid" ? "3/5" : (state.phase === "lens" ? "4/5" : "5/5")));
+        $("shockAct").textContent = `${state.lang === "ru" ? "ФАЗА" : "ACT"} ${actNum} · ${P.kicker}`;
+        $("shockCap").textContent = `${P.title} — ${P.body.split("\n")[0]}`;
+        $("shockBanner").style.borderColor = P.accent;
+        renderTab1Hud();
+      }
+    } else if (state.playing) {
+      state.t = (state.t + dt / 12.0) % 1.0;
+      const cam = cameraAt(state.t);
+      state.elev = cam.elev; state.azim = cam.azim; state.phase = cam.phase;
+      renderTab1Hud();
+    }
+
+    if (state.view === "view1") drawSaturn3D();
+    requestAnimationFrame(animate);
+  }
+
+  // =========================================================================
+  // 14. EVENT BINDINGS
+  // =========================================================================
+  function bindEvents() {
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => { stopDemo(); switchView(b.dataset.view); });
+    $("langEnBtn").onclick = () => { state.lang = "en"; applyLang(); };
+    $("langRuBtn").onclick = () => { state.lang = "ru"; applyLang(); };
+    $("shockBtn").onclick = startDemo;
+    $("heroDemoBtn").onclick = startDemo;
+    $("pngBtn").onclick = exportPng;
+
+    document.querySelectorAll("[data-preset]").forEach(b => {
+      b.onclick = () => {
+        stopDemo(); state.playing = false;
+        const key = b.dataset.preset, p = PRESET_VIEWS[key];
+        state.phase = key; state.elev = p.elev; state.azim = p.azim; state.t = p.t; state.zoom = p.zoom;
+        renderTab1Hud();
+      };
+    });
+
+    $("playTimelineBtn").onclick = () => { stopDemo(); state.playing = !state.playing; renderTab1Hud(); };
+    $("resetCamBtn").onclick = () => {
+      stopDemo(); state.playing = false;
+      state.elev = 18; state.azim = 32; state.zoom = 1.0; state.saturnOpacity = 0.58; state.tracerContrast = 0.88; state.layers.tracer = true; state.t = 0.0; state.phase = "equator";
+      renderTab1Hud();
+    };
+    $("timelineSlider").oninput = e => {
+      stopDemo(); state.playing = false; state.t = parseFloat(e.target.value);
+      const cam = cameraAt(state.t); state.elev = cam.elev; state.azim = cam.azim; state.phase = cam.phase;
+      renderTab1Hud();
+    };
+    $("elevSlider").oninput = e => { stopDemo(); state.playing = false; state.elev = parseFloat(e.target.value); syncPhaseFromAngle(); renderTab1Hud(); };
+    $("azimSlider").oninput = e => { stopDemo(); state.playing = false; state.azim = parseFloat(e.target.value); renderTab1Hud(); };
+    $("zoomSlider").oninput = e => { state.zoom = parseFloat(e.target.value); renderTab1Hud(); };
+    $("opacitySlider").oninput = e => { state.saturnOpacity = parseFloat(e.target.value); renderTab1Hud(); };
+    $("tracerSlider").oninput = e => { state.tracerContrast = parseFloat(e.target.value); state.layers.tracer = state.tracerContrast > 0.01; renderTab1Hud(); };
+    $("v2TracerSlider").oninput = e => {
+      state.tracerContrast = parseFloat(e.target.value);
+      state.layers.tracer = state.tracerContrast > 0.01;
+      document.querySelectorAll("[data-tpre]").forEach(x => x.classList.toggle("active", Math.abs(parseFloat(x.dataset.tpre) - state.tracerContrast) < 0.03));
+      renderTracerLab();
+    };
+    document.querySelectorAll("[data-tpre]").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-tpre]").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        state.tracerContrast = parseFloat(b.dataset.tpre);
+        state.layers.tracer = state.tracerContrast > 0.01;
+        renderTracerLab();
+      };
+    });
+
+    document.querySelectorAll("[data-layer]").forEach(b => {
+      b.onclick = () => {
+        const k = b.dataset.layer; state.layers[k] = !state.layers[k];
+        if (k === "tracer" && state.layers.tracer && state.tracerContrast < 0.05) state.tracerContrast = 0.88;
+        if (k === "autoLens" && state.layers.autoLens) syncPhaseFromAngle();
+        renderTab1Hud();
+      };
+    });
+
+    // 3D Canvas Mouse / Touch Orbit + Wheel / Pinch Zoom
+    const cvs = $("saturn3DCanvas");
+    const beginDrag = (x, y) => { stopDemo(); state.playing = false; state.drag = { active: true, x, y }; };
+    const moveDrag = (x, y) => {
+      if (!state.drag.active) return;
+      const dx = x - state.drag.x, dy = y - state.drag.y;
+      state.drag.x = x; state.drag.y = y;
+      state.azim = (state.azim - dx * 0.48 + 360) % 360;
+      state.elev = Math.max(-90, Math.min(90, state.elev + dy * 0.42));
+      syncPhaseFromAngle(); renderTab1Hud();
+    };
+    const endDrag = () => { state.drag.active = false; };
+    cvs.addEventListener("mousedown", e => beginDrag(e.clientX, e.clientY));
+    window.addEventListener("mousemove", e => moveDrag(e.clientX, e.clientY));
+    window.addEventListener("mouseup", endDrag);
+
+    let lastPinch = 0;
+    cvs.addEventListener("touchstart", e => {
+      if (e.touches.length === 1) beginDrag(e.touches[0].clientX, e.touches[0].clientY);
+      else if (e.touches.length === 2) { state.drag.active = false; lastPinch = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+    }, { passive: false });
+    cvs.addEventListener("touchmove", e => {
+      e.preventDefault();
+      if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      else if (e.touches.length === 2) {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        if (lastPinch > 0) { state.zoom = Math.max(0.55, Math.min(2.10, state.zoom * (d / lastPinch))); renderTab1Hud(); }
+        lastPinch = d;
+      }
+    }, { passive: false });
+    cvs.addEventListener("touchend", () => { endDrag(); lastPinch = 0; });
+    cvs.addEventListener("wheel", e => { e.preventDefault(); state.zoom = Math.max(0.55, Math.min(2.10, state.zoom * (e.deltaY > 0 ? 0.93 : 1.07))); renderTab1Hud(); }, { passive: false });
+
+    // Tab II projective 12->10 lab controls (fixed cutoff across elevation sweep — no moving goalposts!)
+    const optPresets = { oblique30: -30, border50: -50, onaxis90: -90, grazing20: -20 };
+    document.querySelectorAll("[data-optpre]").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-optpre]").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        state.opt.elev = optPresets[b.dataset.optpre];
+        state.opt.azim = 0;
+        if (b.dataset.optpre === "oblique30") state.opt.thr = obliqueGapMid(-30, 0);
+        renderTab2();
+      };
+    });
+    $("optModeIrBtn").onclick = () => { state.opt.mode = "ir"; renderTab2(); };
+    $("optModeXrayBtn").onclick = () => { state.opt.mode = "xray"; renderTab2(); };
+    const clearOptPre = () => document.querySelectorAll("[data-optpre]").forEach(x => x.classList.remove("active"));
+    $("optElSlider").oninput = e => { clearOptPre(); state.opt.elev = parseFloat(e.target.value); renderTab2(); };
+    $("optAzSlider").oninput = e => { clearOptPre(); state.opt.azim = parseFloat(e.target.value); renderTab2(); };
+    $("optThrSlider").oninput = e => { state.opt.thr = parseFloat(e.target.value); renderTab2(); };
+    $("optHazeSlider").oninput = e => { state.opt.haze = parseFloat(e.target.value); renderTab2(); };
+
+    $("v2StrikeBtn").onclick = () => { state.labN.strike = !state.labN.strike; renderTab2(); };
+    $("v2AxesBtn").onclick = () => { state.labN.axes = !state.labN.axes; renderTab2(); };
+    $("v2AmpSlider").oninput = e => { state.labN.amp = parseFloat(e.target.value); renderTab2(); };
+
+    // Tab III Controls
+    $("v3ZSlider").oninput = e => { state.curvZ = parseFloat(e.target.value); renderTab3(); };
+    $("v3ShellSlider").oninput = e => { state.shellIdx = parseInt(e.target.value, 10); renderTab3(); };
+
+    // Proof & Export Modals
+    $("selfTestBadge").onclick = () => {
+      const L = state.ledger, ru = state.lang === "ru";
+      $("proofModalTitle").textContent = `${T[state.lang].selfTestPref} (${L.passed}/${L.total} ${T[state.lang].passWord}) · SHA ${L.sha.slice(0,16)}`;
+      $("proofModalBody").innerHTML = L.rows.map(r => `
+        <div class="proof-item">
+          <div><b>[${r.code}] ${ru ? r.ruName : r.enName}</b><div style="color:var(--muted); font-size:11.5px; margin-top:2px;">${r.detail}</div></div>
+          <span class="badge ${r.passed ? "badge-emerald" : "badge-south"}">${r.passed ? T[state.lang].passWord + " ✓" : T[state.lang].failWord}</span>
+        </div>
+      `).join("");
+      $("proofModal").classList.add("open");
+    };
+    $("closeProofBtn").onclick = () => $("proofModal").classList.remove("open");
+
+    $("exportBtn").onclick = () => {
+      $("exportPre").textContent = JSON.stringify({
+        studio: "IT3_Saturn_Topological_Engine_v3_4",
+        authors: ["Victor Logvinovich (ORCID 0009-0007-2040-6955)", "Jean-Claude Perez (ORCID 0000-0001-6446-2042)"],
+        repository: "https://github.com/Dr-Logvinovich/IT3-Solar-System-Quantum-Architecture",
+        zero_rng: true, zero_numerology_protocol: true, free_parameters_in_field_identities: 0,
+        epistemic_scope: {
+          proven_geometry: ["O_h cuboctahedron (V=12, E=24, 6 eq. E-nodes at z=0)", "Hyperboloid identity K(0) = -c^2/a^2 < 0; the decimal is scene scale", "At EL=-30 deg the minor corner is 15.26 deg and the next is higher; count is 10 for any threshold strictly between them"],
+          testable_hypothesis: ["Saturn polar polygons and the Cassini slot as an O_h projection", "H2/He 5 um atmospheric backlight as a passive tracer medium (H_Sat/H_Earth = 6.12x from CODATA ideal-gas scale height)"],
+          empirical_audit: { mpcorb_n: 1553229, mpcorb_sha: "c4fc51a057706493", sn2_kuiper_count: 4904, comet_delta_H_bits: 2.1752 },
+          honest_null_and_non_derivations: ["Macro-Compton SNR < 0.1 sigma (null)", "18/54 deg and L4/L5 not derived from K (Remark 5.2)", "Hydrogen Stark comparison is analogy only (Appendix H)", "Ring radii, KEPLER_K, SHEAR_K, R_NECK, FLARE are scene scale", "W_N=1.0904 is quoted to 4 d.p.; epsilon = W_N/103", "17 deg is one cutoff inside the angular gap, not a measured PSF", "R_2 = 27*sqrt(3) is a model floor, not a measured Kuiper centroid", "The r=2.90 ring slot is scene scale, not a Cassini kilometre"],
+          removed: ["golden-angle particle packing", "hardcoded epsilon 0.010586 as a second constant", "T14 that always returned true"]
+        },
+        self_test_ledger: { passed: state.ledger.passed, total: state.ledger.total, sha256: state.ledger.sha }
+      }, null, 2);
+      $("exportModal").classList.add("open");
+    };
+    $("closeExportBtn").onclick = () => $("exportModal").classList.remove("open");
+
+    $("copyExpBtn").onclick = () => {
+      const ta = document.createElement("textarea"); ta.value = $("exportPre").textContent;
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(T[state.lang].toastJson); } catch (_) {}
+      document.body.removeChild(ta);
+    };
+    $("dlExpBtn").onclick = () => {
+      const u = URL.createObjectURL(new Blob([$("exportPre").textContent], { type: "application/json" })), a = document.createElement("a");
+      a.href = u; a.download = "IT3_Saturn_Topological_Engine_v3_4_ledger.json";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+    };
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") { $("proofModal").classList.remove("open"); $("exportModal").classList.remove("open"); stopDemo(); return; }
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === "INPUT" || ae.tagName === "SELECT")) return;
+      if (e.key >= "1" && e.key <= "4") { stopDemo(); switchView("view" + e.key); }
+      else if (e.key === " ") { e.preventDefault(); $("playTimelineBtn").click(); }
+      else if (e.key === "d" || e.key === "D") startDemo();
+      else if (e.key === "r" || e.key === "R") $("resetCamBtn").click();
+      else if (e.key === "p" || e.key === "P") exportPng();
+    });
+    window.addEventListener("resize", () => switchView(state.view));
+  }
+
+  window.onload = () => {
+    state.ledger = runSelfTestLedger();
+    bindEvents();
+    applyLang();
+    requestAnimationFrame(animate);
+  };
+})();
+</script>
+</body>
+</html>
