@@ -11,8 +11,9 @@
 [![Release](https://img.shields.io/badge/Release-IT3--v23.4--strict_(Single--File)-brightgreen?style=for-the-badge)](./it3_master_v23.0.py)
 [![Live 3D Saturn Studio](https://img.shields.io/badge/Live_3D_Saturn_Studio-GitHub_Pages_(v3.4)-00f5d4?style=for-the-badge&logo=githubpages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_saturn_topological_engine.html)
 [![Live Deep-Space Probe & P9 Studio](https://img.shields.io/badge/Live_Probe_%26_P9_Studio-GitHub_Pages_(v1.6.1--strict)-ff2d78?style=for-the-badge&logo=githubpages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html)
+[![Live 3D Janibekov & Core Studio](https://img.shields.io/badge/Live_3D_Janibekov_%26_Core_Studio-GitHub_Pages_(v2.6)-ffb703?style=for-the-badge&logo=githubpages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/IT3_Janibekov_v2.6.html)
 
-> **Single-File Standalone Engine (`IT3-v23.4-strict`): Noncommutative Spectral Geometry, Discrete Diophantine Vacuum Lattice, Zero-RNG Exact Analytical Statistics, 23 Machine-Checked Invariants, 11-Front Celestial Mechanics Audit, 4 Discovery Probes, 2 Live GitHub Pages Interactive Studios & 16 WebGL Models**  
+> **Single-File Standalone Engine (`IT3-v23.4-strict`): Noncommutative Spectral Geometry, Discrete Diophantine Vacuum Lattice, Zero-RNG Exact Analytical Statistics, 23 Machine-Checked Invariants, 11-Front Celestial Mechanics Audit, 4 Discovery Probes, 3 Live GitHub Pages Interactive Studios & 16 WebGL Models**  
 > **Authors:** **Victor Logvinovich** (Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences, Belarus; ORCID: [`0009-0007-2040-6955`](https://orcid.org/0009-0007-2040-6955)) & **Jean-Claude Perez** (PhD in Mathematics and Computer Science; IBM European Artificial Intelligence Research Centre, retired; Luc Montagnier Foundation, France; ORCID: [`0000-0001-6446-2042`](https://orcid.org/0000-0001-6446-2042))  
 > **Flagship Zenodo Publication:** [*The Macroscopic Vacuum Architecture: Perez Hourglass Topology, Counter-Rotating Bowls, and m = 6 ⊕ 12 Fractal Superposition in the Solar System (IT3 Framework v6.0)*](https://zenodo.org/records/21792530) (**DOI:** [`10.5281/zenodo.21792530`](https://doi.org/10.5281/zenodo.21792530))  
 > **Foundational Theoretical Monograph:** [*Galactic Resonance Architecture*](https://doi.org/10.5281/zenodo.20450282) (**DOI:** [`10.5281/zenodo.20450282`](https://doi.org/10.5281/zenodo.20450282)) | **Full Manuscript PDF in Repo:** [`Solar_v16.pdf`](./Solar_v16.pdf)  
@@ -22,7 +23,7 @@
 
 ## ⚡ What Is New in Release `IT3-v23.4-strict` (`it3_master_v23.0.py`)
 
-Release **`IT3-v23.4-strict`** is a comprehensive mathematical hardening and discovery upgrade over `v22.6-strict`, consolidated into **one self-contained standalone Python script** (`it3_master_v23.0.py`, zero local `.py` dependencies) paired with **two live zero-dependency GitHub Pages browser studios**:
+Release **`IT3-v23.4-strict`** is a comprehensive mathematical hardening and discovery upgrade over `v22.6-strict`, consolidated into **one self-contained standalone Python script** (`it3_master_v23.0.py`, zero local `.py` dependencies) paired with **three live zero-dependency GitHub Pages browser studios**:
 
 - **Zero-RNG Exact Analytical Statistics (No Monte Carlo Seed Dependence):** Replaces stochastic Monte Carlo approximations with exact closed-form Product-Uniform CDF integration (1D Kuiper peak, CDF-vs-quadrature max error $< 10^{-15}$), deterministic QUADPACK 2D/3D quadratures, exact Bonferroni ($M = 6$ $O_h$/bicone ratio) trials-factor correction, exact outer-band look-elsewhere probabilities ($`p_{\mathrm{LE}}`$), and exact hypergeometric enrichment tails.
 - **23 Machine-Checked Startup Invariants & Hardened Anti-Numerology Guards:** Adds explicit postulate **`P4_EXPONENT_ASSIGNMENT`** (separating pure algebraic identities from shell-exponent assignment), flags the $2^{2/3}$ Kuiper Cliff / Neptune vertex cancellation so it is never double-counted, corrects the Diophantine retraction codomain ($`\mathcal{D}: \mathbb{R}_+ \to \mathbb{Z}`$, recognizing $\mathbb{Z}[\sqrt{3}]$ is dense in $\mathbb{R}$), fixes $11\times 6$ degrees-of-freedom arithmetic ($`\mathrm{df}_{\mathrm{total}} = 65`$, $`\mathrm{df}_{\mathrm{indep}} = 50`$), and removes all hardcoded fallback constants.
@@ -79,8 +80,33 @@ A self-contained, single-file browser laboratory testing **Voyager 1, Voyager 2,
 
 ---
 
+## 🔩 Interactive 3D Janibekov Effect, Comet Morph & Earth Core Studio v2.6 (Live GitHub Pages)
+
+[![IT³ Janibekov Effect & Euler Kinematics Studio v2.6 — Click to Launch Live 3D Studio](./screenshot/scren_Janibekov.png)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/IT3_Janibekov_v2.6.html)
+
+> **▶ [LAUNCH LIVE 3D JANIBEKOV & EARTH CORE STUDIO IN BROWSER (GitHub Pages)](https://dr-logvinovich.github.io/IT3-Solar-System-Quantum-Architecture/IT3_Janibekov_v2.6.html)**  
+> **Source File:** [`IT3_Janibekov_v2.6.html`](./IT3_Janibekov_v2.6.html) · **Zero External Dependencies** · **Hard Zero-RNG Guard (`Math.random` blocked)** · **16/16 Synchronous Self-Test (FIPS 180-4 SHA-256)** · **9-Act Cinematic Auto-Scroll Demo (`D`)** · **Pure EN / RU Toggle**
+
+A self-contained, single-file 3D rigid-body kinematics and planetary geophysics studio built on simultaneous **RK4 Euler + unit-quaternion integration**, exact **Gauss AGM complete elliptic integrals $K(k)$**, and **Lie–Poisson double-bracket dissipation** (Explorer 1, 1958). Opens directly on the 3D Janibekov T-handle wingnut and bridges classical mechanics to perihelion comet shape-morphing, Earth/Mars core flip timescales, and Earth's deep inner-core freezing map — with a strict **Zero-Numerology Firewall** separating physical bodies from field $K = \mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$.
+
+### What You Can Explore Across the 7 Studio Tabs
+
+| Tab | Interactive Capabilities & Strict Scientific Scope |
+| :--- | :--- |
+| **I. 3D Janibekov & Poinsot** | Opens directly on Base $K = (\sqrt{2}, \sqrt{3}, \sqrt{5})$ (`3.810 rot` flip) with synchronized Lab-Frame 3D rigid body (**T-Handle, Ellipsoid, Tennis Racket**), flat **Poinsot invariable plane + herpolhode**, and Body-Frame $\mathrm{SO}(3)$ **separatrix X-cross**. Includes live `E`, `L²`, `L_lab` conservation drift (`< 10⁻¹⁰`), interactive chart scrubbing, and **Explorer 1 (1958)** internal damping ($\eta > 0$, strictly conserving $L_{\mathrm{lab}}$ while draining $E(t) \to E_{\min}$). |
+| **II. Stress-Test $\sqrt{5}$ vs $\sqrt{13}$ (3D Race)** | Synchronized dual 3D wingnut race comparing Base $K = (\sqrt{2}, \sqrt{3}, \sqrt{5})$ against Stress-Test $(\sqrt{2}, \sqrt{3}, \sqrt{13})$ (`3.810` vs `2.169 rot`, $\lambda/\Omega \times 1.518$). Proves two strict results: (1) Euler dynamics at $\sqrt{13}$ are 100% smooth and conservative; (2) $\sqrt{13}$ violates the 3D solid-body triangle inequality $I_1 + I_2 \ge I_3$ ($13 > 5 + 2\sqrt{6} \approx 9.899$) and exists strictly on abstract $\mathfrak{so}(3)^*$. Includes $\delta_0\cosh(\lambda t)$ linear growth, exact **AGM curve $N_{\mathrm{flip}}(\delta_0)$** anti-numerology proof, and the 8-subfield Galois inspector. |
+| **III. Axes & Explorer 1 Lab** | Free-slider inertia tensor lab $(I_1, I_2, I_3, \delta_0, \eta)$ with live Jacobian eigenvalue stability banner ($\mu^2 \gtrless 0$), 3D triangle-inequality check, and one-click presets including Symmetric Top `(1, 1, 2)`, Rod `(0.5, 2, 2)`, Core `(0.98, 1.00, 1.03)`, and **Explorer 1**. |
+| **IV. Self-Test (16/16) & Manifest** | Synchronous **16/16 PASS** Zero-RNG verification ledger (`T01`–`T16`) sealed with FIPS 180-4 SHA-256 — verifying AGM parity (`< 0.005 rot`), `L_lab` & Poinsot invariance (`< 10⁻¹⁰`), Explorer-1 monotonic energy decay, triangle inequality, and runtime `Math.random` blocking — paired with the 5-card Epistemic Firewall. |
+| **V. Comet 180° (Shape Morph)** | Demonstrates how solar perihelion sublimation ($s: 0 \to 1$) erodes an icy equatorial waist $B(s)$ below height $C$, flipping $I_z - I_y = B(s)^2 - C^2$ so spin axis $z$ crosses spontaneously from stable $I_3$ ($\sim 1^\circ$) into the unstable Dzhanibekov saddle $I_2$ (**180° flip at $L = \text{const}$**). Side-by-side on the **same camera**, contrasts **41P/TGK (2017)** axial outgassing torque (which brakes & reverses $L$ with nose heading near $0^\circ$) — strictly separated from field $K$ with zero numerology. |
+| **VI. Earth & Mars (Core Flip / $\tau$)** | Dual 3D cutaway cores comparing vacuum Euler flow ($\eta = 0$; $E, L^2$ conserved to $< 10^{-10}$, flip matching Gauss AGM) against real **Lorentz EM braking $\tau_{\mathrm{EM}}(B_{\mathrm{ICB}})$ + Ekman viscosity $\tau_{\mathrm{visc}}(\nu)$**. Includes live field-collapse animation (`3.0 → 0.06 mT`), **Basin-Swap Theorem** (antipodal mass deficits $-\Delta m$ turning polar $z$ into $I_2$), 8 verified Mars/Earth antipodal pairs (Alba ↔ Hellas `2.25°`, Tonga ↔ Africa LLSVP), frozen-flux $R_m \approx 2{,}005$, and $\Delta\mathrm{LOD}$ impact. |
+| **VII. Earth Core Map (Banda · LLSVP · Pole)** | Interactive 3D Earth cutaway & 360° equatorial cross-section built on **Frost et al. (2021, *Nature Geoscience*)** and **WMM2025 (NOAA/BGS)**: lopsided inner-core freezing (`+60%`, `~7,599 t/s` globally) under Indonesia's **Banda Sea (`126°E`)** sitting roughly orthogonal (`105° / 68°`) between the two hot CMB **LLSVP "ears"** (Africa `20°E` & Pacific `165°W`), viscous gravity relaxation $h_{\mathrm{eq}}(\eta_{\mathrm{ic}})$, and the **North Magnetic Pole (`1900–2050`)** tracking along `138°E` into Siberia. |
+
+- **Controls & Export:** `1`–`7` Switch Tabs · `Space` Play/Pause · `D` 9-Act Cinematic Auto-Scroll Demo Tour · `R` Reset · `P` Export 1400×840 PNG · `H` Download Standalone HTML · `⬇ JSON` Export Telemetry & SHA-256 Ledger · `EN / RU` Instant Bilingual Switch.
+
+---
+
 ## 🧭 Table of Contents
-0. [Live GitHub Pages Studios: Saturn Engine v3.4](#-interactive-3d-saturn-topological-engine-v34-live-github-pages-studio) & [Deep-Space Probe & Quadrupole Studio v1.6.1-strict](#️-interactive-deep-space-probe-ephemeris--quadrupole-collapse-studio-v161-strict-live-github-pages)
+0. [Live GitHub Pages Studios: Saturn Engine v3.4](#-interactive-3d-saturn-topological-engine-v34-live-github-pages-studio), [Deep-Space Probe & Quadrupole Studio v1.6.1-strict](#️-interactive-deep-space-probe-ephemeris--quadrupole-collapse-studio-v161-strict-live-github-pages) & [3D Janibekov, Comet Morph & Earth Core Studio v2.6](#-interactive-3d-janibekov-effect-comet-morph--earth-core-studio-v26-live-github-pages)
 1. [The Paradigm Shift: Spectral Geometry, Lean 4 Formalization & Measuring the Cosmos with a Different Ruler](#1-the-paradigm-shift-spectral-geometry-lean-4-formalization--measuring-the-cosmos-with-a-different-ruler)
 2. [Resolving the 10.2% 1D-Sphere Offset: Neptune on the Bicone Vertex, Zero-RNG 3D Audit, the 1:2:3 Giant Ladder & Look-Elsewhere Diagnostics](#2-resolving-the-102-1d-sphere-offset-neptune-on-the-bicone-vertex-zero-rng-3d-audit-the-123-giant-ladder--look-elsewhere-diagnostics)
 3. [Closing the "Planet Nine" Hypothesis: Why Planet Nine Is Not Needed — Oh Reynolds Projection, Exact Quadrupole Collapse & Ecliptic-Free S2 Tomography](#3-closing-the-planet-nine-hypothesis-why-planet-nine-is-not-needed--oh-reynolds-projection-exact-quadrupole-collapse--ecliptic-free-s2-tomography)
@@ -601,9 +627,11 @@ Appendices A–D and H of [`Solar_v16.pdf`](./Solar_v16.pdf) establish the forma
 ~~~text
 IT3-Solar-System-Quantum-Architecture/
 ├── .github/workflows/it3_proof_audit.yml                     # Automated GitHub Actions Proof-Ledger & Anti-Numerology CI
+├── IT3_Janibekov_v2.6.html                                   # Live GitHub Pages 3D Janibekov, Comet Morph & Earth Core Studio v2.6 (Zero-RNG, 16/16, EN/RU)
 ├── it3_deep_space_probe_telemetry_studio_v1_6_1_strict.html  # Live GitHub Pages Probe & Quadrupole Studio v1.6.1-strict (Zero-RNG, 21/21, EN/RU)
 ├── it3_saturn_topological_engine.html                        # Live GitHub Pages 3D Saturn Engine v3.4 (Zero-RNG, 15/15 Self-Test, EN/RU)
 ├── screenshot/
+│   ├── scren_Janibekov.png                                   # Preview Screenshot of the 3D Janibekov, Comet Morph & Earth Core Studio v2.6
 │   ├── scren_planet.png                                      # Preview Screenshot of the Deep-Space Probe & Quadrupole Studio v1.6.1-strict
 │   └── scren_saturn.png                                      # Preview Screenshot of the 3D Saturn Topological Engine v3.4
 ├── it3_master_v23.0.py                                       # Flagship Single-File Standalone Engine (IT3-v23.4-strict, 23 invariants)
